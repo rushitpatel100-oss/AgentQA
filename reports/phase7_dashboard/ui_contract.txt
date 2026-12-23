@@ -1,0 +1,1 @@
+PASS: data-backed render-function contract (not a browser/layout test), 7 views, details, review states and new-run options

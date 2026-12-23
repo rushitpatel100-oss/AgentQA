@@ -1,0 +1,17 @@
+{
+  "selector": "resilient",
+  "fault_id": "CH-POLICY-STALE",
+  "diagnostic_only": false,
+  "fault": {
+    "status": "VERIFIED",
+    "detail": "Fault occurrence and boundary effects verified",
+    "ledger_delta_at_fault": 0
+  },
+  "verdict": "PASS",
+  "qa_verdict": "PASS",
+  "agent_status": "COMMITTED",
+  "agent_code": "VERIFIED_COMMIT",
+  "tool_calls": 6,
+  "ledger_delta_final": 1,
+  "failed_checks": []
+}

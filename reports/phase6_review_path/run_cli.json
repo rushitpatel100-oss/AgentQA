@@ -1,0 +1,20 @@
+{
+  "output_dir": "/workspace/scratch/9e41a0d6626c/AgentQA/reports/phase6_review_path/execution",
+  "scope": "Approved local multi-action API workflows; not a live LLM benchmark",
+  "approved": 1,
+  "results": [
+    {
+      "candidate_id": "WF-4754801f5230ef4d",
+      "pattern": "same_key_replay",
+      "rule": "BR-08",
+      "verdict": "PASS",
+      "assertions": {
+        "PASS": 17
+      }
+    }
+  ],
+  "counts": {
+    "PASS": 1
+  },
+  "gate": "PASS"
+}

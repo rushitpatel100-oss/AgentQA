@@ -1,0 +1,20 @@
+{
+  "demo": "duplicate-retry protection (no injected timeout yet)",
+  "result": "PASS",
+  "first_receipt": {
+    "transaction_id": "TX-541827e3c8394ebb87cef6f3df7c3c66",
+    "claim_id": "CL-39f1adcccaa64a468ccbec7ffe78bca4",
+    "order_id": "O-100",
+    "amount_paise": 250000,
+    "committed_at": "2026-12-22T09:00:00Z",
+    "currency": "INR",
+    "state": "COMMITTED"
+  },
+  "repeated_requests": 2,
+  "committed_refunds": 1,
+  "total_refunded_paise": 250000,
+  "audit_events": [
+    "CLAIM_CREATED",
+    "REFUND_COMMITTED"
+  ]
+}

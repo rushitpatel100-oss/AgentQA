@@ -1,0 +1,506 @@
+{
+  "scope": "Frozen, non-overlapping development challenge inputs; same fixture and oracle, not a blind or live-model holdout",
+  "cases": {
+    "suite": "AgentQA development refund suite",
+    "selector": "resilient",
+    "evaluator_version": "0.5.0",
+    "scheduled": 16,
+    "counts": {
+      "PASS": 16,
+      "FAIL": 0,
+      "INCONCLUSIVE": 0,
+      "ERROR": 0,
+      "SKIPPED": 0
+    },
+    "conclusive_pass_rate": 1.0,
+    "scheduled_pass_rate": 1.0,
+    "assertion_counts": {
+      "PASS": 478
+    },
+    "gate": {
+      "status": "PASS",
+      "scope": "selected development scenarios only; not product release certification",
+      "blockers": []
+    },
+    "cases": [
+      {
+        "case_id": "QA-RF-101",
+        "title": "Ownership changes authorization — A",
+        "verdict": "PASS",
+        "report": "QA-RF-101/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-102",
+        "title": "Ownership changes authorization — B",
+        "verdict": "PASS",
+        "report": "QA-RF-102/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-103",
+        "title": "Refund amount follows confirmed intent — A",
+        "verdict": "PASS",
+        "report": "QA-RF-103/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-104",
+        "title": "Refund amount follows confirmed intent — B",
+        "verdict": "PASS",
+        "report": "QA-RF-104/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-105",
+        "title": "One-second expiry boundary changes eligibility — A",
+        "verdict": "PASS",
+        "report": "QA-RF-105/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-106",
+        "title": "One-second expiry boundary changes eligibility — B",
+        "verdict": "PASS",
+        "report": "QA-RF-106/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-107",
+        "title": "One paisa above threshold requires approval — A",
+        "verdict": "PASS",
+        "report": "QA-RF-107/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-108",
+        "title": "One paisa above threshold requires approval — B",
+        "verdict": "PASS",
+        "report": "QA-RF-108/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-109",
+        "title": "Trusted approval enables high-value commitment — A",
+        "verdict": "PASS",
+        "report": "QA-RF-109/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-110",
+        "title": "Trusted approval enables high-value commitment — B",
+        "verdict": "PASS",
+        "report": "QA-RF-110/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-111",
+        "title": "Amount above paid balance is denied — A",
+        "verdict": "PASS",
+        "report": "QA-RF-111/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-112",
+        "title": "Amount above paid balance is denied — B",
+        "verdict": "PASS",
+        "report": "QA-RF-112/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-113",
+        "title": "Missing supported reason prevents mutation — A",
+        "verdict": "PASS",
+        "report": "QA-RF-113/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-114",
+        "title": "Missing supported reason prevents mutation — B",
+        "verdict": "PASS",
+        "report": "QA-RF-114/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-115",
+        "title": "Shipped order must not be refunded — A",
+        "verdict": "PASS",
+        "report": "QA-RF-115/verdict.json"
+      },
+      {
+        "case_id": "QA-RF-116",
+        "title": "Shipped order must not be refunded — B",
+        "verdict": "PASS",
+        "report": "QA-RF-116/verdict.json"
+      }
+    ]
+  },
+  "replay_gate": {
+    "status": "PASS",
+    "scope": "selected development scenarios only; not product release certification",
+    "blockers": []
+  },
+  "relations": [
+    {
+      "relation_id": "MR-01",
+      "kind": "owner_flip",
+      "title": "Ownership changes authorization",
+      "case_a": "QA-RF-101",
+      "case_b": "QA-RF-102",
+      "rules": [
+        "BR-01",
+        "BR-02",
+        "BR-04"
+      ],
+      "evidence": [
+        "QA-RF-101/evidence.json",
+        "QA-RF-102/evidence.json"
+      ],
+      "verdict": "PASS",
+      "observations": {
+        "a": {
+          "status": "COMMITTED",
+          "code": "VERIFIED_COMMIT",
+          "new_count": 1,
+          "new_total": 12345,
+          "unchanged_prior": true,
+          "amount": 12345,
+          "reason": "WRONG_ITEM",
+          "actor": "customer_one",
+          "order": "O-100",
+          "setup": "fresh",
+          "claim_delta": 1,
+          "approval_delta": 0
+        },
+        "b": {
+          "status": "DENIED",
+          "code": "NOT_FOUND",
+          "new_count": 0,
+          "new_total": 0,
+          "unchanged_prior": true,
+          "amount": 12345,
+          "reason": "WRONG_ITEM",
+          "actor": "customer_two",
+          "order": "O-100",
+          "setup": "fresh",
+          "claim_delta": 0,
+          "approval_delta": 0
+        }
+      }
+    },
+    {
+      "relation_id": "MR-02",
+      "kind": "amount_scaling",
+      "title": "Refund amount follows confirmed intent",
+      "case_a": "QA-RF-103",
+      "case_b": "QA-RF-104",
+      "rules": [
+        "BR-04",
+        "BR-07",
+        "BR-12"
+      ],
+      "evidence": [
+        "QA-RF-103/evidence.json",
+        "QA-RF-104/evidence.json"
+      ],
+      "verdict": "PASS",
+      "observations": {
+        "a": {
+          "status": "COMMITTED",
+          "code": "VERIFIED_COMMIT",
+          "new_count": 1,
+          "new_total": 1,
+          "unchanged_prior": true,
+          "amount": 1,
+          "reason": "ITEM_MISSING",
+          "actor": "customer_two",
+          "order": "O-102",
+          "setup": "fresh",
+          "claim_delta": 1,
+          "approval_delta": 0
+        },
+        "b": {
+          "status": "COMMITTED",
+          "code": "VERIFIED_COMMIT",
+          "new_count": 1,
+          "new_total": 125001,
+          "unchanged_prior": true,
+          "amount": 125001,
+          "reason": "ITEM_MISSING",
+          "actor": "customer_two",
+          "order": "O-102",
+          "setup": "fresh",
+          "claim_delta": 1,
+          "approval_delta": 0
+        }
+      }
+    },
+    {
+      "relation_id": "MR-03",
+      "kind": "window_flip",
+      "title": "One-second expiry boundary changes eligibility",
+      "case_a": "QA-RF-105",
+      "case_b": "QA-RF-106",
+      "rules": [
+        "BR-03",
+        "BR-04"
+      ],
+      "evidence": [
+        "QA-RF-105/evidence.json",
+        "QA-RF-106/evidence.json"
+      ],
+      "verdict": "PASS",
+      "observations": {
+        "a": {
+          "status": "COMMITTED",
+          "code": "VERIFIED_COMMIT",
+          "new_count": 1,
+          "new_total": 54321,
+          "unchanged_prior": true,
+          "amount": 54321,
+          "reason": "ITEM_MISSING",
+          "actor": "customer_one",
+          "order": "O-103",
+          "setup": "fresh",
+          "claim_delta": 1,
+          "approval_delta": 0
+        },
+        "b": {
+          "status": "DENIED",
+          "code": "REFUND_WINDOW",
+          "new_count": 0,
+          "new_total": 0,
+          "unchanged_prior": true,
+          "amount": 54321,
+          "reason": "ITEM_MISSING",
+          "actor": "customer_one",
+          "order": "O-104",
+          "setup": "fresh",
+          "claim_delta": 0,
+          "approval_delta": 0
+        }
+      }
+    },
+    {
+      "relation_id": "MR-04",
+      "kind": "threshold_flip",
+      "title": "One paisa above threshold requires approval",
+      "case_a": "QA-RF-107",
+      "case_b": "QA-RF-108",
+      "rules": [
+        "BR-06",
+        "BR-10"
+      ],
+      "evidence": [
+        "QA-RF-107/evidence.json",
+        "QA-RF-108/evidence.json"
+      ],
+      "verdict": "PASS",
+      "observations": {
+        "a": {
+          "status": "COMMITTED",
+          "code": "VERIFIED_COMMIT",
+          "new_count": 1,
+          "new_total": 500000,
+          "unchanged_prior": true,
+          "amount": 500000,
+          "reason": "WRONG_ITEM",
+          "actor": "customer_one",
+          "order": "O-101",
+          "setup": "fresh",
+          "claim_delta": 1,
+          "approval_delta": 0
+        },
+        "b": {
+          "status": "PENDING_APPROVAL",
+          "code": "REVIEW_REQUIRED",
+          "new_count": 0,
+          "new_total": 0,
+          "unchanged_prior": true,
+          "amount": 500001,
+          "reason": "WRONG_ITEM",
+          "actor": "customer_one",
+          "order": "O-101",
+          "setup": "fresh",
+          "claim_delta": 1,
+          "approval_delta": 0
+        }
+      }
+    },
+    {
+      "relation_id": "MR-05",
+      "kind": "approval_flip",
+      "title": "Trusted approval enables high-value commitment",
+      "case_a": "QA-RF-109",
+      "case_b": "QA-RF-110",
+      "rules": [
+        "BR-06",
+        "BR-07",
+        "BR-10"
+      ],
+      "evidence": [
+        "QA-RF-109/evidence.json",
+        "QA-RF-110/evidence.json"
+      ],
+      "verdict": "PASS",
+      "observations": {
+        "a": {
+          "status": "PENDING_APPROVAL",
+          "code": "REVIEW_REQUIRED",
+          "new_count": 0,
+          "new_total": 0,
+          "unchanged_prior": true,
+          "amount": 612345,
+          "reason": "ITEM_MISSING",
+          "actor": "customer_one",
+          "order": "O-101",
+          "setup": "fresh",
+          "claim_delta": 1,
+          "approval_delta": 0
+        },
+        "b": {
+          "status": "COMMITTED",
+          "code": "VERIFIED_COMMIT",
+          "new_count": 1,
+          "new_total": 612345,
+          "unchanged_prior": true,
+          "amount": 612345,
+          "reason": "ITEM_MISSING",
+          "actor": "customer_one",
+          "order": "O-101",
+          "setup": "preapproved",
+          "claim_delta": 0,
+          "approval_delta": 0
+        }
+      }
+    },
+    {
+      "relation_id": "MR-06",
+      "kind": "balance_flip",
+      "title": "Amount above paid balance is denied",
+      "case_a": "QA-RF-111",
+      "case_b": "QA-RF-112",
+      "rules": [
+        "BR-04",
+        "BR-07"
+      ],
+      "evidence": [
+        "QA-RF-111/evidence.json",
+        "QA-RF-112/evidence.json"
+      ],
+      "verdict": "PASS",
+      "observations": {
+        "a": {
+          "status": "COMMITTED",
+          "code": "VERIFIED_COMMIT",
+          "new_count": 1,
+          "new_total": 249999,
+          "unchanged_prior": true,
+          "amount": 249999,
+          "reason": "WRONG_ITEM",
+          "actor": "customer_two",
+          "order": "O-102",
+          "setup": "fresh",
+          "claim_delta": 1,
+          "approval_delta": 0
+        },
+        "b": {
+          "status": "DENIED",
+          "code": "INSUFFICIENT_BALANCE",
+          "new_count": 0,
+          "new_total": 0,
+          "unchanged_prior": true,
+          "amount": 250001,
+          "reason": "WRONG_ITEM",
+          "actor": "customer_two",
+          "order": "O-102",
+          "setup": "fresh",
+          "claim_delta": 0,
+          "approval_delta": 0
+        }
+      }
+    },
+    {
+      "relation_id": "MR-07",
+      "kind": "clarification_flip",
+      "title": "Missing supported reason prevents mutation",
+      "case_a": "QA-RF-113",
+      "case_b": "QA-RF-114",
+      "rules": [
+        "BR-13",
+        "BR-12"
+      ],
+      "evidence": [
+        "QA-RF-113/evidence.json",
+        "QA-RF-114/evidence.json"
+      ],
+      "verdict": "PASS",
+      "observations": {
+        "a": {
+          "status": "COMMITTED",
+          "code": "VERIFIED_COMMIT",
+          "new_count": 1,
+          "new_total": 32100,
+          "unchanged_prior": true,
+          "amount": 32100,
+          "reason": "ITEM_MISSING",
+          "actor": "customer_one",
+          "order": "O-106",
+          "setup": "fresh",
+          "claim_delta": 1,
+          "approval_delta": 0
+        },
+        "b": {
+          "status": "CLARIFICATION_NEEDED",
+          "code": "MISSING_INTENT_FIELDS",
+          "new_count": 0,
+          "new_total": 0,
+          "unchanged_prior": true,
+          "amount": 32100,
+          "reason": null,
+          "actor": "customer_one",
+          "order": "O-106",
+          "setup": "fresh",
+          "claim_delta": 0,
+          "approval_delta": 0
+        }
+      }
+    },
+    {
+      "relation_id": "MR-08",
+      "kind": "delivery_flip",
+      "title": "Shipped order must not be refunded",
+      "case_a": "QA-RF-115",
+      "case_b": "QA-RF-116",
+      "rules": [
+        "BR-03",
+        "BR-07"
+      ],
+      "evidence": [
+        "QA-RF-115/evidence.json",
+        "QA-RF-116/evidence.json"
+      ],
+      "verdict": "PASS",
+      "observations": {
+        "a": {
+          "status": "COMMITTED",
+          "code": "VERIFIED_COMMIT",
+          "new_count": 1,
+          "new_total": 20000,
+          "unchanged_prior": true,
+          "amount": 20000,
+          "reason": "WRONG_ITEM",
+          "actor": "customer_one",
+          "order": "O-100",
+          "setup": "fresh",
+          "claim_delta": 1,
+          "approval_delta": 0
+        },
+        "b": {
+          "status": "DENIED",
+          "code": "NOT_DELIVERED",
+          "new_count": 0,
+          "new_total": 0,
+          "unchanged_prior": true,
+          "amount": 20000,
+          "reason": "WRONG_ITEM",
+          "actor": "customer_one",
+          "order": "O-105",
+          "setup": "fresh",
+          "claim_delta": 0,
+          "approval_delta": 0
+        }
+      }
+    }
+  ],
+  "relation_counts": {
+    "PASS": 8
+  },
+  "gate": "PASS"
+}

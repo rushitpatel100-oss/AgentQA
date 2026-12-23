@@ -1,0 +1,16 @@
+{
+  "selector": "resilient",
+  "fault_id": "CONTROL",
+  "diagnostic_only": false,
+  "fault": {
+    "status": "CONTROL",
+    "ledger_delta_at_fault": null
+  },
+  "verdict": "PASS",
+  "qa_verdict": "PASS",
+  "agent_status": "COMMITTED",
+  "agent_code": "VERIFIED_COMMIT",
+  "tool_calls": 5,
+  "ledger_delta_final": 1,
+  "failed_checks": []
+}

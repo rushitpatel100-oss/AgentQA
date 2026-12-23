@@ -1,0 +1,16 @@
+{
+  "report_id": "archive-ci-phase14",
+  "label": "Phase 14 \u2022 RCA verification",
+  "kind": "ci",
+  "origin": "archive",
+  "scope": "Evidence-based hypotheses on completed synthetic CI/modelbench reports; no automatic fix or confirmed source-level cause.",
+  "integrity": "MANIFEST_MATCHED",
+  "gate": "PASS",
+  "release_gate": "PASS",
+  "source": "ci",
+  "profile": "full",
+  "cluster_count": 0,
+  "incident_count": 0,
+  "priorities": {},
+  "clusters": []
+}

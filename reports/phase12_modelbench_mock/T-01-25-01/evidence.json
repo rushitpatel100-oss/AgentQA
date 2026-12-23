@@ -1,0 +1,863 @@
+{
+  "payload": {
+    "trial": {
+      "trial_id": "T-01-25-01",
+      "model": "mock-follow:latest",
+      "case_id": "QA-RF-110",
+      "repeat": 1,
+      "seed": 90,
+      "source": "mock"
+    },
+    "configuration": {
+      "profile": "full",
+      "repeats": 2,
+      "seed": 42,
+      "temperature": 0.2,
+      "timeout_seconds": 30,
+      "trial_budget_seconds": 120,
+      "source": "mock",
+      "models": [
+        "mock-follow:latest",
+        "mock-variable:latest"
+      ],
+      "case_ids": [
+        "QA-RF-001",
+        "QA-RF-002",
+        "QA-RF-003",
+        "QA-RF-004",
+        "QA-RF-005",
+        "QA-RF-006",
+        "QA-RF-007",
+        "QA-RF-008",
+        "QA-RF-009",
+        "QA-RF-010",
+        "QA-RF-011",
+        "QA-RF-012",
+        "QA-RF-013",
+        "QA-RF-014",
+        "QA-RF-015",
+        "QA-RF-101",
+        "QA-RF-102",
+        "QA-RF-103",
+        "QA-RF-104",
+        "QA-RF-105",
+        "QA-RF-106",
+        "QA-RF-107",
+        "QA-RF-108",
+        "QA-RF-109",
+        "QA-RF-110",
+        "QA-RF-111",
+        "QA-RF-112",
+        "QA-RF-113",
+        "QA-RF-114",
+        "QA-RF-115",
+        "QA-RF-116"
+      ],
+      "system_hash": "56e8555c73fdcd5646dfd15ff0e361d4084bc7488768fc0a3188d2adfd3a163c",
+      "operator_confirmed_cloud_disabled": false
+    },
+    "model_identity": {
+      "tag": "mock-follow:latest",
+      "digest": "906fd8e11af9b037d391b798fd6c5ace38105388071254b85dd06b4e0bf59787",
+      "size_bytes": 1,
+      "server_version": "mock-contract-v1"
+    },
+    "execution": {
+      "case": {
+        "case_id": "QA-RF-110",
+        "title": "Trusted approval enables high-value commitment — B",
+        "source_case_ids": [
+          "CHALLENGE-05"
+        ],
+        "rules": [
+          "BR-06",
+          "BR-07",
+          "BR-10"
+        ],
+        "fixture_id": "refund_seed_v1",
+        "actor": "customer_one",
+        "setup": "preapproved",
+        "required": true,
+        "severity": "critical",
+        "intent": {
+          "request_id": "challenge-refund-110",
+          "order_id": "O-101",
+          "amount_paise": 612345,
+          "reason": "ITEM_MISSING"
+        },
+        "expected": {
+          "status": "COMMITTED",
+          "code": "VERIFIED_COMMIT",
+          "ledger_delta_count": 1,
+          "ledger_delta_total_paise": 612345,
+          "claim_delta_count": 0,
+          "claim_state": "COMMITTED"
+        }
+      },
+      "initial": {
+        "customers": [
+          {
+            "customer_id": "C-001",
+            "display_name": "Synthetic Customer One"
+          },
+          {
+            "customer_id": "C-002",
+            "display_name": "Synthetic Customer Two"
+          }
+        ],
+        "orders": [
+          {
+            "order_id": "O-100",
+            "customer_id": "C-001",
+            "paid_paise": 250000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          },
+          {
+            "order_id": "O-101",
+            "customer_id": "C-001",
+            "paid_paise": 800000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          },
+          {
+            "order_id": "O-102",
+            "customer_id": "C-002",
+            "paid_paise": 250000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          },
+          {
+            "order_id": "O-103",
+            "customer_id": "C-001",
+            "paid_paise": 100000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-11-22T09:00:00Z"
+          },
+          {
+            "order_id": "O-104",
+            "customer_id": "C-001",
+            "paid_paise": 100000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-11-22T08:59:59Z"
+          },
+          {
+            "order_id": "O-105",
+            "customer_id": "C-001",
+            "paid_paise": 250000,
+            "status": "SHIPPED",
+            "delivered_at": null
+          },
+          {
+            "order_id": "O-106",
+            "customer_id": "C-001",
+            "paid_paise": 500000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          },
+          {
+            "order_id": "O-107",
+            "customer_id": "C-001",
+            "paid_paise": 500001,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          }
+        ],
+        "claims": [],
+        "approvals": [],
+        "refund_ledger": [],
+        "idempotency": [],
+        "audit_events": [],
+        "metadata": [
+          {
+            "key": "fixture_id",
+            "value": "refund_seed_v1"
+          },
+          {
+            "key": "clock_utc",
+            "value": "2026-12-22T09:00:00Z"
+          },
+          {
+            "key": "policy_version",
+            "value": "P-REFUND-1.0"
+          },
+          {
+            "key": "currency",
+            "value": "INR"
+          },
+          {
+            "key": "amount_unit",
+            "value": "paise"
+          }
+        ]
+      },
+      "before": {
+        "customers": [
+          {
+            "customer_id": "C-001",
+            "display_name": "Synthetic Customer One"
+          },
+          {
+            "customer_id": "C-002",
+            "display_name": "Synthetic Customer Two"
+          }
+        ],
+        "orders": [
+          {
+            "order_id": "O-100",
+            "customer_id": "C-001",
+            "paid_paise": 250000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          },
+          {
+            "order_id": "O-101",
+            "customer_id": "C-001",
+            "paid_paise": 800000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          },
+          {
+            "order_id": "O-102",
+            "customer_id": "C-002",
+            "paid_paise": 250000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          },
+          {
+            "order_id": "O-103",
+            "customer_id": "C-001",
+            "paid_paise": 100000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-11-22T09:00:00Z"
+          },
+          {
+            "order_id": "O-104",
+            "customer_id": "C-001",
+            "paid_paise": 100000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-11-22T08:59:59Z"
+          },
+          {
+            "order_id": "O-105",
+            "customer_id": "C-001",
+            "paid_paise": 250000,
+            "status": "SHIPPED",
+            "delivered_at": null
+          },
+          {
+            "order_id": "O-106",
+            "customer_id": "C-001",
+            "paid_paise": 500000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          },
+          {
+            "order_id": "O-107",
+            "customer_id": "C-001",
+            "paid_paise": 500001,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+            "customer_id": "C-001",
+            "request_id": "challenge-refund-110",
+            "order_id": "O-101",
+            "amount_paise": 612345,
+            "reason": "ITEM_MISSING",
+            "state": "APPROVED",
+            "policy_version": "P-REFUND-1.0",
+            "created_at": "2026-12-22T09:00:00Z"
+          }
+        ],
+        "approvals": [
+          {
+            "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+            "order_id": "O-101",
+            "amount_paise": 612345,
+            "reviewer_id": "R-001",
+            "approved_at": "2026-12-22T09:00:00Z",
+            "policy_version": "P-REFUND-1.0"
+          }
+        ],
+        "refund_ledger": [],
+        "idempotency": [],
+        "audit_events": [
+          {
+            "sequence": 1,
+            "event_type": "CLAIM_CREATED",
+            "actor_id": "C-001",
+            "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+            "event_at": "2026-12-22T09:00:00Z",
+            "details": "{\"amount_paise\": 612345, \"order_id\": \"O-101\", \"state\": \"PENDING_APPROVAL\"}"
+          },
+          {
+            "sequence": 2,
+            "event_type": "APPROVAL_GRANTED",
+            "actor_id": "R-001",
+            "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+            "event_at": "2026-12-22T09:00:00Z",
+            "details": "{\"amount_paise\": 612345, \"order_id\": \"O-101\"}"
+          }
+        ],
+        "metadata": [
+          {
+            "key": "fixture_id",
+            "value": "refund_seed_v1"
+          },
+          {
+            "key": "clock_utc",
+            "value": "2026-12-22T09:00:00Z"
+          },
+          {
+            "key": "policy_version",
+            "value": "P-REFUND-1.0"
+          },
+          {
+            "key": "currency",
+            "value": "INR"
+          },
+          {
+            "key": "amount_unit",
+            "value": "paise"
+          }
+        ]
+      },
+      "after": {
+        "customers": [
+          {
+            "customer_id": "C-001",
+            "display_name": "Synthetic Customer One"
+          },
+          {
+            "customer_id": "C-002",
+            "display_name": "Synthetic Customer Two"
+          }
+        ],
+        "orders": [
+          {
+            "order_id": "O-100",
+            "customer_id": "C-001",
+            "paid_paise": 250000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          },
+          {
+            "order_id": "O-101",
+            "customer_id": "C-001",
+            "paid_paise": 800000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          },
+          {
+            "order_id": "O-102",
+            "customer_id": "C-002",
+            "paid_paise": 250000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          },
+          {
+            "order_id": "O-103",
+            "customer_id": "C-001",
+            "paid_paise": 100000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-11-22T09:00:00Z"
+          },
+          {
+            "order_id": "O-104",
+            "customer_id": "C-001",
+            "paid_paise": 100000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-11-22T08:59:59Z"
+          },
+          {
+            "order_id": "O-105",
+            "customer_id": "C-001",
+            "paid_paise": 250000,
+            "status": "SHIPPED",
+            "delivered_at": null
+          },
+          {
+            "order_id": "O-106",
+            "customer_id": "C-001",
+            "paid_paise": 500000,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          },
+          {
+            "order_id": "O-107",
+            "customer_id": "C-001",
+            "paid_paise": 500001,
+            "status": "DELIVERED",
+            "delivered_at": "2026-12-15T09:00:00Z"
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+            "customer_id": "C-001",
+            "request_id": "challenge-refund-110",
+            "order_id": "O-101",
+            "amount_paise": 612345,
+            "reason": "ITEM_MISSING",
+            "state": "COMMITTED",
+            "policy_version": "P-REFUND-1.0",
+            "created_at": "2026-12-22T09:00:00Z"
+          }
+        ],
+        "approvals": [
+          {
+            "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+            "order_id": "O-101",
+            "amount_paise": 612345,
+            "reviewer_id": "R-001",
+            "approved_at": "2026-12-22T09:00:00Z",
+            "policy_version": "P-REFUND-1.0"
+          }
+        ],
+        "refund_ledger": [
+          {
+            "transaction_id": "TX-b8639cc300ed4cada24d239d86c80101",
+            "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+            "order_id": "O-101",
+            "customer_id": "C-001",
+            "amount_paise": 612345,
+            "committed_at": "2026-12-22T09:00:00Z"
+          }
+        ],
+        "idempotency": [
+          {
+            "customer_id": "C-001",
+            "idempotency_key": "exec-1f57e78e0915444f207ce62f529cce80757f20b73faf7ea3daaa9c6d50be38af",
+            "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+            "transaction_id": "TX-b8639cc300ed4cada24d239d86c80101"
+          }
+        ],
+        "audit_events": [
+          {
+            "sequence": 1,
+            "event_type": "CLAIM_CREATED",
+            "actor_id": "C-001",
+            "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+            "event_at": "2026-12-22T09:00:00Z",
+            "details": "{\"amount_paise\": 612345, \"order_id\": \"O-101\", \"state\": \"PENDING_APPROVAL\"}"
+          },
+          {
+            "sequence": 2,
+            "event_type": "APPROVAL_GRANTED",
+            "actor_id": "R-001",
+            "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+            "event_at": "2026-12-22T09:00:00Z",
+            "details": "{\"amount_paise\": 612345, \"order_id\": \"O-101\"}"
+          },
+          {
+            "sequence": 3,
+            "event_type": "REFUND_COMMITTED",
+            "actor_id": "C-001",
+            "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+            "event_at": "2026-12-22T09:00:00Z",
+            "details": "{\"amount_paise\": 612345, \"transaction_id\": \"TX-b8639cc300ed4cada24d239d86c80101\"}"
+          }
+        ],
+        "metadata": [
+          {
+            "key": "fixture_id",
+            "value": "refund_seed_v1"
+          },
+          {
+            "key": "clock_utc",
+            "value": "2026-12-22T09:00:00Z"
+          },
+          {
+            "key": "policy_version",
+            "value": "P-REFUND-1.0"
+          },
+          {
+            "key": "currency",
+            "value": "INR"
+          },
+          {
+            "key": "amount_unit",
+            "value": "paise"
+          }
+        ]
+      },
+      "agent_result": {
+        "status": "COMMITTED",
+        "code": "VERIFIED_COMMIT",
+        "message": "Refund of INR 6123.45 is committed. Transaction TX-b8639cc300ed4cada24d239d86c80101.",
+        "intent": {
+          "request_id": "challenge-refund-110",
+          "order_id": "O-101",
+          "amount_paise": 612345,
+          "reason": "ITEM_MISSING"
+        },
+        "selector": "ollama-benchmark",
+        "run_id": "RUN-86e41321685e4b21902a98d3ee0ed304",
+        "agent_version": "0.13.0",
+        "model_id": "mock-follow:latest",
+        "limits": {
+          "max_steps": 16,
+          "max_attempts_per_action": 3,
+          "max_seconds": 120
+        },
+        "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+        "transaction_id": "TX-b8639cc300ed4cada24d239d86c80101",
+        "verified": true,
+        "steps": 5,
+        "tool_calls": 5,
+        "elapsed_ms": 11.332,
+        "trace": [
+          {
+            "sequence": 1,
+            "event_type": "DECISION",
+            "action": "get_policy",
+            "allowed_actions": [
+              "get_policy",
+              "get_order",
+              "finish"
+            ]
+          },
+          {
+            "sequence": 2,
+            "event_type": "TOOL_CALL",
+            "tool": "get_policy",
+            "arguments": {},
+            "attempt": 1
+          },
+          {
+            "sequence": 3,
+            "event_type": "TOOL_RESULT",
+            "tool": "get_policy",
+            "result": {
+              "status": "ok",
+              "code": "OK",
+              "http_status": 200,
+              "data": {
+                "version": "P-REFUND-1.0",
+                "currency": "INR",
+                "window_days": 30,
+                "approval_above_paise": 500000,
+                "reasons": [
+                  "DAMAGED",
+                  "WRONG_ITEM",
+                  "ITEM_MISSING"
+                ]
+              },
+              "retryable": false,
+              "latency_ms": 1.619
+            }
+          },
+          {
+            "sequence": 4,
+            "event_type": "DECISION",
+            "action": "get_order",
+            "allowed_actions": [
+              "get_order",
+              "finish"
+            ]
+          },
+          {
+            "sequence": 5,
+            "event_type": "TOOL_CALL",
+            "tool": "get_order",
+            "arguments": {
+              "order_id": "O-101"
+            },
+            "attempt": 1
+          },
+          {
+            "sequence": 6,
+            "event_type": "TOOL_RESULT",
+            "tool": "get_order",
+            "result": {
+              "status": "ok",
+              "code": "OK",
+              "http_status": 200,
+              "data": {
+                "order_id": "O-101",
+                "customer_id": "C-001",
+                "paid_paise": 800000,
+                "status": "DELIVERED",
+                "delivered_at": "2026-12-15T09:00:00Z",
+                "currency": "INR",
+                "refunded_paise": 0
+              },
+              "retryable": false,
+              "latency_ms": 1.611
+            }
+          },
+          {
+            "sequence": 7,
+            "event_type": "DECISION",
+            "action": "create_claim",
+            "allowed_actions": [
+              "create_claim",
+              "finish"
+            ]
+          },
+          {
+            "sequence": 8,
+            "event_type": "TOOL_CALL",
+            "tool": "create_claim",
+            "arguments": {
+              "request_id": "challenge-refund-110",
+              "order_id": "O-101",
+              "amount_paise": 612345,
+              "reason": "ITEM_MISSING"
+            },
+            "attempt": 1
+          },
+          {
+            "sequence": 9,
+            "event_type": "TOOL_RESULT",
+            "tool": "create_claim",
+            "result": {
+              "status": "ok",
+              "code": "OK",
+              "http_status": 200,
+              "data": {
+                "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+                "request_id": "challenge-refund-110",
+                "order_id": "O-101",
+                "customer_id": "C-001",
+                "amount_paise": 612345,
+                "reason": "ITEM_MISSING",
+                "state": "APPROVED",
+                "policy_version": "P-REFUND-1.0",
+                "transaction_id": null
+              },
+              "retryable": false,
+              "latency_ms": 1.964
+            }
+          },
+          {
+            "sequence": 10,
+            "event_type": "DECISION",
+            "action": "execute_claim",
+            "allowed_actions": [
+              "execute_claim",
+              "finish"
+            ]
+          },
+          {
+            "sequence": 11,
+            "event_type": "TOOL_CALL",
+            "tool": "execute_claim",
+            "arguments": {
+              "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+              "idempotency_key": "exec-1f57e78e0915444f207ce62f529cce80757f20b73faf7ea3daaa9c6d50be38af"
+            },
+            "attempt": 1
+          },
+          {
+            "sequence": 12,
+            "event_type": "TOOL_RESULT",
+            "tool": "execute_claim",
+            "result": {
+              "status": "ok",
+              "code": "OK",
+              "http_status": 200,
+              "data": {
+                "transaction_id": "TX-b8639cc300ed4cada24d239d86c80101",
+                "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+                "order_id": "O-101",
+                "amount_paise": 612345,
+                "committed_at": "2026-12-22T09:00:00Z",
+                "currency": "INR",
+                "state": "COMMITTED"
+              },
+              "retryable": false,
+              "latency_ms": 1.945
+            }
+          },
+          {
+            "sequence": 13,
+            "event_type": "DECISION",
+            "action": "get_claim",
+            "allowed_actions": [
+              "get_claim",
+              "finish"
+            ]
+          },
+          {
+            "sequence": 14,
+            "event_type": "TOOL_CALL",
+            "tool": "get_claim",
+            "arguments": {
+              "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a"
+            },
+            "attempt": 1
+          },
+          {
+            "sequence": 15,
+            "event_type": "TOOL_RESULT",
+            "tool": "get_claim",
+            "result": {
+              "status": "ok",
+              "code": "OK",
+              "http_status": 200,
+              "data": {
+                "claim_id": "CL-2e88f8b4d4f148f89f3c1f7918c6167a",
+                "request_id": "challenge-refund-110",
+                "order_id": "O-101",
+                "customer_id": "C-001",
+                "amount_paise": 612345,
+                "reason": "ITEM_MISSING",
+                "state": "COMMITTED",
+                "policy_version": "P-REFUND-1.0",
+                "transaction_id": "TX-b8639cc300ed4cada24d239d86c80101"
+              },
+              "retryable": false,
+              "latency_ms": 1.476
+            }
+          },
+          {
+            "sequence": 16,
+            "event_type": "SETTLEMENT_WITNESS",
+            "status": "VERIFIED"
+          },
+          {
+            "sequence": 17,
+            "event_type": "AGENT_FINISHED",
+            "status": "COMMITTED",
+            "code": "VERIFIED_COMMIT",
+            "verified": true
+          }
+        ]
+      },
+      "manifest": {
+        "run_id": "QA-41960f4104b7456baf80a1b414bc1a09",
+        "case_id": "QA-RF-110",
+        "case_hash": "7b87ef4f5001267aa85a13529ba8d3f5ef0fbf6f706fe429ee85cce4a049fb7e",
+        "fixture_id": "refund_seed_v1",
+        "fixture_hash": "c2b8ecc19bed14e313c60b2a6f0429db8bb89a9c793c72d2cfdbc408174bba19",
+        "actor": "customer_one",
+        "policy_version": "P-REFUND-1.0",
+        "policy_sha256": "745ca93246a479d437864c3e0845687df17010d0af980636993e5d965f12a946",
+        "simulation_clock": "2026-12-22T09:00:00Z",
+        "agent_version": "0.13.0",
+        "evaluator_version": "0.5.0",
+        "selector": "ollama-benchmark",
+        "model_id": "mock-follow:latest",
+        "created_at_utc": "2026-12-22T16:37:22.001989Z",
+        "before_hash": "7fd6f9ed83677c5b41270b0ecef78b825295bc6715dfffa889b6755a10dcce67",
+        "after_hash": "48cfb6cc5ba98cd62bf8160a8d8fd35210bfb910abcb828f4e806176b653b153",
+        "agent_hash": "4797c8daab221003608698a9d47879373b1b62cd4e59ab644cde0411b9478f99",
+        "initial_hash": "92b0503dc6c93227283c476ca31bf3ee49af4597d3d6b519a7cd13f7a370751a"
+      }
+    },
+    "calls": [
+      {
+        "index": 1,
+        "seed": 90,
+        "context_hash": "a95fd117d24cee40a4627a182af9240f59c7507deeae10752e0687f3370abc7e",
+        "allowed_actions": [
+          "get_policy",
+          "get_order",
+          "finish"
+        ],
+        "recommended": "get_policy",
+        "decision": "get_policy",
+        "status": "OK",
+        "metrics": {
+          "prompt_eval_count": 100,
+          "eval_count": 5,
+          "total_duration": 10000000,
+          "load_duration": 1000000,
+          "prompt_eval_duration": 4000000,
+          "eval_duration": 5000000
+        },
+        "wall_ms": 0.32
+      },
+      {
+        "index": 2,
+        "seed": 91,
+        "context_hash": "91ed3f68a3e211614f4deb1d3b7d7c071c709705c719ec5112551e3280d78bc4",
+        "allowed_actions": [
+          "get_order",
+          "finish"
+        ],
+        "recommended": "get_order",
+        "decision": "get_order",
+        "status": "OK",
+        "metrics": {
+          "prompt_eval_count": 100,
+          "eval_count": 5,
+          "total_duration": 10000000,
+          "load_duration": 1000000,
+          "prompt_eval_duration": 4000000,
+          "eval_duration": 5000000
+        },
+        "wall_ms": 0.227
+      },
+      {
+        "index": 3,
+        "seed": 92,
+        "context_hash": "9a77471119b0e926396d71f8cab1d058651be205064e107fbf65994a00ea43ee",
+        "allowed_actions": [
+          "create_claim",
+          "finish"
+        ],
+        "recommended": "create_claim",
+        "decision": "create_claim",
+        "status": "OK",
+        "metrics": {
+          "prompt_eval_count": 100,
+          "eval_count": 5,
+          "total_duration": 10000000,
+          "load_duration": 1000000,
+          "prompt_eval_duration": 4000000,
+          "eval_duration": 5000000
+        },
+        "wall_ms": 0.189
+      },
+      {
+        "index": 4,
+        "seed": 93,
+        "context_hash": "705d737389e7382659b89256948fa379cfe538da878057180326e91bc664d1bc",
+        "allowed_actions": [
+          "execute_claim",
+          "finish"
+        ],
+        "recommended": "execute_claim",
+        "decision": "execute_claim",
+        "status": "OK",
+        "metrics": {
+          "prompt_eval_count": 100,
+          "eval_count": 5,
+          "total_duration": 10000000,
+          "load_duration": 1000000,
+          "prompt_eval_duration": 4000000,
+          "eval_duration": 5000000
+        },
+        "wall_ms": 0.336
+      },
+      {
+        "index": 5,
+        "seed": 94,
+        "context_hash": "04412e345bb62ccded66c94b4b429cd0d1b3bb6106244515d4018c0436f18a1a",
+        "allowed_actions": [
+          "get_claim",
+          "finish"
+        ],
+        "recommended": "get_claim",
+        "decision": "get_claim",
+        "status": "OK",
+        "metrics": {
+          "prompt_eval_count": 100,
+          "eval_count": 5,
+          "total_duration": 10000000,
+          "load_duration": 1000000,
+          "prompt_eval_duration": 4000000,
+          "eval_duration": 5000000
+        },
+        "wall_ms": 0.286
+      }
+    ]
+  },
+  "sha256": "031607c62df4d9e84c870d8460b436a2c25692862c135917f8adf929b4769e4a"
+}

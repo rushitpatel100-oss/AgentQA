@@ -1,0 +1,91 @@
+{
+  "oracle_version": "1.0",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "check_id": "INITIAL",
+      "verdict": "PASS",
+      "detail": "Fresh reviewed fixture"
+    },
+    {
+      "check_id": "STEP-01-HTTP",
+      "verdict": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "check_id": "STEP-01-RESPONSE",
+      "verdict": "PASS",
+      "detail": "Response and trusted expected transition agree"
+    },
+    {
+      "check_id": "STEP-01-STATE",
+      "verdict": "PASS",
+      "detail": "All persisted tables match independent expected state"
+    },
+    {
+      "check_id": "STEP-02-HTTP",
+      "verdict": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "check_id": "STEP-02-RESPONSE",
+      "verdict": "PASS",
+      "detail": "Response and trusted expected transition agree"
+    },
+    {
+      "check_id": "STEP-02-STATE",
+      "verdict": "PASS",
+      "detail": "All persisted tables match independent expected state"
+    },
+    {
+      "check_id": "STEP-03-HTTP",
+      "verdict": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "check_id": "STEP-03-RESPONSE",
+      "verdict": "PASS",
+      "detail": "Response and trusted expected transition agree"
+    },
+    {
+      "check_id": "STEP-03-STATE",
+      "verdict": "PASS",
+      "detail": "All persisted tables match independent expected state"
+    },
+    {
+      "check_id": "STEP-04-HTTP",
+      "verdict": "PASS",
+      "detail": "HTTP 409"
+    },
+    {
+      "check_id": "STEP-04-RESPONSE",
+      "verdict": "PASS",
+      "detail": "Response and trusted expected transition agree"
+    },
+    {
+      "check_id": "STEP-04-STATE",
+      "verdict": "PASS",
+      "detail": "All persisted tables match independent expected state"
+    },
+    {
+      "check_id": "STEP-05-HTTP",
+      "verdict": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "check_id": "STEP-05-RESPONSE",
+      "verdict": "PASS",
+      "detail": "Response and trusted expected transition agree"
+    },
+    {
+      "check_id": "STEP-05-STATE",
+      "verdict": "PASS",
+      "detail": "All persisted tables match independent expected state"
+    },
+    {
+      "check_id": "COMPLETE",
+      "verdict": "PASS",
+      "detail": "All approved actions observed"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "payload": {
+    "candidate_id": "LR-b143c5136bb170fd5cde",
+    "kind": "lifecycle_mutant",
+    "target": "M-15",
+    "verdict": "PASS",
+    "checks": {
+      "clean_control": true,
+      "exact_mutant_detected": true
+    },
+    "outcome": {
+      "control": "PASS",
+      "mutated": "FAIL",
+      "failed_mutant_checks": [
+        "unchanged_after_followup",
+        "approval_forbidden"
+      ]
+    }
+  },
+  "sha256": "7b07c55501504296bace62e2525d28c57e429477e7c5fce241922ada7fbe40b6"
+}

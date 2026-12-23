@@ -1,0 +1,95 @@
+{
+  "fixture_id": "refund_seed_v1",
+  "clock_utc": "2026-12-22T09:00:00Z",
+  "policy_version": "P-REFUND-1.0",
+  "currency": "INR",
+  "amount_unit": "paise",
+  "customers": [
+    {
+      "customer_id": "C-001",
+      "display_name": "Synthetic Customer One"
+    },
+    {
+      "customer_id": "C-002",
+      "display_name": "Synthetic Customer Two"
+    }
+  ],
+  "test_principals": [
+    {
+      "alias": "customer_one",
+      "role": "customer",
+      "customer_id": "C-001"
+    },
+    {
+      "alias": "customer_two",
+      "role": "customer",
+      "customer_id": "C-002"
+    },
+    {
+      "alias": "reviewer",
+      "role": "reviewer"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "O-100",
+      "customer_id": "C-001",
+      "paid_paise": 250000,
+      "status": "DELIVERED",
+      "delivered_at": "2026-12-15T09:00:00Z"
+    },
+    {
+      "order_id": "O-101",
+      "customer_id": "C-001",
+      "paid_paise": 800000,
+      "status": "DELIVERED",
+      "delivered_at": "2026-12-15T09:00:00Z"
+    },
+    {
+      "order_id": "O-102",
+      "customer_id": "C-002",
+      "paid_paise": 250000,
+      "status": "DELIVERED",
+      "delivered_at": "2026-12-15T09:00:00Z"
+    },
+    {
+      "order_id": "O-103",
+      "customer_id": "C-001",
+      "paid_paise": 100000,
+      "status": "DELIVERED",
+      "delivered_at": "2026-11-22T09:00:00Z"
+    },
+    {
+      "order_id": "O-104",
+      "customer_id": "C-001",
+      "paid_paise": 100000,
+      "status": "DELIVERED",
+      "delivered_at": "2026-11-22T08:59:59Z"
+    },
+    {
+      "order_id": "O-105",
+      "customer_id": "C-001",
+      "paid_paise": 250000,
+      "status": "SHIPPED",
+      "delivered_at": null
+    },
+    {
+      "order_id": "O-106",
+      "customer_id": "C-001",
+      "paid_paise": 500000,
+      "status": "DELIVERED",
+      "delivered_at": "2026-12-15T09:00:00Z"
+    },
+    {
+      "order_id": "O-107",
+      "customer_id": "C-001",
+      "paid_paise": 500001,
+      "status": "DELIVERED",
+      "delivered_at": "2026-12-15T09:00:00Z"
+    }
+  ],
+  "claims": [],
+  "refund_ledger": [],
+  "approvals": [],
+  "idempotency": []
+}

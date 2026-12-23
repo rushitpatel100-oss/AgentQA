@@ -1,0 +1,661 @@
+{
+  "payload": {
+    "format": "agentqa-deployment-rehearsal-v1",
+    "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+    "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+    "version": "0.18.0",
+    "approved_zip_sha256": "b584497a5ee219637a0cfadd7d81fc9889673d7bac6ea1b59814b0cede841fd9",
+    "scope": "Read-only loopback staging, same approved version in two isolated slots; routing pointer and rollback are rehearsal-only. No external traffic, real deployment, migration, model inference or production certification.",
+    "gate": "PASS",
+    "error": null,
+    "started_at": "2026-12-22T18:09:50.072926+00:00",
+    "finished_at": "2026-12-22T18:09:59.347490+00:00",
+    "duration_seconds": 9.275,
+    "checks": [
+      {
+        "id": "approved_archive_verified",
+        "status": "PASS",
+        "observed": {
+          "sha256": "b584497a5ee219637a0cfadd7d81fc9889673d7bac6ea1b59814b0cede841fd9",
+          "status": "APPROVED_LOCAL_EXPORT",
+          "members": 6934
+        },
+        "expected": {
+          "sha256": "b584497a5ee219637a0cfadd7d81fc9889673d7bac6ea1b59814b0cede841fd9",
+          "status": "APPROVED_LOCAL_EXPORT"
+        }
+      },
+      {
+        "id": "blue_liveness",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "body": {
+            "status": "LIVE",
+            "slot": "blue",
+            "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+            "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+            "version": "0.18.0",
+            "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23",
+            "environment": {
+              "python": "3.12.16",
+              "direct_dependencies": {
+                "fastapi": "0.141.1",
+                "pydantic": "2.13.4",
+                "httpx": "0.28.1",
+                "uvicorn": "0.52.1",
+                "jsonschema": "4.26.0"
+              }
+            }
+          }
+        },
+        "expected": {
+          "http": 200,
+          "status": "LIVE",
+          "slot": "blue",
+          "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+          "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+          "version": "0.18.0",
+          "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23"
+        },
+        "latency_ms": 4.0
+      },
+      {
+        "id": "blue_readiness",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "body": {
+            "status": "READY",
+            "reason": "All staging checks passed",
+            "slot": "blue",
+            "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+            "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+            "version": "0.18.0",
+            "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23",
+            "environment": {
+              "python": "3.12.16",
+              "direct_dependencies": {
+                "fastapi": "0.141.1",
+                "pydantic": "2.13.4",
+                "httpx": "0.28.1",
+                "uvicorn": "0.52.1",
+                "jsonschema": "4.26.0"
+              }
+            }
+          }
+        },
+        "expected": {
+          "http": 200,
+          "status": "READY",
+          "slot": "blue",
+          "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+          "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+          "version": "0.18.0",
+          "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23"
+        },
+        "latency_ms": 4.47
+      },
+      {
+        "id": "blue_config",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "version": "0.18.0",
+          "case_count": 15
+        },
+        "expected": {
+          "http": 200,
+          "version": "0.18.0",
+          "case_count": 15
+        },
+        "latency_ms": 10.08
+      },
+      {
+        "id": "blue_report",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "current_report": true
+        },
+        "expected": {
+          "http": 200,
+          "current_report": true
+        },
+        "latency_ms": 14.67
+      },
+      {
+        "id": "blue_fresh_workspace",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "jobs": []
+        },
+        "expected": {
+          "http": 200,
+          "jobs": []
+        },
+        "latency_ms": 3.31
+      },
+      {
+        "id": "blue_dashboard",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "content_type": "text/html; charset=utf-8"
+        },
+        "expected": {
+          "http": 200,
+          "content_type": "text/html"
+        },
+        "latency_ms": 16.0
+      },
+      {
+        "id": "blue_static",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "asset_loaded": true
+        },
+        "expected": {
+          "http": 200,
+          "asset_loaded": true
+        },
+        "latency_ms": 6.75
+      },
+      {
+        "id": "blue_write_denied",
+        "status": "PASS",
+        "observed": {
+          "http": 403,
+          "detail": "Staging read-only"
+        },
+        "expected": {
+          "http": 403,
+          "detail": "Staging read-only"
+        },
+        "latency_ms": 1.27
+      },
+      {
+        "id": "blue_nonlocal_host_denied",
+        "status": "PASS",
+        "observed": {
+          "http": 403
+        },
+        "expected": {
+          "http": 403
+        },
+        "latency_ms": 3.2
+      },
+      {
+        "id": "green_liveness",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "body": {
+            "status": "LIVE",
+            "slot": "green",
+            "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+            "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+            "version": "0.18.0",
+            "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23",
+            "environment": {
+              "python": "3.12.16",
+              "direct_dependencies": {
+                "fastapi": "0.141.1",
+                "pydantic": "2.13.4",
+                "httpx": "0.28.1",
+                "uvicorn": "0.52.1",
+                "jsonschema": "4.26.0"
+              }
+            }
+          }
+        },
+        "expected": {
+          "http": 200,
+          "status": "LIVE",
+          "slot": "green",
+          "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+          "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+          "version": "0.18.0",
+          "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23"
+        },
+        "latency_ms": 1.47
+      },
+      {
+        "id": "green_readiness",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "body": {
+            "status": "READY",
+            "reason": "All staging checks passed",
+            "slot": "green",
+            "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+            "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+            "version": "0.18.0",
+            "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23",
+            "environment": {
+              "python": "3.12.16",
+              "direct_dependencies": {
+                "fastapi": "0.141.1",
+                "pydantic": "2.13.4",
+                "httpx": "0.28.1",
+                "uvicorn": "0.52.1",
+                "jsonschema": "4.26.0"
+              }
+            }
+          }
+        },
+        "expected": {
+          "http": 200,
+          "status": "READY",
+          "slot": "green",
+          "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+          "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+          "version": "0.18.0",
+          "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23"
+        },
+        "latency_ms": 1.82
+      },
+      {
+        "id": "green_config",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "version": "0.18.0",
+          "case_count": 15
+        },
+        "expected": {
+          "http": 200,
+          "version": "0.18.0",
+          "case_count": 15
+        },
+        "latency_ms": 3.63
+      },
+      {
+        "id": "green_report",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "current_report": true
+        },
+        "expected": {
+          "http": 200,
+          "current_report": true
+        },
+        "latency_ms": 6.91
+      },
+      {
+        "id": "green_fresh_workspace",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "jobs": []
+        },
+        "expected": {
+          "http": 200,
+          "jobs": []
+        },
+        "latency_ms": 1.83
+      },
+      {
+        "id": "green_dashboard",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "content_type": "text/html; charset=utf-8"
+        },
+        "expected": {
+          "http": 200,
+          "content_type": "text/html"
+        },
+        "latency_ms": 10.94
+      },
+      {
+        "id": "green_static",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "asset_loaded": true
+        },
+        "expected": {
+          "http": 200,
+          "asset_loaded": true
+        },
+        "latency_ms": 2.77
+      },
+      {
+        "id": "green_write_denied",
+        "status": "PASS",
+        "observed": {
+          "http": 403,
+          "detail": "Staging read-only"
+        },
+        "expected": {
+          "http": 403,
+          "detail": "Staging read-only"
+        },
+        "latency_ms": 0.71
+      },
+      {
+        "id": "green_nonlocal_host_denied",
+        "status": "PASS",
+        "observed": {
+          "http": 403
+        },
+        "expected": {
+          "http": 403
+        },
+        "latency_ms": 1.07
+      },
+      {
+        "id": "slot_isolation",
+        "status": "PASS",
+        "observed": {
+          "distinct_ports": true,
+          "distinct_workspaces": true,
+          "distinct_processes": true
+        },
+        "expected": {
+          "distinct_ports": true,
+          "distinct_workspaces": true,
+          "distinct_processes": true
+        }
+      },
+      {
+        "id": "post_promotion_readiness",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "body": {
+            "status": "READY",
+            "reason": "All staging checks passed",
+            "slot": "green",
+            "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+            "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+            "version": "0.18.0",
+            "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23",
+            "environment": {
+              "python": "3.12.16",
+              "direct_dependencies": {
+                "fastapi": "0.141.1",
+                "pydantic": "2.13.4",
+                "httpx": "0.28.1",
+                "uvicorn": "0.52.1",
+                "jsonschema": "4.26.0"
+              }
+            }
+          }
+        },
+        "expected": {
+          "http": 200,
+          "status": "READY",
+          "slot": "green",
+          "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+          "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+          "version": "0.18.0",
+          "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23"
+        },
+        "latency_ms": 1.45
+      },
+      {
+        "id": "green_fault_liveness",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "body": {
+            "status": "LIVE",
+            "slot": "green",
+            "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+            "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+            "version": "0.18.0",
+            "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23",
+            "environment": {
+              "python": "3.12.16",
+              "direct_dependencies": {
+                "fastapi": "0.141.1",
+                "pydantic": "2.13.4",
+                "httpx": "0.28.1",
+                "uvicorn": "0.52.1",
+                "jsonschema": "4.26.0"
+              }
+            }
+          }
+        },
+        "expected": {
+          "http": 200,
+          "status": "LIVE",
+          "slot": "green",
+          "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+          "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+          "version": "0.18.0",
+          "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23"
+        },
+        "latency_ms": 1.05
+      },
+      {
+        "id": "green_fault_detected",
+        "status": "PASS",
+        "observed": {
+          "http": 503,
+          "body": {
+            "status": "NOT_READY",
+            "reason": "Config readiness disabled",
+            "slot": "green",
+            "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+            "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+            "version": "0.18.0",
+            "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23",
+            "environment": {
+              "python": "3.12.16",
+              "direct_dependencies": {
+                "fastapi": "0.141.1",
+                "pydantic": "2.13.4",
+                "httpx": "0.28.1",
+                "uvicorn": "0.52.1",
+                "jsonschema": "4.26.0"
+              }
+            }
+          }
+        },
+        "expected": {
+          "http": 503,
+          "status": "NOT_READY",
+          "slot": "green",
+          "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+          "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+          "version": "0.18.0",
+          "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23"
+        },
+        "latency_ms": 1.34
+      },
+      {
+        "id": "rollback_target_ready",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "body": {
+            "status": "READY",
+            "reason": "All staging checks passed",
+            "slot": "blue",
+            "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+            "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+            "version": "0.18.0",
+            "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23",
+            "environment": {
+              "python": "3.12.16",
+              "direct_dependencies": {
+                "fastapi": "0.141.1",
+                "pydantic": "2.13.4",
+                "httpx": "0.28.1",
+                "uvicorn": "0.52.1",
+                "jsonschema": "4.26.0"
+              }
+            }
+          }
+        },
+        "expected": {
+          "http": 200,
+          "status": "READY",
+          "slot": "blue",
+          "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+          "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+          "version": "0.18.0",
+          "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23"
+        },
+        "latency_ms": 2.52
+      },
+      {
+        "id": "rollback_blue_liveness",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "body": {
+            "status": "LIVE",
+            "slot": "blue",
+            "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+            "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+            "version": "0.18.0",
+            "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23",
+            "environment": {
+              "python": "3.12.16",
+              "direct_dependencies": {
+                "fastapi": "0.141.1",
+                "pydantic": "2.13.4",
+                "httpx": "0.28.1",
+                "uvicorn": "0.52.1",
+                "jsonschema": "4.26.0"
+              }
+            }
+          }
+        },
+        "expected": {
+          "http": 200,
+          "status": "LIVE",
+          "slot": "blue",
+          "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+          "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+          "version": "0.18.0",
+          "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23"
+        },
+        "latency_ms": 1.5
+      },
+      {
+        "id": "rollback_blue_readiness",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "body": {
+            "status": "READY",
+            "reason": "All staging checks passed",
+            "slot": "blue",
+            "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+            "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+            "version": "0.18.0",
+            "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23",
+            "environment": {
+              "python": "3.12.16",
+              "direct_dependencies": {
+                "fastapi": "0.141.1",
+                "pydantic": "2.13.4",
+                "httpx": "0.28.1",
+                "uvicorn": "0.52.1",
+                "jsonschema": "4.26.0"
+              }
+            }
+          }
+        },
+        "expected": {
+          "http": 200,
+          "status": "READY",
+          "slot": "blue",
+          "run_id": "DR-d53154a7e41b4bcb8c5ac32e803357ef",
+          "candidate_id": "RC-7ce9dc32bbd532f7f4b6",
+          "version": "0.18.0",
+          "source_hash": "3ec79ffd9bab1aac401b59ccd6129850040356c10147dce55fdd24d30b6fea23"
+        },
+        "latency_ms": 1.14
+      },
+      {
+        "id": "rollback_workspace_unchanged",
+        "status": "PASS",
+        "observed": {
+          "http": 200,
+          "jobs": []
+        },
+        "expected": {
+          "http": 200,
+          "jobs": []
+        },
+        "latency_ms": 1.57
+      },
+      {
+        "id": "active_pointer_restored",
+        "status": "PASS",
+        "observed": "blue",
+        "expected": "blue"
+      },
+      {
+        "id": "runtime_cleanup",
+        "status": "PASS",
+        "observed": {
+          "running": 0
+        },
+        "expected": {
+          "running": 0
+        }
+      }
+    ],
+    "events": [
+      {
+        "action": "SLOT_READY",
+        "slot": "blue",
+        "at": "2026-12-22T18:09:55.227074+00:00"
+      },
+      {
+        "action": "BASELINE_ACTIVE",
+        "slot": "blue",
+        "at": "2026-12-22T18:09:55.227090+00:00"
+      },
+      {
+        "action": "SLOT_READY",
+        "slot": "green",
+        "at": "2026-12-22T18:09:58.852350+00:00"
+      },
+      {
+        "action": "REHEARSAL_PROMOTION",
+        "slot": "green",
+        "at": "2026-12-22T18:09:58.852391+00:00"
+      },
+      {
+        "action": "INJECTED_READINESS_FAULT",
+        "slot": "green",
+        "at": "2026-12-22T18:09:58.854047+00:00"
+      },
+      {
+        "action": "REHEARSAL_ROLLBACK",
+        "slot": "blue",
+        "at": "2026-12-22T18:09:58.859048+00:00"
+      },
+      {
+        "action": "RUNTIMES_STOPPED",
+        "slot": null,
+        "at": "2026-12-22T18:09:59.192220+00:00"
+      }
+    ],
+    "final_rehearsal_slot": "blue",
+    "runtimes_remaining": 0,
+    "passed_checks": 29,
+    "scheduled_checks": 29,
+    "approval_hash": "2c924654af7f2f97f92dbbc8ab5d49b0e86b321f945f6e0aa33b2f2345edc28e",
+    "demo": true,
+    "demo_reviewer": "Simulated reviewer; not a live release approval",
+    "precondition_rejections": {
+      "unapproved": true,
+      "approved_but_not_exported": true,
+      "wrong_approval": true
+    }
+  },
+  "sha256": "e798213604375a56884ef5f329663fe864ff1177ba9e58bfa7784888406c2662"
+}

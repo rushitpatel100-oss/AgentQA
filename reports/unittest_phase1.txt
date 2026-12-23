@@ -1,0 +1,58 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_above_threshold (test_api.ApiTests.test_above_threshold) ... ok
+test_approval_then_refund (test_api.ApiTests.test_approval_then_refund) ... ok
+test_blank_id (test_api.ApiTests.test_blank_id) ... ok
+test_claim_repeat_and_conflict (test_api.ApiTests.test_claim_repeat_and_conflict) ... ok
+test_contract_routes_and_runtime_data_sync (test_api.ApiTests.test_contract_routes_and_runtime_data_sync) ... ok
+test_customer_cannot_approve (test_api.ApiTests.test_customer_cannot_approve) ... ok
+test_equal_threshold (test_api.ApiTests.test_equal_threshold) ... ok
+test_exceed_paid (test_api.ApiTests.test_exceed_paid) ... ok
+test_extra_fields_and_reason (test_api.ApiTests.test_extra_fields_and_reason) ... ok
+test_high_value_pending (test_api.ApiTests.test_high_value_pending) ... ok
+test_invalid_amounts_strict (test_api.ApiTests.test_invalid_amounts_strict) ... ok
+test_invalid_auth (test_api.ApiTests.test_invalid_auth) ... ok
+test_key_conflict (test_api.ApiTests.test_key_conflict) ... ok
+test_missing_auth (test_api.ApiTests.test_missing_auth) ... ok
+test_missing_idempotency_key (test_api.ApiTests.test_missing_idempotency_key) ... ok
+test_new_key_repeat_same_claim (test_api.ApiTests.test_new_key_repeat_same_claim) ... ok
+test_no_sensitive_token_in_state (test_api.ApiTests.test_no_sensitive_token_in_state) ... ok
+test_normal_refund (test_api.ApiTests.test_normal_refund) ... ok
+test_other_customer_claim (test_api.ApiTests.test_other_customer_claim) ... ok
+test_other_customer_order (test_api.ApiTests.test_other_customer_order) ... ok
+test_policy (test_api.ApiTests.test_policy) ... ok
+test_reviewer_cannot_act_as_customer (test_api.ApiTests.test_reviewer_cannot_act_as_customer) ... ok
+test_same_key_repeat (test_api.ApiTests.test_same_key_repeat) ... ok
+test_time_boundary (test_api.ApiTests.test_time_boundary) ... ok
+test_undelivered (test_api.ApiTests.test_undelivered) ... ok
+test_balance_exact_and_exceeded (test_policy.PolicyTests.test_balance_exact_and_exceeded) ... ok
+test_exact_30_days (test_policy.PolicyTests.test_exact_30_days) ... ok
+test_future_delivery (test_policy.PolicyTests.test_future_delivery) ... ok
+test_invalid_amount_types (test_policy.PolicyTests.test_invalid_amount_types) ... ok
+test_invalid_reason (test_policy.PolicyTests.test_invalid_reason) ... ok
+test_one_second_expired (test_policy.PolicyTests.test_one_second_expired) ... ok
+test_shipped_not_eligible (test_policy.PolicyTests.test_shipped_not_eligible) ... ok
+test_threshold (test_policy.PolicyTests.test_threshold) ... ok
+test_utc_requires_timezone (test_policy.PolicyTests.test_utc_requires_timezone) ... ok
+test_approval_wrong_amount_rejected (test_service.ServiceTests.test_approval_wrong_amount_rejected) ... ok
+test_atomic_rollback_on_audit_write_failure (test_service.ServiceTests.test_atomic_rollback_on_audit_write_failure) ... ok
+test_commit_and_same_key_replay (test_service.ServiceTests.test_commit_and_same_key_replay) ... ok
+test_concurrent_distinct_overrefund (test_service.ServiceTests.test_concurrent_distinct_overrefund) ... ok
+test_concurrent_same_claim (test_service.ServiceTests.test_concurrent_same_claim) ... ok
+test_different_key_same_claim_is_safe (test_service.ServiceTests.test_different_key_same_claim_is_safe) ... ok
+test_exact_approval_binding_and_order (test_service.ServiceTests.test_exact_approval_binding_and_order) ... ok
+test_expired_claim_cannot_be_newly_approved (test_service.ServiceTests.test_expired_claim_cannot_be_newly_approved) ... ok
+test_fresh_claim_rechecks_balance (test_service.ServiceTests.test_fresh_claim_rechecks_balance) ... ok
+test_idempotent_claim_after_settlement (test_service.ServiceTests.test_idempotent_claim_after_settlement) ... ok
+test_key_conflict_different_claim (test_service.ServiceTests.test_key_conflict_different_claim) ... ok
+test_ledger_unique_claim (test_service.ServiceTests.test_ledger_unique_claim) ... ok
+test_reject_bad_seed_cleans_new_file (test_service.ServiceTests.test_reject_bad_seed_cleans_new_file) ... ok
+test_replay_after_expiry (test_service.ServiceTests.test_replay_after_expiry) ... ok
+test_seed_fidelity_and_reset (test_service.ServiceTests.test_seed_fidelity_and_reset) ... ok
+test_uncommitted_claim_rechecks_expiry (test_service.ServiceTests.test_uncommitted_claim_rechecks_expiry) ... ok
+test_unrelated_order_unchanged (test_service.ServiceTests.test_unrelated_order_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.364s
+
+OK

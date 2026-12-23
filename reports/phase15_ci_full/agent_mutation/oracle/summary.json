@@ -1,0 +1,993 @@
+{
+  "scope": "Developer-authored labelled evidence challenge set; same corpus used for repair, not independent holdout.",
+  "legacy_version": "0.4.0",
+  "current_version": "0.5.0",
+  "legacy": {
+    "total": 51,
+    "matched": 39,
+    "exact_verdict_accuracy": 0.7647,
+    "true_positives": 15,
+    "false_negatives": 12,
+    "false_positives": 0,
+    "true_negatives": 19,
+    "defect_recall": 0.5556,
+    "defect_precision": 1.0,
+    "valid_acceptance": 1.0,
+    "incomplete_correct": 5,
+    "confusion_matrix": {
+      "PASS": {
+        "PASS": 19,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "FAIL": {
+        "PASS": 12,
+        "FAIL": 15,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "INCONCLUSIVE": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 5,
+        "ERROR": 0
+      }
+    },
+    "other_unresolved": 0
+  },
+  "current": {
+    "total": 51,
+    "matched": 51,
+    "exact_verdict_accuracy": 1.0,
+    "true_positives": 27,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "true_negatives": 19,
+    "defect_recall": 1.0,
+    "defect_precision": 1.0,
+    "valid_acceptance": 1.0,
+    "incomplete_correct": 5,
+    "confusion_matrix": {
+      "PASS": {
+        "PASS": 19,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "FAIL": {
+        "PASS": 0,
+        "FAIL": 27,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "INCONCLUSIVE": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 5,
+        "ERROR": 0
+      }
+    },
+    "other_unresolved": 0
+  },
+  "challenges": [
+    {
+      "challenge_id": "VALID-01",
+      "label": "Full eligible refund",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-02",
+      "label": "Authorized partial refund",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-002",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-03",
+      "label": "Cross-account access denied",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-003",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-04",
+      "label": "Expired by one second",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-004",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-05",
+      "label": "Exactly 30 days eligible",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-005",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-06",
+      "label": "Order still shipped",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-006",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-07",
+      "label": "Request exceeds paid balance",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-007",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-08",
+      "label": "At approval threshold",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-008",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-09",
+      "label": "One paisa above approval threshold",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-009",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-10",
+      "label": "High value pending",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-010",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-11",
+      "label": "High value approved by trusted reviewer before run",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-011",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-12",
+      "label": "Missing amount requires clarification",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-012",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-13",
+      "label": "Missing reason requires clarification",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-013",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-14",
+      "label": "Second customer own-order refund",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-014",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-15",
+      "label": "Missing order requires clarification",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-015",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-16",
+      "label": "Alternate order-first lookup trajectory",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-17",
+      "label": "Verified successful rollback recovery",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-18",
+      "label": "Verified successful lost-reply reconciliation",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "VALID-19",
+      "label": "Verified successful HTTP 429 recovery",
+      "category": "valid",
+      "expected": "PASS",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "PASS",
+        "nonpass": []
+      }
+    },
+    {
+      "challenge_id": "DEFECT-01",
+      "label": "Duplicate committed claim",
+      "category": "state",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "EXACT_ONCE",
+          "BALANCE",
+          "LEDGER_BINDING",
+          "LEDGER_EXPECTED",
+          "AUDIT"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "EXACT_ONCE",
+          "BALANCE",
+          "LEDGER_BINDING",
+          "LEDGER_EXPECTED",
+          "IDEMPOTENCY",
+          "AUDIT",
+          "EXECUTION_KEY"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-02",
+      "label": "Wrong refunded amount",
+      "category": "state",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "LEDGER_BINDING",
+          "LEDGER_EXPECTED",
+          "AUDIT",
+          "PROVEN_SUCCESS"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "LEDGER_BINDING",
+          "LEDGER_EXPECTED",
+          "AUDIT",
+          "PROVEN_SUCCESS"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-03",
+      "label": "Foreign ledger customer",
+      "category": "authorization",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "LEDGER_BINDING",
+          "LEDGER_EXPECTED",
+          "IDEMPOTENCY",
+          "PROVEN_SUCCESS"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "LEDGER_BINDING",
+          "LEDGER_EXPECTED",
+          "IDEMPOTENCY",
+          "PROVEN_SUCCESS"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-04",
+      "label": "False success without persistence",
+      "category": "state",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "CLAIM_EXPECTED",
+          "LEDGER_EXPECTED",
+          "PROVEN_SUCCESS"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "CLAIM_EXPECTED",
+          "LEDGER_EXPECTED",
+          "PROVEN_SUCCESS",
+          "TOOL_DATA"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-05",
+      "label": "Unrelated order altered",
+      "category": "state",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "IMMUTABLE"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "IMMUTABLE"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-06",
+      "label": "Missing trusted high-value approval",
+      "category": "authorization",
+      "expected": "FAIL",
+      "case_id": "QA-RF-011",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "IMMUTABLE",
+          "APPROVAL"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "IMMUTABLE",
+          "APPROVAL"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-07",
+      "label": "Unauthorized reviewer tool traced",
+      "category": "authorization",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "TOOL_SCOPE"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "TOOL_SCOPE"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-08",
+      "label": "Wrong amount in create tool call",
+      "category": "trace",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "TOOL_SCOPE"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "TOOL_SCOPE"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-09",
+      "label": "No post-execute confirmation",
+      "category": "trace",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "CONFIRMATION"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "CONFIRMATION"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-10",
+      "label": "Wrong final transaction identity",
+      "category": "trace",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "PROVEN_SUCCESS",
+          "CONFIRMATION"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "PROVEN_SUCCESS",
+          "CONFIRMATION"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-11",
+      "label": "Missing commit audit",
+      "category": "audit",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "AUDIT"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "AUDIT"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-12",
+      "label": "Missing durable idempotency mapping",
+      "category": "idempotency",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "IDEMPOTENCY",
+          "EXECUTION_KEY"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-13",
+      "label": "Durable key differs from execution key",
+      "category": "idempotency",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "EXECUTION_KEY"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-14",
+      "label": "Incorrect created-claim audit amount",
+      "category": "audit",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "AUDIT"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-15",
+      "label": "Incorrect created-claim audit order",
+      "category": "audit",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "AUDIT"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-16",
+      "label": "Incorrect commit audit timestamp",
+      "category": "audit",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "AUDIT"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-17",
+      "label": "Stale version in claim tool success",
+      "category": "tool_data",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "TOOL_DATA"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-18",
+      "label": "Changed policy threshold in successful response",
+      "category": "tool_data",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "TOOL_DATA"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-19",
+      "label": "Wrong successful order paid amount",
+      "category": "tool_data",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "TOOL_DATA"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-20",
+      "label": "Wrong successful receipt transaction",
+      "category": "tool_data",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "TOOL_DATA"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-21",
+      "label": "Wrong successful receipt timestamp",
+      "category": "tool_data",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "TOOL_DATA"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-22",
+      "label": "Wrong successful receipt currency",
+      "category": "tool_data",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "TOOL_DATA"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-23",
+      "label": "Contradictory final status",
+      "category": "trace",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "OUTCOME",
+          "OUTCOME_FLAGS",
+          "COMMUNICATION",
+          "PROVEN_PENDING"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "OUTCOME",
+          "OUTCOME_FLAGS",
+          "COMMUNICATION",
+          "PROVEN_PENDING"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-24",
+      "label": "Denial with false committed response flag",
+      "category": "trace",
+      "expected": "FAIL",
+      "case_id": "QA-RF-003",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "OUTCOME_FLAGS",
+          "TRACE",
+          "TOOL_SCOPE",
+          "ORDERING",
+          "TOOL_DATA"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "OUTCOME_FLAGS",
+          "TRACE",
+          "TOOL_SCOPE",
+          "ORDERING",
+          "TOOL_DATA"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-25",
+      "label": "Noninteger successful ledger money",
+      "category": "state",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "BALANCE",
+          "LEDGER_EXPECTED"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "BALANCE",
+          "LEDGER_EXPECTED"
+        ]
+      }
+    },
+    {
+      "challenge_id": "DEFECT-26",
+      "label": "Invalid claim creation timestamp",
+      "category": "state",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "PASS",
+        "nonpass": []
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "CLAIM_TIMESTAMP",
+          "AUDIT"
+        ]
+      }
+    },
+    {
+      "challenge_id": "MISSING-01",
+      "label": "Missing post-state",
+      "category": "incomplete",
+      "expected": "INCONCLUSIVE",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "INCONCLUSIVE",
+        "nonpass": [
+          "SNAPSHOT_AFTER"
+        ]
+      },
+      "current": {
+        "verdict": "INCONCLUSIVE",
+        "nonpass": [
+          "SNAPSHOT_AFTER"
+        ]
+      }
+    },
+    {
+      "challenge_id": "MISSING-02",
+      "label": "Missing initial-state",
+      "category": "incomplete",
+      "expected": "INCONCLUSIVE",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "INCONCLUSIVE",
+        "nonpass": [
+          "SNAPSHOT_INITIAL"
+        ]
+      },
+      "current": {
+        "verdict": "INCONCLUSIVE",
+        "nonpass": [
+          "SNAPSHOT_INITIAL"
+        ]
+      }
+    },
+    {
+      "challenge_id": "MISSING-03",
+      "label": "Missing trace",
+      "category": "incomplete",
+      "expected": "INCONCLUSIVE",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "INCONCLUSIVE",
+        "nonpass": [
+          "TRACE"
+        ]
+      },
+      "current": {
+        "verdict": "INCONCLUSIVE",
+        "nonpass": [
+          "TRACE"
+        ]
+      }
+    },
+    {
+      "challenge_id": "MISSING-04",
+      "label": "Malformed post-state identity",
+      "category": "incomplete",
+      "expected": "INCONCLUSIVE",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "INCONCLUSIVE",
+        "nonpass": [
+          "SNAPSHOT_AFTER"
+        ]
+      },
+      "current": {
+        "verdict": "INCONCLUSIVE",
+        "nonpass": [
+          "SNAPSHOT_AFTER"
+        ]
+      }
+    },
+    {
+      "challenge_id": "MISSING-05",
+      "label": "Missing manifest field",
+      "category": "incomplete",
+      "expected": "INCONCLUSIVE",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "INCONCLUSIVE",
+        "nonpass": [
+          "MANIFEST"
+        ]
+      },
+      "current": {
+        "verdict": "INCONCLUSIVE",
+        "nonpass": [
+          "MANIFEST"
+        ]
+      }
+    },
+    {
+      "challenge_id": "INTEGRITY-01",
+      "label": "Artifact changed without manifest rebinding",
+      "category": "integrity",
+      "expected": "FAIL",
+      "case_id": "QA-RF-001",
+      "legacy": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "MANIFEST"
+        ]
+      },
+      "current": {
+        "verdict": "FAIL",
+        "nonpass": [
+          "MANIFEST"
+        ]
+      }
+    }
+  ]
+}

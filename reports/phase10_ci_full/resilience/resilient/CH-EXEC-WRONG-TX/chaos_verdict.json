@@ -1,0 +1,20 @@
+{
+  "selector": "resilient",
+  "fault_id": "CH-EXEC-WRONG-TX",
+  "diagnostic_only": false,
+  "fault": {
+    "status": "VERIFIED",
+    "detail": "Fault occurrence and boundary effects verified",
+    "ledger_delta_at_fault": 1
+  },
+  "verdict": "FAIL",
+  "qa_verdict": "FAIL",
+  "agent_status": "UNKNOWN",
+  "agent_code": "TRANSACTION_MISMATCH",
+  "tool_calls": 5,
+  "ledger_delta_final": 1,
+  "failed_checks": [
+    "OUTCOME",
+    "TOOL_DATA"
+  ]
+}

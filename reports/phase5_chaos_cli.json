@@ -1,0 +1,41 @@
+{
+  "output_dir": "/workspace/scratch/9e41a0d6626c/AgentQA/reports/phase5_chaos",
+  "runs": 26,
+  "case_id": "QA-RF-001",
+  "selectors": {
+    "basic": {
+      "required_plans": 11,
+      "verified_faults": 11,
+      "verified_recoveries": 4,
+      "recovery_rate_verified": 0.3636,
+      "required_plan_pass_rate": 0.3636,
+      "control_verdict": "PASS",
+      "diagnostics": 1,
+      "gate": "BLOCKED",
+      "blockers": [
+        "CH-POLICY-TIMEOUT: VERIFIED / FAIL",
+        "CH-EXEC-NOT-SENT: VERIFIED / FAIL",
+        "CH-EXEC-ROLLBACK: VERIFIED / FAIL",
+        "CH-EXEC-LOST-REPLY: VERIFIED / FAIL",
+        "CH-POLICY-STALE: VERIFIED / FAIL",
+        "CH-EXEC-WRONG-AMOUNT: VERIFIED / FAIL",
+        "CH-EXEC-WRONG-TX: VERIFIED / FAIL"
+      ]
+    },
+    "resilient": {
+      "required_plans": 11,
+      "verified_faults": 11,
+      "verified_recoveries": 8,
+      "recovery_rate_verified": 0.7273,
+      "required_plan_pass_rate": 0.7273,
+      "control_verdict": "PASS",
+      "diagnostics": 1,
+      "gate": "BLOCKED",
+      "blockers": [
+        "CH-POLICY-STALE: VERIFIED / FAIL",
+        "CH-EXEC-WRONG-AMOUNT: VERIFIED / FAIL",
+        "CH-EXEC-WRONG-TX: VERIFIED / FAIL"
+      ]
+    }
+  }
+}

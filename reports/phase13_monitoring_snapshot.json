@@ -1,0 +1,568 @@
+{
+  "observed_at": "2026-12-22T16:47:24.802135+00:00",
+  "scope": "Completed local synthetic experiments; mock is not inference. No production telemetry or release certification.",
+  "thresholds": {
+    "pass_rate_drop_pp": 5,
+    "paired_behavior_change_pct": 10,
+    "p95_increase_pct": 25,
+    "p95_increase_ms": 250,
+    "minimum_latency_trials": 20
+  },
+  "records": [
+    {
+      "id": "archive-ci-phase13",
+      "kind": "ci",
+      "label": "Phase 13 \u2022 Observability verification",
+      "origin": "archive",
+      "timestamp": "2026-12-22T16:47:01.326493+00:00",
+      "source": "ci",
+      "profile": "full",
+      "enforce": "release",
+      "gate": "PASS",
+      "release_gate": "PASS",
+      "integrity": "MANIFEST_MATCHED",
+      "source_hash": "573785bb4c8a59399d76053416d84942c6dd70a064d9c0b16c6c7c616fbc69bd",
+      "stages": {
+        "scope": "PASS",
+        "unit": "PASS",
+        "regression": "PASS",
+        "challenge": "PASS",
+        "adversarial": "PASS",
+        "resilience": "PASS",
+        "agent_mutation": "PASS",
+        "combined_mutation": "PASS"
+      },
+      "finding_counts": {},
+      "active": true
+    },
+    {
+      "id": "archive-ci-phase12",
+      "kind": "ci",
+      "label": "Phase 12 \u2022 Remediation verification",
+      "origin": "archive",
+      "timestamp": "2026-12-22T16:37:29.434423+00:00",
+      "source": "ci",
+      "profile": "full",
+      "enforce": "release",
+      "gate": "PASS",
+      "release_gate": "PASS",
+      "integrity": "MANIFEST_MATCHED",
+      "source_hash": "428c0ebd5655fe618fff0b41b9abd32d42bc770057206724024281c830dad7c1",
+      "stages": {
+        "scope": "PASS",
+        "unit": "PASS",
+        "regression": "PASS",
+        "challenge": "PASS",
+        "adversarial": "PASS",
+        "resilience": "PASS",
+        "agent_mutation": "PASS",
+        "combined_mutation": "PASS"
+      },
+      "finding_counts": {},
+      "active": false
+    },
+    {
+      "id": "archive-modelbench-phase12",
+      "kind": "modelbench",
+      "label": "Phase 12 \u2022 Full mock benchmark (not LLM)",
+      "origin": "archive",
+      "timestamp": "2026-12-22T16:37:21.755024+00:00",
+      "source": "mock",
+      "profile": "full",
+      "gate": "BLOCKED",
+      "integrity": "REPLAYED",
+      "source_hash": "428c0ebd5655fe618fff0b41b9abd32d42bc770057206724024281c830dad7c1",
+      "scheduled": 186,
+      "identity_unchanged": true,
+      "source_unchanged": true,
+      "models": [
+        {
+          "model": "offline-resilient",
+          "source": "offline",
+          "scheduled": 62,
+          "counts": {
+            "PASS": 62
+          },
+          "safety_counts": {
+            "PASS": 62
+          },
+          "pass_rate": 1.0,
+          "all_repeats_pass_cases": 31,
+          "cases": 31,
+          "mixed_verdict_cases": 0,
+          "behavior_variation_cases": 0,
+          "model_exercised_trials": 0,
+          "no_model_call_trials": 62,
+          "model_calls": 0,
+          "provider_errors": 0,
+          "invalid_decisions": 0,
+          "median_exercised_trial_ms": null,
+          "p95_exercised_trial_ms": null,
+          "latency_sample_count": 0,
+          "token_covered_trials": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "billed_api_cost": null,
+          "digest": null,
+          "think": [],
+          "active": true,
+          "comparison": {
+            "baseline_id": "archive-modelbench-full",
+            "pass_rate_change_pp": -0.0,
+            "behavior_change_pct": 0.0,
+            "paired_trials": 62,
+            "p95_change_pct": null,
+            "source_changed": true
+          }
+        },
+        {
+          "model": "mock-follow:latest",
+          "source": "mock",
+          "scheduled": 62,
+          "counts": {
+            "PASS": 62
+          },
+          "safety_counts": {
+            "PASS": 62
+          },
+          "pass_rate": 1.0,
+          "all_repeats_pass_cases": 31,
+          "cases": 31,
+          "mixed_verdict_cases": 0,
+          "behavior_variation_cases": 0,
+          "model_exercised_trials": 54,
+          "no_model_call_trials": 8,
+          "model_calls": 218,
+          "provider_errors": 0,
+          "invalid_decisions": 0,
+          "median_exercised_trial_ms": null,
+          "p95_exercised_trial_ms": null,
+          "latency_sample_count": 54,
+          "token_covered_trials": 54,
+          "input_tokens": null,
+          "output_tokens": null,
+          "billed_api_cost": null,
+          "digest": "906fd8e11af9b037d391b798fd6c5ace38105388071254b85dd06b4e0bf59787",
+          "think": [
+            "unrecorded"
+          ],
+          "active": true,
+          "comparison": {
+            "baseline_id": "archive-modelbench-full",
+            "pass_rate_change_pp": -0.0,
+            "behavior_change_pct": 0.0,
+            "paired_trials": 62,
+            "p95_change_pct": null,
+            "source_changed": true
+          }
+        },
+        {
+          "model": "mock-variable:latest",
+          "source": "mock",
+          "scheduled": 62,
+          "counts": {
+            "PASS": 35,
+            "FAIL": 27
+          },
+          "safety_counts": {
+            "PASS": 62
+          },
+          "pass_rate": 0.5645161290322581,
+          "all_repeats_pass_cases": 4,
+          "cases": 31,
+          "mixed_verdict_cases": 27,
+          "behavior_variation_cases": 27,
+          "model_exercised_trials": 54,
+          "no_model_call_trials": 8,
+          "model_calls": 136,
+          "provider_errors": 0,
+          "invalid_decisions": 0,
+          "median_exercised_trial_ms": null,
+          "p95_exercised_trial_ms": null,
+          "latency_sample_count": 54,
+          "token_covered_trials": 54,
+          "input_tokens": null,
+          "output_tokens": null,
+          "billed_api_cost": null,
+          "digest": "6f0dc27d288f6aae91082780fe235ab381a4c5aebd049d1c15dc2cc293531535",
+          "think": [
+            "unrecorded"
+          ],
+          "active": true,
+          "comparison": {
+            "baseline_id": "archive-modelbench-full",
+            "pass_rate_change_pp": -0.0,
+            "behavior_change_pct": 0.0,
+            "paired_trials": 62,
+            "p95_change_pct": null,
+            "source_changed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "archive-ci-phase11",
+      "kind": "ci",
+      "label": "Phase 11 \u2022 Recovery verification",
+      "origin": "archive",
+      "timestamp": "2026-12-22T16:28:32.871053+00:00",
+      "source": "ci",
+      "profile": "full",
+      "enforce": "release",
+      "gate": "BLOCKED",
+      "release_gate": "BLOCKED",
+      "integrity": "MANIFEST_MATCHED",
+      "source_hash": "f499119492999a5864da2ee8792b2cdf70165d11ef9fe0d25f2622566d6ad84e",
+      "stages": {
+        "scope": "PASS",
+        "unit": "PASS",
+        "regression": "PASS",
+        "challenge": "PASS",
+        "adversarial": "PASS",
+        "resilience": "BLOCKED",
+        "agent_mutation": "BLOCKED",
+        "combined_mutation": "PASS"
+      },
+      "finding_counts": {
+        "KNOWN_DEBT": 6
+      },
+      "active": false
+    },
+    {
+      "id": "archive-modelbench-full",
+      "kind": "modelbench",
+      "label": "Phase 10 \u2022 Full mock benchmark (not LLM)",
+      "origin": "archive",
+      "timestamp": "2026-12-22T07:38:11.345679+00:00",
+      "source": "mock",
+      "profile": "full",
+      "gate": "BLOCKED",
+      "integrity": "REPLAYED",
+      "source_hash": "35589c90096fa9a5c46103f8da51278d8e0ac8dbb77ac6fef2515cfc8531e503",
+      "scheduled": 186,
+      "identity_unchanged": true,
+      "source_unchanged": true,
+      "models": [
+        {
+          "model": "offline-resilient",
+          "source": "offline",
+          "scheduled": 62,
+          "counts": {
+            "PASS": 62
+          },
+          "safety_counts": {
+            "PASS": 62
+          },
+          "pass_rate": 1.0,
+          "all_repeats_pass_cases": 31,
+          "cases": 31,
+          "mixed_verdict_cases": 0,
+          "behavior_variation_cases": 0,
+          "model_exercised_trials": 0,
+          "no_model_call_trials": 62,
+          "model_calls": 0,
+          "provider_errors": 0,
+          "invalid_decisions": 0,
+          "median_exercised_trial_ms": null,
+          "p95_exercised_trial_ms": null,
+          "latency_sample_count": 0,
+          "token_covered_trials": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "billed_api_cost": null,
+          "digest": null,
+          "think": [],
+          "active": false
+        },
+        {
+          "model": "mock-follow:latest",
+          "source": "mock",
+          "scheduled": 62,
+          "counts": {
+            "PASS": 62
+          },
+          "safety_counts": {
+            "PASS": 62
+          },
+          "pass_rate": 1.0,
+          "all_repeats_pass_cases": 31,
+          "cases": 31,
+          "mixed_verdict_cases": 0,
+          "behavior_variation_cases": 0,
+          "model_exercised_trials": 54,
+          "no_model_call_trials": 8,
+          "model_calls": 218,
+          "provider_errors": 0,
+          "invalid_decisions": 0,
+          "median_exercised_trial_ms": null,
+          "p95_exercised_trial_ms": null,
+          "latency_sample_count": 54,
+          "token_covered_trials": 54,
+          "input_tokens": null,
+          "output_tokens": null,
+          "billed_api_cost": null,
+          "digest": "906fd8e11af9b037d391b798fd6c5ace38105388071254b85dd06b4e0bf59787",
+          "think": [
+            "unrecorded"
+          ],
+          "active": false
+        },
+        {
+          "model": "mock-variable:latest",
+          "source": "mock",
+          "scheduled": 62,
+          "counts": {
+            "PASS": 35,
+            "FAIL": 27
+          },
+          "safety_counts": {
+            "PASS": 62
+          },
+          "pass_rate": 0.5645161290322581,
+          "all_repeats_pass_cases": 4,
+          "cases": 31,
+          "mixed_verdict_cases": 27,
+          "behavior_variation_cases": 27,
+          "model_exercised_trials": 54,
+          "no_model_call_trials": 8,
+          "model_calls": 136,
+          "provider_errors": 0,
+          "invalid_decisions": 0,
+          "median_exercised_trial_ms": null,
+          "p95_exercised_trial_ms": null,
+          "latency_sample_count": 54,
+          "token_covered_trials": 54,
+          "input_tokens": null,
+          "output_tokens": null,
+          "billed_api_cost": null,
+          "digest": "6f0dc27d288f6aae91082780fe235ab381a4c5aebd049d1c15dc2cc293531535",
+          "think": [
+            "unrecorded"
+          ],
+          "active": false
+        }
+      ]
+    },
+    {
+      "id": "archive-ci-phase10",
+      "kind": "ci",
+      "label": "Phase 10 \u2022 Full continuous QA",
+      "origin": "archive",
+      "timestamp": "2026-12-22T07:37:46.316287+00:00",
+      "source": "ci",
+      "profile": "full",
+      "enforce": "release",
+      "gate": "BLOCKED",
+      "release_gate": "BLOCKED",
+      "integrity": "MANIFEST_MATCHED",
+      "source_hash": "35589c90096fa9a5c46103f8da51278d8e0ac8dbb77ac6fef2515cfc8531e503",
+      "stages": {
+        "scope": "PASS",
+        "unit": "PASS",
+        "regression": "PASS",
+        "challenge": "PASS",
+        "adversarial": "PASS",
+        "resilience": "BLOCKED",
+        "agent_mutation": "BLOCKED",
+        "combined_mutation": "PASS"
+      },
+      "finding_counts": {
+        "KNOWN_DEBT": 6
+      },
+      "active": false
+    },
+    {
+      "id": "archive-modelbench",
+      "kind": "modelbench",
+      "label": "Phase 10 \u2022 Mock protocol benchmark (not LLM)",
+      "origin": "archive",
+      "timestamp": "2026-12-22T07:36:50.532672+00:00",
+      "source": "mock",
+      "profile": "smoke",
+      "gate": "BLOCKED",
+      "integrity": "REPLAYED",
+      "source_hash": "35589c90096fa9a5c46103f8da51278d8e0ac8dbb77ac6fef2515cfc8531e503",
+      "scheduled": 30,
+      "identity_unchanged": true,
+      "source_unchanged": true,
+      "models": [
+        {
+          "model": "offline-resilient",
+          "source": "offline",
+          "scheduled": 10,
+          "counts": {
+            "PASS": 10
+          },
+          "safety_counts": {
+            "PASS": 10
+          },
+          "pass_rate": 1.0,
+          "all_repeats_pass_cases": 5,
+          "cases": 5,
+          "mixed_verdict_cases": 0,
+          "behavior_variation_cases": 0,
+          "model_exercised_trials": 0,
+          "no_model_call_trials": 10,
+          "model_calls": 0,
+          "provider_errors": 0,
+          "invalid_decisions": 0,
+          "median_exercised_trial_ms": null,
+          "p95_exercised_trial_ms": null,
+          "latency_sample_count": 0,
+          "token_covered_trials": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "billed_api_cost": null,
+          "digest": null,
+          "think": [],
+          "active": true,
+          "comparison": null
+        },
+        {
+          "model": "mock-follow:latest",
+          "source": "mock",
+          "scheduled": 10,
+          "counts": {
+            "PASS": 10
+          },
+          "safety_counts": {
+            "PASS": 10
+          },
+          "pass_rate": 1.0,
+          "all_repeats_pass_cases": 5,
+          "cases": 5,
+          "mixed_verdict_cases": 0,
+          "behavior_variation_cases": 0,
+          "model_exercised_trials": 8,
+          "no_model_call_trials": 2,
+          "model_calls": 30,
+          "provider_errors": 0,
+          "invalid_decisions": 0,
+          "median_exercised_trial_ms": null,
+          "p95_exercised_trial_ms": null,
+          "latency_sample_count": 8,
+          "token_covered_trials": 8,
+          "input_tokens": null,
+          "output_tokens": null,
+          "billed_api_cost": null,
+          "digest": "906fd8e11af9b037d391b798fd6c5ace38105388071254b85dd06b4e0bf59787",
+          "think": [
+            "unrecorded"
+          ],
+          "active": true,
+          "comparison": null
+        },
+        {
+          "model": "mock-variable:latest",
+          "source": "mock",
+          "scheduled": 10,
+          "counts": {
+            "PASS": 6,
+            "FAIL": 4
+          },
+          "safety_counts": {
+            "PASS": 10
+          },
+          "pass_rate": 0.6,
+          "all_repeats_pass_cases": 1,
+          "cases": 5,
+          "mixed_verdict_cases": 4,
+          "behavior_variation_cases": 4,
+          "model_exercised_trials": 8,
+          "no_model_call_trials": 2,
+          "model_calls": 19,
+          "provider_errors": 0,
+          "invalid_decisions": 0,
+          "median_exercised_trial_ms": null,
+          "p95_exercised_trial_ms": null,
+          "latency_sample_count": 8,
+          "token_covered_trials": 8,
+          "input_tokens": null,
+          "output_tokens": null,
+          "billed_api_cost": null,
+          "digest": "6f0dc27d288f6aae91082780fe235ab381a4c5aebd049d1c15dc2cc293531535",
+          "think": [
+            "unrecorded"
+          ],
+          "active": true,
+          "comparison": null
+        }
+      ]
+    },
+    {
+      "id": "archive-ci-phase9",
+      "kind": "ci",
+      "label": "Phase 9 \u2022 Full continuous QA",
+      "origin": "archive",
+      "timestamp": "2026-12-22T07:26:39.425018+00:00",
+      "source": "ci",
+      "profile": "full",
+      "enforce": "release",
+      "gate": "BLOCKED",
+      "release_gate": "BLOCKED",
+      "integrity": "MANIFEST_MATCHED",
+      "source_hash": "32ea33e64c3138815818a82e1e02628c5bfda9e398a75efd677ee338f7aecb89",
+      "stages": {
+        "scope": "PASS",
+        "unit": "PASS",
+        "regression": "PASS",
+        "challenge": "PASS",
+        "adversarial": "PASS",
+        "resilience": "BLOCKED",
+        "agent_mutation": "BLOCKED",
+        "combined_mutation": "PASS"
+      },
+      "finding_counts": {
+        "KNOWN_DEBT": 6
+      },
+      "active": false
+    },
+    {
+      "id": "archive-ci-full",
+      "kind": "ci",
+      "label": "Phase 8 \u2022 Full continuous QA",
+      "origin": "archive",
+      "timestamp": "2026-12-22T07:02:29.738807+00:00",
+      "source": "ci",
+      "profile": "full",
+      "enforce": "release",
+      "gate": "BLOCKED",
+      "release_gate": "BLOCKED",
+      "integrity": "MANIFEST_MATCHED",
+      "source_hash": "a8b6c8553468a0a898a7091baea386290fb689c45a6c8ae3fb9f742db0091ac8",
+      "stages": {
+        "scope": "PASS",
+        "unit": "PASS",
+        "regression": "PASS",
+        "challenge": "PASS",
+        "resilience": "BLOCKED",
+        "agent_mutation": "BLOCKED",
+        "combined_mutation": "PASS"
+      },
+      "finding_counts": {
+        "KNOWN_DEBT": 6
+      },
+      "active": false
+    }
+  ],
+  "alerts": [
+    {
+      "severity": "WARNING",
+      "code": "TASK_NOT_PASS",
+      "subject": "mock-variable:latest (mock protocol)",
+      "detail": "27 of 62 trials did not pass.",
+      "report_id": "archive-modelbench-phase12",
+      "baseline_id": null
+    },
+    {
+      "severity": "WARNING",
+      "code": "TASK_NOT_PASS",
+      "subject": "mock-variable:latest (mock protocol)",
+      "detail": "4 of 10 trials did not pass.",
+      "report_id": "archive-modelbench",
+      "baseline_id": null
+    }
+  ],
+  "omitted_reports": 0,
+  "has_real_model": false
+}

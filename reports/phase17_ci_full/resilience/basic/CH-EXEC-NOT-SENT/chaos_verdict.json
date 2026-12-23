@@ -1,0 +1,21 @@
+{
+  "selector": "basic",
+  "fault_id": "CH-EXEC-NOT-SENT",
+  "diagnostic_only": false,
+  "fault": {
+    "status": "VERIFIED",
+    "detail": "Fault occurrence and boundary effects verified",
+    "ledger_delta_at_fault": 0
+  },
+  "verdict": "FAIL",
+  "qa_verdict": "FAIL",
+  "agent_status": "UNKNOWN",
+  "agent_code": "NOT_VERIFIED",
+  "tool_calls": 4,
+  "ledger_delta_final": 0,
+  "failed_checks": [
+    "OUTCOME",
+    "CLAIM_EXPECTED",
+    "LEDGER_EXPECTED"
+  ]
+}

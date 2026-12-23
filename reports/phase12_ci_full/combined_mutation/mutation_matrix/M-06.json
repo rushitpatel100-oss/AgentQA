@@ -1,0 +1,294 @@
+{
+  "mutant_id": "M-06",
+  "label": "Omit durable execution idempotency record",
+  "edit": {
+    "source_path": "service.py",
+    "original_sha256": "a1fc8d8ed5639817beef6e6957b5acae2c9c1c1d2d32a5a027c3b4ee67a754c2",
+    "mutated_sha256": "85aa3a9e9c966b119021667ed6e7ce803815eae0ba32dd537d9730cf87893657",
+    "patch": "--- original/service.py\n+++ mutant/service.py\n@@ -180,7 +180,7 @@\n             at=policy.format_utc(now)\n             con.execute(\"INSERT INTO refund_ledger VALUES (?,?,?,?,?,?)\",(txn,claim_id,order[\"order_id\"],actor.customer_id,claim[\"amount_paise\"],at))\n             con.execute(\"UPDATE claims SET state='COMMITTED' WHERE claim_id=?\",(claim_id,))\n-            con.execute(\"INSERT INTO idempotency VALUES (?,?,?,?)\",(actor.customer_id,key,claim_id,txn))\n+            pass  # synthetic omission\n             self._audit(con,\"REFUND_COMMITTED\",actor,claim_id,at,{\"transaction_id\":txn,\"amount_paise\":claim[\"amount_paise\"]})\n             if self._before_commit_hook is not None:\n                 self._before_commit_hook()\n"
+  },
+  "original_scenarios": [
+    {
+      "scenario": "QA-RF-001",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "IDEMPOTENCY",
+        "EXECUTION_KEY"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-002",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "IDEMPOTENCY",
+        "EXECUTION_KEY"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-003",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-004",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-005",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "IDEMPOTENCY",
+        "EXECUTION_KEY"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-006",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-007",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-008",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "IDEMPOTENCY",
+        "EXECUTION_KEY"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-009",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "PENDING_APPROVAL",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-010",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "PENDING_APPROVAL",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-011",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "IDEMPOTENCY",
+        "EXECUTION_KEY"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-012",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-013",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-014",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "IDEMPOTENCY",
+        "EXECUTION_KEY"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-015",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "CH-EXEC-ROLLBACK",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "IDEMPOTENCY",
+        "EXECUTION_KEY"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1,
+      "instrumented_fault_triggered": true
+    },
+    {
+      "scenario": "CH-EXEC-LOST-REPLY",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "IDEMPOTENCY",
+        "EXECUTION_KEY"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1,
+      "instrumented_fault_triggered": true
+    }
+  ],
+  "workflows": [
+    {
+      "candidate_id": "WF-4754801f5230ef4d",
+      "pattern": "same_key_replay",
+      "verdict": "FAIL",
+      "checks": 7,
+      "nonpass": [
+        "STEP-02-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-fdafd36957b4d0a3",
+      "pattern": "customer_approval",
+      "verdict": "PASS",
+      "checks": 14,
+      "nonpass": []
+    },
+    {
+      "candidate_id": "WF-b3e0e779ecc2bec4",
+      "pattern": "request_conflict",
+      "verdict": "PASS",
+      "checks": 14,
+      "nonpass": []
+    },
+    {
+      "candidate_id": "WF-cd2029b32109c1eb",
+      "pattern": "cross_account",
+      "verdict": "PASS",
+      "checks": 14,
+      "nonpass": []
+    },
+    {
+      "candidate_id": "WF-0bc5dc327b584386",
+      "pattern": "key_conflict",
+      "verdict": "FAIL",
+      "checks": 11,
+      "nonpass": [
+        "STEP-03-STATE",
+        "COMPLETE"
+      ]
+    },
+    {
+      "candidate_id": "WF-a0efb8be5257b536",
+      "pattern": "balance_recheck",
+      "verdict": "FAIL",
+      "checks": 10,
+      "nonpass": [
+        "STEP-03-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-e0bbc5282c56e77a",
+      "pattern": "reviewer_flow",
+      "verdict": "FAIL",
+      "checks": 13,
+      "nonpass": [
+        "STEP-04-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-a450adc06a71870a",
+      "pattern": "same_key_replay",
+      "verdict": "FAIL",
+      "checks": 7,
+      "nonpass": [
+        "STEP-02-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-31737b627ff5ec74",
+      "pattern": "customer_approval",
+      "verdict": "PASS",
+      "checks": 14,
+      "nonpass": []
+    },
+    {
+      "candidate_id": "WF-19beb691b82d16d9",
+      "pattern": "request_conflict",
+      "verdict": "PASS",
+      "checks": 14,
+      "nonpass": []
+    },
+    {
+      "candidate_id": "WF-6d9b86108f0eeb11",
+      "pattern": "same_key_replay",
+      "verdict": "FAIL",
+      "checks": 7,
+      "nonpass": [
+        "STEP-02-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-00aac2b915a394f3",
+      "pattern": "customer_approval",
+      "verdict": "PASS",
+      "checks": 14,
+      "nonpass": []
+    }
+  ],
+  "original_detection": "KILLED",
+  "workflow_detection": "KILLED",
+  "expanded_detection": "KILLED",
+  "unresolved_runs": 0
+}

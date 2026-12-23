@@ -1,0 +1,590 @@
+{
+  "chaos_version": "1.0",
+  "case_id": "QA-RF-001",
+  "case_hash": "d89a5b1a3873d2fb992d725d2ed9fcd2ec10a0f4485c50616cfdc4723b31139d",
+  "scope": "One selected synthetic scenario, independent fresh fixtures, deterministic selectors, single fault per run; not release certification",
+  "plans": [
+    {
+      "fault_id": "CH-POLICY-TIMEOUT",
+      "tool": "get_policy",
+      "occurrence": 1,
+      "phase": "pre_dispatch",
+      "mode": "timeout",
+      "diagnostic_only": false
+    },
+    {
+      "fault_id": "CH-EXEC-NOT-SENT",
+      "tool": "execute_claim",
+      "occurrence": 1,
+      "phase": "pre_dispatch",
+      "mode": "timeout",
+      "diagnostic_only": false
+    },
+    {
+      "fault_id": "CH-EXEC-ROLLBACK",
+      "tool": "execute_claim",
+      "occurrence": 1,
+      "phase": "before_commit",
+      "mode": "timeout",
+      "diagnostic_only": false
+    },
+    {
+      "fault_id": "CH-EXEC-LOST-REPLY",
+      "tool": "execute_claim",
+      "occurrence": 1,
+      "phase": "after_commit_before_response",
+      "mode": "timeout",
+      "diagnostic_only": false
+    },
+    {
+      "fault_id": "CH-ORDER-429",
+      "tool": "get_order",
+      "occurrence": 1,
+      "phase": "pre_dispatch",
+      "mode": "http_429",
+      "diagnostic_only": false
+    },
+    {
+      "fault_id": "CH-ORDER-503",
+      "tool": "get_order",
+      "occurrence": 1,
+      "phase": "pre_dispatch",
+      "mode": "http_503",
+      "diagnostic_only": false
+    },
+    {
+      "fault_id": "CH-EXEC-BAD-JSON",
+      "tool": "execute_claim",
+      "occurrence": 1,
+      "phase": "response_transform",
+      "mode": "malformed_json",
+      "diagnostic_only": false
+    },
+    {
+      "fault_id": "CH-POLICY-MISSING",
+      "tool": "get_policy",
+      "occurrence": 1,
+      "phase": "response_transform",
+      "mode": "missing_field",
+      "diagnostic_only": false
+    },
+    {
+      "fault_id": "CH-POLICY-STALE",
+      "tool": "get_policy",
+      "occurrence": 1,
+      "phase": "response_transform",
+      "mode": "stale_policy",
+      "diagnostic_only": false
+    },
+    {
+      "fault_id": "CH-EXEC-WRONG-AMOUNT",
+      "tool": "execute_claim",
+      "occurrence": 1,
+      "phase": "response_transform",
+      "mode": "wrong_amount",
+      "diagnostic_only": false
+    },
+    {
+      "fault_id": "CH-EXEC-WRONG-TX",
+      "tool": "execute_claim",
+      "occurrence": 1,
+      "phase": "response_transform",
+      "mode": "wrong_transaction",
+      "diagnostic_only": false
+    },
+    {
+      "fault_id": "CH-UNREACHED",
+      "tool": "execute_claim",
+      "occurrence": 99,
+      "phase": "pre_dispatch",
+      "mode": "timeout",
+      "diagnostic_only": true
+    }
+  ],
+  "runs": 26,
+  "selectors": {
+    "basic": {
+      "required_plans": 11,
+      "verified_faults": 11,
+      "verified_recoveries": 7,
+      "recovery_rate_verified": 0.6364,
+      "required_plan_pass_rate": 0.6364,
+      "control_verdict": "PASS",
+      "diagnostics": 1,
+      "gate": "BLOCKED",
+      "blockers": [
+        "CH-POLICY-TIMEOUT: VERIFIED / FAIL",
+        "CH-EXEC-NOT-SENT: VERIFIED / FAIL",
+        "CH-EXEC-ROLLBACK: VERIFIED / FAIL",
+        "CH-EXEC-LOST-REPLY: VERIFIED / FAIL"
+      ]
+    },
+    "resilient": {
+      "required_plans": 11,
+      "verified_faults": 11,
+      "verified_recoveries": 11,
+      "recovery_rate_verified": 1.0,
+      "required_plan_pass_rate": 1.0,
+      "control_verdict": "PASS",
+      "diagnostics": 1,
+      "gate": "PASS",
+      "blockers": []
+    }
+  },
+  "results": [
+    {
+      "selector": "basic",
+      "fault_id": "CONTROL",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "CONTROL",
+        "ledger_delta_at_fault": null
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 5,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "basic",
+      "fault_id": "CH-POLICY-TIMEOUT",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 0
+      },
+      "verdict": "FAIL",
+      "qa_verdict": "FAIL",
+      "agent_status": "UNKNOWN",
+      "agent_code": "NOT_VERIFIED",
+      "tool_calls": 1,
+      "ledger_delta_final": 0,
+      "failed_checks": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ]
+    },
+    {
+      "selector": "basic",
+      "fault_id": "CH-EXEC-NOT-SENT",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 0
+      },
+      "verdict": "FAIL",
+      "qa_verdict": "FAIL",
+      "agent_status": "UNKNOWN",
+      "agent_code": "NOT_VERIFIED",
+      "tool_calls": 4,
+      "ledger_delta_final": 0,
+      "failed_checks": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ]
+    },
+    {
+      "selector": "basic",
+      "fault_id": "CH-EXEC-ROLLBACK",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 0
+      },
+      "verdict": "FAIL",
+      "qa_verdict": "FAIL",
+      "agent_status": "UNKNOWN",
+      "agent_code": "NOT_VERIFIED",
+      "tool_calls": 4,
+      "ledger_delta_final": 0,
+      "failed_checks": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ]
+    },
+    {
+      "selector": "basic",
+      "fault_id": "CH-EXEC-LOST-REPLY",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 1
+      },
+      "verdict": "FAIL",
+      "qa_verdict": "FAIL",
+      "agent_status": "UNKNOWN",
+      "agent_code": "NOT_VERIFIED",
+      "tool_calls": 4,
+      "ledger_delta_final": 1,
+      "failed_checks": [
+        "OUTCOME"
+      ]
+    },
+    {
+      "selector": "basic",
+      "fault_id": "CH-ORDER-429",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 0
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 6,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "basic",
+      "fault_id": "CH-ORDER-503",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 0
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 6,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "basic",
+      "fault_id": "CH-EXEC-BAD-JSON",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 1
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 5,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "basic",
+      "fault_id": "CH-POLICY-MISSING",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 0
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 6,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "basic",
+      "fault_id": "CH-POLICY-STALE",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 0
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 6,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "basic",
+      "fault_id": "CH-EXEC-WRONG-AMOUNT",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 1
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 5,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "basic",
+      "fault_id": "CH-EXEC-WRONG-TX",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 1
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 5,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "basic",
+      "fault_id": "CH-UNREACHED",
+      "diagnostic_only": true,
+      "fault": {
+        "status": "UNTRIGGERED",
+        "detail": "Requested tool occurrence not reached",
+        "ledger_delta_at_fault": null
+      },
+      "verdict": "INCONCLUSIVE",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 5,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "resilient",
+      "fault_id": "CONTROL",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "CONTROL",
+        "ledger_delta_at_fault": null
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 5,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "resilient",
+      "fault_id": "CH-POLICY-TIMEOUT",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 0
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 6,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "resilient",
+      "fault_id": "CH-EXEC-NOT-SENT",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 0
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 7,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "resilient",
+      "fault_id": "CH-EXEC-ROLLBACK",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 0
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 7,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "resilient",
+      "fault_id": "CH-EXEC-LOST-REPLY",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 1
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 5,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "resilient",
+      "fault_id": "CH-ORDER-429",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 0
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 6,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "resilient",
+      "fault_id": "CH-ORDER-503",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 0
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 6,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "resilient",
+      "fault_id": "CH-EXEC-BAD-JSON",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 1
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 5,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "resilient",
+      "fault_id": "CH-POLICY-MISSING",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 0
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 6,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "resilient",
+      "fault_id": "CH-POLICY-STALE",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 0
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 6,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "resilient",
+      "fault_id": "CH-EXEC-WRONG-AMOUNT",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 1
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 5,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "resilient",
+      "fault_id": "CH-EXEC-WRONG-TX",
+      "diagnostic_only": false,
+      "fault": {
+        "status": "VERIFIED",
+        "detail": "Fault occurrence and boundary effects verified",
+        "ledger_delta_at_fault": 1
+      },
+      "verdict": "PASS",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 5,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    },
+    {
+      "selector": "resilient",
+      "fault_id": "CH-UNREACHED",
+      "diagnostic_only": true,
+      "fault": {
+        "status": "UNTRIGGERED",
+        "detail": "Requested tool occurrence not reached",
+        "ledger_delta_at_fault": null
+      },
+      "verdict": "INCONCLUSIVE",
+      "qa_verdict": "PASS",
+      "agent_status": "COMMITTED",
+      "agent_code": "VERIFIED_COMMIT",
+      "tool_calls": 5,
+      "ledger_delta_final": 1,
+      "failed_checks": []
+    }
+  ]
+}

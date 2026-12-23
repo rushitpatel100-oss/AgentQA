@@ -1,0 +1,124 @@
+{
+  "mutation_version": "1.0",
+  "oracle": {
+    "legacy": {
+      "total": 51,
+      "matched": 39,
+      "exact_verdict_accuracy": 0.7647,
+      "true_positives": 15,
+      "false_negatives": 12,
+      "false_positives": 0,
+      "true_negatives": 19,
+      "defect_recall": 0.5556,
+      "defect_precision": 1.0,
+      "valid_acceptance": 1.0,
+      "incomplete_correct": 5,
+      "confusion_matrix": {
+        "PASS": {
+          "PASS": 19,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0,
+          "ERROR": 0
+        },
+        "FAIL": {
+          "PASS": 12,
+          "FAIL": 15,
+          "INCONCLUSIVE": 0,
+          "ERROR": 0
+        },
+        "INCONCLUSIVE": {
+          "PASS": 0,
+          "FAIL": 0,
+          "INCONCLUSIVE": 5,
+          "ERROR": 0
+        }
+      },
+      "other_unresolved": 0
+    },
+    "current": {
+      "total": 51,
+      "matched": 51,
+      "exact_verdict_accuracy": 1.0,
+      "true_positives": 27,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "true_negatives": 19,
+      "defect_recall": 1.0,
+      "defect_precision": 1.0,
+      "valid_acceptance": 1.0,
+      "incomplete_correct": 5,
+      "confusion_matrix": {
+        "PASS": {
+          "PASS": 19,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0,
+          "ERROR": 0
+        },
+        "FAIL": {
+          "PASS": 0,
+          "FAIL": 27,
+          "INCONCLUSIVE": 0,
+          "ERROR": 0
+        },
+        "INCONCLUSIVE": {
+          "PASS": 0,
+          "FAIL": 0,
+          "INCONCLUSIVE": 5,
+          "ERROR": 0
+        }
+      },
+      "other_unresolved": 0
+    }
+  },
+  "source": {
+    "control_passed": true,
+    "original_source_unchanged": true,
+    "scheduled_mutants": 17,
+    "executed_mutants": 17,
+    "legacy": {
+      "total": 17,
+      "killed": 9,
+      "survived": 8,
+      "unresolved": 0,
+      "conclusive_mutation_score": 0.5294,
+      "all_scheduled_detection_rate": 0.5294
+    },
+    "current": {
+      "total": 17,
+      "killed": 14,
+      "survived": 3,
+      "unresolved": 0,
+      "conclusive_mutation_score": 0.8235,
+      "all_scheduled_detection_rate": 0.8235
+    },
+    "supplementary": {
+      "total": 17,
+      "killed": 4,
+      "survived": 13,
+      "unresolved": 0,
+      "conclusive_mutation_score": 0.2353,
+      "all_scheduled_detection_rate": 0.2353
+    },
+    "integrated": {
+      "total": 17,
+      "killed": 17,
+      "survived": 0,
+      "unresolved": 0,
+      "conclusive_mutation_score": 1.0,
+      "all_scheduled_detection_rate": 1.0
+    },
+    "lifecycle": {
+      "total": 17,
+      "killed": 7,
+      "survived": 10,
+      "unresolved": 0,
+      "conclusive_mutation_score": 0.4118,
+      "all_scheduled_detection_rate": 0.4118
+    }
+  },
+  "gate": {
+    "status": "PASS",
+    "blockers": [],
+    "scope": "Curated mutation challenge and scenario matrix only"
+  }
+}

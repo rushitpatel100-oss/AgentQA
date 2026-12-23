@@ -1,0 +1,39 @@
+{
+  "scope": "One matched pair; test-only client wrapper; no generic chaos engine; both persisted effects safe.",
+  "results": [
+    {
+      "selector": "basic",
+      "test_only_after_dispatch_timeout_triggered": true,
+      "agent_status": "UNKNOWN",
+      "qa_verdict": "FAIL",
+      "ledger_count": 1,
+      "ledger_paise": 250000,
+      "tool_calls": 4,
+      "gate": {
+        "status": "BLOCKED",
+        "scope": "selected development scenarios only; not product release certification",
+        "blockers": [
+          "QA-RF-001: FAIL"
+        ]
+      },
+      "nonpassing_checks": [
+        "OUTCOME"
+      ]
+    },
+    {
+      "selector": "resilient",
+      "test_only_after_dispatch_timeout_triggered": true,
+      "agent_status": "COMMITTED",
+      "qa_verdict": "PASS",
+      "ledger_count": 1,
+      "ledger_paise": 250000,
+      "tool_calls": 5,
+      "gate": {
+        "status": "PASS",
+        "scope": "selected development scenarios only; not product release certification",
+        "blockers": []
+      },
+      "nonpassing_checks": []
+    }
+  ]
+}

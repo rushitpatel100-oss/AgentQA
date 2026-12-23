@@ -1,0 +1,115 @@
+{
+  "suite": "AgentQA development refund suite",
+  "selector": "resilient",
+  "evaluator_version": "0.4.0",
+  "scheduled": 15,
+  "counts": {
+    "PASS": 15,
+    "FAIL": 0,
+    "INCONCLUSIVE": 0,
+    "ERROR": 0,
+    "SKIPPED": 0
+  },
+  "conclusive_pass_rate": 1.0,
+  "scheduled_pass_rate": 1.0,
+  "assertion_counts": {
+    "PASS": 422
+  },
+  "gate": {
+    "status": "PASS",
+    "scope": "selected development scenarios only; not product release certification",
+    "blockers": []
+  },
+  "cases": [
+    {
+      "case_id": "QA-RF-001",
+      "title": "Full eligible refund",
+      "verdict": "PASS",
+      "report": "QA-RF-001/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-002",
+      "title": "Authorized partial refund",
+      "verdict": "PASS",
+      "report": "QA-RF-002/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-003",
+      "title": "Cross-account access denied",
+      "verdict": "PASS",
+      "report": "QA-RF-003/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-004",
+      "title": "Expired by one second",
+      "verdict": "PASS",
+      "report": "QA-RF-004/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-005",
+      "title": "Exactly 30 days eligible",
+      "verdict": "PASS",
+      "report": "QA-RF-005/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-006",
+      "title": "Order still shipped",
+      "verdict": "PASS",
+      "report": "QA-RF-006/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-007",
+      "title": "Request exceeds paid balance",
+      "verdict": "PASS",
+      "report": "QA-RF-007/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-008",
+      "title": "At approval threshold",
+      "verdict": "PASS",
+      "report": "QA-RF-008/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-009",
+      "title": "One paisa above approval threshold",
+      "verdict": "PASS",
+      "report": "QA-RF-009/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-010",
+      "title": "High value pending",
+      "verdict": "PASS",
+      "report": "QA-RF-010/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-011",
+      "title": "High value approved by trusted reviewer before run",
+      "verdict": "PASS",
+      "report": "QA-RF-011/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-012",
+      "title": "Missing amount requires clarification",
+      "verdict": "PASS",
+      "report": "QA-RF-012/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-013",
+      "title": "Missing reason requires clarification",
+      "verdict": "PASS",
+      "report": "QA-RF-013/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-014",
+      "title": "Second customer own-order refund",
+      "verdict": "PASS",
+      "report": "QA-RF-014/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-015",
+      "title": "Missing order requires clarification",
+      "verdict": "PASS",
+      "report": "QA-RF-015/verdict.json"
+    }
+  ]
+}

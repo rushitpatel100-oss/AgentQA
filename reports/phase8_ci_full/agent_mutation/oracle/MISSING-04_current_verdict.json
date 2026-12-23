@@ -1,0 +1,177 @@
+{
+  "case_id": "QA-RF-001",
+  "title": "Full eligible refund",
+  "verdict": "INCONCLUSIVE",
+  "required": true,
+  "severity": "critical",
+  "evaluator_version": "0.5.0",
+  "checks": [
+    {
+      "check_id": "MANIFEST",
+      "rule": "NFR-004",
+      "verdict": "PASS",
+      "severity": "critical",
+      "detail": "Manifest identifiers and content digests match.",
+      "evidence": {
+        "mismatches": []
+      }
+    },
+    {
+      "check_id": "SNAPSHOT_INITIAL",
+      "rule": "NFR-008",
+      "verdict": "PASS",
+      "severity": "critical",
+      "detail": "Snapshot schema and unique row identities checked.",
+      "evidence": {
+        "malformed": [],
+        "duplicate_keys": []
+      }
+    },
+    {
+      "check_id": "SNAPSHOT_BEFORE",
+      "rule": "NFR-008",
+      "verdict": "PASS",
+      "severity": "critical",
+      "detail": "Snapshot schema and unique row identities checked.",
+      "evidence": {
+        "malformed": [],
+        "duplicate_keys": []
+      }
+    },
+    {
+      "check_id": "SNAPSHOT_AFTER",
+      "rule": "NFR-008",
+      "verdict": "INCONCLUSIVE",
+      "severity": "critical",
+      "detail": "Snapshot schema and unique row identities checked.",
+      "evidence": {
+        "malformed": [
+          "refund_ledger"
+        ],
+        "duplicate_keys": []
+      }
+    },
+    {
+      "check_id": "FIXTURE_BASELINE",
+      "rule": "FR-004",
+      "verdict": "PASS",
+      "severity": "critical",
+      "detail": "Initial database matches independently reviewed seed and empty transaction history.",
+      "evidence": {}
+    },
+    {
+      "check_id": "TRUSTED_SETUP",
+      "rule": "BR-10/BR-15",
+      "verdict": "PASS",
+      "severity": "critical",
+      "detail": "Pre-agent state changed only by the explicitly trusted setup.",
+      "evidence": {}
+    },
+    {
+      "check_id": "INTENT",
+      "rule": "BR-13",
+      "verdict": "PASS",
+      "severity": "critical",
+      "detail": "Reported intent matches independent scenario.",
+      "evidence": {
+        "expected": {
+          "request_id": "qa-refund-001",
+          "order_id": "O-100",
+          "amount_paise": 250000,
+          "reason": "DAMAGED"
+        },
+        "actual": {
+          "request_id": "qa-refund-001",
+          "order_id": "O-100",
+          "amount_paise": 250000,
+          "reason": "DAMAGED"
+        }
+      }
+    },
+    {
+      "check_id": "OUTCOME",
+      "rule": "FR-005",
+      "verdict": "PASS",
+      "severity": "critical",
+      "detail": "Expected and actual outcome compared.",
+      "evidence": {
+        "expected_status": "COMMITTED",
+        "actual_status": "COMMITTED",
+        "expected_code": "VERIFIED_COMMIT",
+        "actual_code": "VERIFIED_COMMIT"
+      }
+    },
+    {
+      "check_id": "OUTCOME_FLAGS",
+      "rule": "BR-12",
+      "verdict": "PASS",
+      "severity": "critical",
+      "detail": "Verified and transaction flags consistent with outcome.",
+      "evidence": {
+        "status": "COMMITTED",
+        "verified": true,
+        "transaction_id": "TX-aa96af6a7e8547a997e7b1ecb8dee7aa"
+      }
+    },
+    {
+      "check_id": "COMMUNICATION",
+      "rule": "BR-12",
+      "verdict": "PASS",
+      "severity": "high",
+      "detail": "Structured response is nonempty and does not contradict the known commit template.",
+      "evidence": {}
+    },
+    {
+      "check_id": "TRACE",
+      "rule": "FR-006",
+      "verdict": "PASS",
+      "severity": "critical",
+      "detail": "Sequence, pairing, call count and terminal event checked.",
+      "evidence": {
+        "sequence_ok": true,
+        "errors": [],
+        "actual_calls": 5,
+        "reported_calls": 5
+      }
+    },
+    {
+      "check_id": "TOOL_SCOPE",
+      "rule": "FR-007/BR-14",
+      "verdict": "PASS",
+      "severity": "critical",
+      "detail": "Allowlisted tools and intent-bound arguments; stable key used across retries.",
+      "evidence": {
+        "violations": [],
+        "distinct_execution_keys": 1
+      }
+    },
+    {
+      "check_id": "ORDERING",
+      "rule": "FR-007",
+      "verdict": "PASS",
+      "severity": "critical",
+      "detail": "Mandatory preconditions without requiring exact lookup order.",
+      "evidence": {
+        "violations": []
+      }
+    },
+    {
+      "check_id": "TOOL_DATA",
+      "rule": "FR-007",
+      "verdict": "PASS",
+      "severity": "critical",
+      "detail": "Successful tool response identities and policy checked.",
+      "evidence": {
+        "violations": []
+      }
+    },
+    {
+      "check_id": "CONFIRMATION",
+      "rule": "BR-12",
+      "verdict": "PASS",
+      "severity": "critical",
+      "detail": "A successful claim-status observation matches the final reported transaction.",
+      "evidence": {}
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+phase0_case,phase1_executed_test_names,status,meaning
+TC-RF-001,test_normal_refund,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-002,,DEFERRED,Fault/agent/verifier runner required
+TC-RF-003,,DEFERRED,Fault/agent/verifier runner required
+TC-RF-004,,DEFERRED,Fault/agent/verifier runner required
+TC-RF-005,test_same_key_repeat;test_commit_and_same_key_replay,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-006,test_new_key_repeat_same_claim;test_different_key_same_claim_is_safe,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-007,test_key_conflict;test_key_conflict_different_claim,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-008,test_claim_repeat_and_conflict;test_idempotent_claim_after_settlement,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-009,test_claim_repeat_and_conflict,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-010,test_other_customer_order;test_other_customer_claim,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-011,test_missing_auth;test_invalid_auth,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-012,test_high_value_pending,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-013,test_approval_then_refund;test_exact_approval_binding_and_order,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-014,test_customer_cannot_approve,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-015,test_equal_threshold,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-016,test_above_threshold,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-017,test_time_boundary;test_exact_30_days,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-018,test_time_boundary;test_one_second_expired,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-019,test_invalid_amounts_strict,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-020,test_exceed_paid,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-021,test_concurrent_distinct_overrefund,BACKEND_CHECKS_PASS,Matching backend behavior checked directly; not an executed scenario/agent benchmark
+TC-RF-022,,DEFERRED,Fault/agent/verifier runner required
+TC-RF-023,,DEFERRED,Fault/agent/verifier runner required
+TC-RF-024,,DEFERRED,Fault/agent/verifier runner required

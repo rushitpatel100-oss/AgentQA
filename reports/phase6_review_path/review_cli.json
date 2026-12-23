@@ -1,0 +1,13 @@
+{
+  "review_file": "/workspace/scratch/9e41a0d6626c/AgentQA/reports/phase6_review_path/review.json",
+  "planner_version": "1.0",
+  "plan_hash": "82fd23fb6f4303bb49badc80a516b61f5ea943ba151a6520fdfb8cc5ce5b2b6d",
+  "reviewer": "Assistant synthetic development check",
+  "review_scope": "explicit_operator_review",
+  "approved": [
+    {
+      "candidate_id": "WF-4754801f5230ef4d",
+      "candidate_hash": "a0082b09ed30c09c251ce175d9d71cfdb6fddcd50d6d40e03f1a58d1f167d149"
+    }
+  ]
+}

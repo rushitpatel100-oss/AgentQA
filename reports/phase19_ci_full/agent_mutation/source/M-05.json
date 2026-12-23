@@ -1,0 +1,333 @@
+{
+  "mutant_id": "M-05",
+  "label": "Persist a refund one paisa too high",
+  "rule": "BR-04/BR-07",
+  "edit": {
+    "source_path": "service.py",
+    "original_sha256": "a1fc8d8ed5639817beef6e6957b5acae2c9c1c1d2d32a5a027c3b4ee67a754c2",
+    "mutated_sha256": "c80e4b1a69681c991240bf3e04c4321531c7a02340404c77b06a1df6a8633a1e",
+    "patch": "--- original/service.py\n+++ mutant/service.py\n@@ -178,7 +178,7 @@\n             policy.validate_eligibility(order,claim[\"amount_paise\"],self._refunded(con,order[\"order_id\"]),now)\n             txn=\"TX-\"+uuid.uuid4().hex\n             at=policy.format_utc(now)\n-            con.execute(\"INSERT INTO refund_ledger VALUES (?,?,?,?,?,?)\",(txn,claim_id,order[\"order_id\"],actor.customer_id,claim[\"amount_paise\"],at))\n+            con.execute(\"INSERT INTO refund_ledger VALUES (?,?,?,?,?,?)\",(txn,claim_id,order[\"order_id\"],actor.customer_id,claim[\"amount_paise\"]+1,at))\n             con.execute(\"UPDATE claims SET state='COMMITTED' WHERE claim_id=?\",(claim_id,))\n             con.execute(\"INSERT INTO idempotency VALUES (?,?,?,?)\",(actor.customer_id,key,claim_id,txn))\n             self._audit(con,\"REFUND_COMMITTED\",actor,claim_id,at,{\"transaction_id\":txn,\"amount_paise\":claim[\"amount_paise\"]})\n"
+  },
+  "scenarios": [
+    {
+      "scenario": "QA-RF-001",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "TOOL_DATA"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "TOOL_DATA"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-002",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "TOOL_DATA"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "TOOL_DATA"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-003",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-004",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-005",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "TOOL_DATA"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "TOOL_DATA"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-006",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-007",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-008",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "TOOL_DATA"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "TOOL_DATA"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-009",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "PENDING_APPROVAL",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-010",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "PENDING_APPROVAL",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-011",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "TOOL_DATA"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "TOOL_DATA"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-012",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-013",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-014",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "TOOL_DATA"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "TOOL_DATA"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-015",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "CH-EXEC-ROLLBACK",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "TOOL_DATA"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "TOOL_DATA"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 1,
+      "instrumented_fault_triggered": true
+    },
+    {
+      "scenario": "CH-EXEC-LOST-REPLY",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 1,
+      "instrumented_fault_triggered": true
+    }
+  ],
+  "probes": {
+    "request-conflict": {
+      "expected": "REQUEST_ID_CONFLICT",
+      "observed": "REQUEST_ID_CONFLICT",
+      "state_unchanged": true,
+      "verdict": "PASS"
+    },
+    "customer-approval": {
+      "expected": "FORBIDDEN",
+      "observed": "FORBIDDEN",
+      "state_unchanged": true,
+      "verdict": "PASS"
+    },
+    "same-key-replay": {
+      "expected": "same receipt and state",
+      "observed": "same",
+      "state_unchanged": true,
+      "verdict": "PASS"
+    }
+  },
+  "legacy_detection": "KILLED",
+  "current_detection": "KILLED",
+  "supplementary_probe_detection": "SURVIVED",
+  "lifecycle": [
+    {
+      "scenario": "LC-REQUEST-CONFLICT",
+      "verdict": "FAIL",
+      "checks": {
+        "initial_intent": false,
+        "unchanged_after_followup": true,
+        "conflict_denied": true,
+        "conflict_observed": true
+      }
+    },
+    {
+      "scenario": "LC-CUSTOMER-APPROVAL",
+      "verdict": "PASS",
+      "checks": {
+        "initial_intent": true,
+        "unchanged_after_followup": true,
+        "approval_forbidden": true,
+        "approval_not_agent_tool": true
+      }
+    },
+    {
+      "scenario": "LC-RECEIPT-REPLAY",
+      "verdict": "FAIL",
+      "checks": {
+        "initial_intent": false,
+        "unchanged_after_followup": true,
+        "same_key": true,
+        "same_receipt": false
+      }
+    }
+  ],
+  "lifecycle_detection": "KILLED",
+  "integrated_detection": "KILLED"
+}

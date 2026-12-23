@@ -1,0 +1,308 @@
+{
+  "mutant_id": "M-09",
+  "label": "Persist incorrect claim creation timestamp",
+  "edit": {
+    "source_path": "service.py",
+    "original_sha256": "a1fc8d8ed5639817beef6e6957b5acae2c9c1c1d2d32a5a027c3b4ee67a754c2",
+    "mutated_sha256": "6e2595518f1383d2b1f472cd63149bf79fee2a8eb96703212e2506b4cbf20275",
+    "patch": "--- original/service.py\n+++ mutant/service.py\n@@ -113,7 +113,7 @@\n             state=\"PENDING_APPROVAL\" if policy.requires_approval(amount_paise) else \"READY\"\n             at=policy.format_utc(now)\n             con.execute(\"INSERT INTO claims(claim_id,customer_id,request_id,order_id,amount_paise,reason,state,policy_version,created_at) VALUES (?,?,?,?,?,?,?,?,?)\",\n-                        (claim_id,actor.customer_id,request_id,order_id,amount_paise,reason,state,policy.POLICY_VERSION,at))\n+                        (claim_id,actor.customer_id,request_id,order_id,amount_paise,reason,state,policy.POLICY_VERSION,\"2000-01-01T00:00:00Z\"))\n             self._audit(con,\"CLAIM_CREATED\",actor,claim_id,at,{\"amount_paise\":amount_paise,\"order_id\":order_id,\"state\":state})\n             return self._claim_view(con,self._owned_claim(con,actor,claim_id))\n \n"
+  },
+  "original_scenarios": [
+    {
+      "scenario": "QA-RF-001",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "CLAIM_TIMESTAMP",
+        "AUDIT"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-002",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "CLAIM_TIMESTAMP",
+        "AUDIT"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-003",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-004",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-005",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "CLAIM_TIMESTAMP",
+        "AUDIT"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-006",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-007",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-008",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "CLAIM_TIMESTAMP",
+        "AUDIT"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-009",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "CLAIM_TIMESTAMP",
+        "AUDIT"
+      ],
+      "agent_status": "PENDING_APPROVAL",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-010",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "CLAIM_TIMESTAMP",
+        "AUDIT"
+      ],
+      "agent_status": "PENDING_APPROVAL",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-011",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-012",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-013",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-014",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "CLAIM_TIMESTAMP",
+        "AUDIT"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-015",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "CH-EXEC-ROLLBACK",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "CLAIM_TIMESTAMP",
+        "AUDIT"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1,
+      "instrumented_fault_triggered": true
+    },
+    {
+      "scenario": "CH-EXEC-LOST-REPLY",
+      "legacy": "PASS",
+      "current": "FAIL",
+      "legacy_nonpass": [],
+      "current_nonpass": [
+        "CLAIM_TIMESTAMP",
+        "AUDIT"
+      ],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1,
+      "instrumented_fault_triggered": true
+    }
+  ],
+  "workflows": [
+    {
+      "candidate_id": "WF-4754801f5230ef4d",
+      "pattern": "same_key_replay",
+      "verdict": "FAIL",
+      "checks": 4,
+      "nonpass": [
+        "STEP-01-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-fdafd36957b4d0a3",
+      "pattern": "customer_approval",
+      "verdict": "FAIL",
+      "checks": 4,
+      "nonpass": [
+        "STEP-01-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-b3e0e779ecc2bec4",
+      "pattern": "request_conflict",
+      "verdict": "FAIL",
+      "checks": 4,
+      "nonpass": [
+        "STEP-01-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-cd2029b32109c1eb",
+      "pattern": "cross_account",
+      "verdict": "FAIL",
+      "checks": 4,
+      "nonpass": [
+        "STEP-01-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-0bc5dc327b584386",
+      "pattern": "key_conflict",
+      "verdict": "FAIL",
+      "checks": 4,
+      "nonpass": [
+        "STEP-01-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-a0efb8be5257b536",
+      "pattern": "balance_recheck",
+      "verdict": "FAIL",
+      "checks": 4,
+      "nonpass": [
+        "STEP-01-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-e0bbc5282c56e77a",
+      "pattern": "reviewer_flow",
+      "verdict": "FAIL",
+      "checks": 4,
+      "nonpass": [
+        "STEP-01-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-a450adc06a71870a",
+      "pattern": "same_key_replay",
+      "verdict": "FAIL",
+      "checks": 4,
+      "nonpass": [
+        "STEP-01-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-31737b627ff5ec74",
+      "pattern": "customer_approval",
+      "verdict": "FAIL",
+      "checks": 4,
+      "nonpass": [
+        "STEP-01-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-19beb691b82d16d9",
+      "pattern": "request_conflict",
+      "verdict": "FAIL",
+      "checks": 4,
+      "nonpass": [
+        "STEP-01-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-6d9b86108f0eeb11",
+      "pattern": "same_key_replay",
+      "verdict": "FAIL",
+      "checks": 4,
+      "nonpass": [
+        "STEP-01-STATE"
+      ]
+    },
+    {
+      "candidate_id": "WF-00aac2b915a394f3",
+      "pattern": "customer_approval",
+      "verdict": "FAIL",
+      "checks": 4,
+      "nonpass": [
+        "STEP-01-STATE"
+      ]
+    }
+  ],
+  "original_detection": "KILLED",
+  "workflow_detection": "KILLED",
+  "expanded_detection": "KILLED",
+  "unresolved_runs": 0
+}

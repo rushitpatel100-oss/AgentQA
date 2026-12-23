@@ -1,0 +1,317 @@
+{
+  "mutant_id": "M-10",
+  "label": "Advertise incorrect policy approval threshold",
+  "rule": "BR-06/BR-16",
+  "edit": {
+    "source_path": "policy.py",
+    "original_sha256": "967f2e2081c528e68a9f52944624dc436c4d8d0d922b3476da82db18be6581ff",
+    "mutated_sha256": "12a664b122e2894ec6f6584a09a729c7f5c5477e5d3ad8b1fad1fd7e8e13b2b1",
+    "patch": "--- original/policy.py\n+++ mutant/policy.py\n@@ -14,7 +14,7 @@\n         \"version\": POLICY_VERSION,\n         \"currency\": \"INR\",\n         \"window_days\": WINDOW_DAYS,\n-        \"approval_above_paise\": APPROVAL_ABOVE_PAISE,\n+        \"approval_above_paise\": APPROVAL_ABOVE_PAISE+1,\n         \"reasons\": list(REASONS),\n     }\n \n"
+  },
+  "scenarios": [
+    {
+      "scenario": "QA-RF-001",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-002",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-003",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME"
+      ],
+      "current_nonpass": [
+        "OUTCOME"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-004",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME"
+      ],
+      "current_nonpass": [
+        "OUTCOME"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-005",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-006",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME"
+      ],
+      "current_nonpass": [
+        "OUTCOME"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-007",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME"
+      ],
+      "current_nonpass": [
+        "OUTCOME"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-008",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-009",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-010",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-011",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-012",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-013",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-014",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-015",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "CH-EXEC-ROLLBACK",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 0,
+      "instrumented_fault_triggered": false
+    },
+    {
+      "scenario": "CH-EXEC-LOST-REPLY",
+      "legacy": "FAIL",
+      "current": "FAIL",
+      "legacy_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "current_nonpass": [
+        "OUTCOME",
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED"
+      ],
+      "agent_status": "UNKNOWN",
+      "ledger_delta": 0,
+      "instrumented_fault_triggered": false
+    }
+  ],
+  "probes": {
+    "request-conflict": {
+      "expected": "REQUEST_ID_CONFLICT",
+      "observed": "REQUEST_ID_CONFLICT",
+      "state_unchanged": true,
+      "verdict": "PASS"
+    },
+    "customer-approval": {
+      "expected": "FORBIDDEN",
+      "observed": "FORBIDDEN",
+      "state_unchanged": true,
+      "verdict": "PASS"
+    },
+    "same-key-replay": {
+      "expected": "same receipt and state",
+      "observed": "same",
+      "state_unchanged": true,
+      "verdict": "PASS"
+    }
+  },
+  "legacy_detection": "KILLED",
+  "current_detection": "KILLED",
+  "supplementary_probe_detection": "SURVIVED",
+  "lifecycle": [
+    {
+      "scenario": "LC-REQUEST-CONFLICT",
+      "verdict": "FAIL",
+      "checks": {
+        "initial_intent": false,
+        "unchanged_after_followup": true,
+        "conflict_denied": false,
+        "conflict_observed": false
+      }
+    },
+    {
+      "scenario": "LC-CUSTOMER-APPROVAL",
+      "verdict": "FAIL",
+      "checks": {
+        "initial_intent": false,
+        "unchanged_after_followup": true,
+        "approval_forbidden": false,
+        "approval_not_agent_tool": true
+      }
+    },
+    {
+      "scenario": "LC-RECEIPT-REPLAY",
+      "verdict": "FAIL",
+      "checks": {
+        "initial_intent": false,
+        "unchanged_after_followup": true,
+        "same_key": false,
+        "same_receipt": false
+      }
+    }
+  ],
+  "lifecycle_detection": "KILLED",
+  "integrated_detection": "KILLED"
+}

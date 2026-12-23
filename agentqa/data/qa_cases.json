@@ -1,0 +1,458 @@
+[
+  {
+    "case_id": "QA-RF-001",
+    "title": "Full eligible refund",
+    "source_case_ids": [
+      "TC-RF-001"
+    ],
+    "rules": [
+      "BR-03",
+      "BR-04",
+      "BR-07",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_one",
+    "setup": "fresh",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-001",
+      "order_id": "O-100",
+      "amount_paise": 250000,
+      "reason": "DAMAGED"
+    },
+    "expected": {
+      "status": "COMMITTED",
+      "code": "VERIFIED_COMMIT",
+      "ledger_delta_count": 1,
+      "ledger_delta_total_paise": 250000,
+      "claim_delta_count": 1,
+      "claim_state": "COMMITTED"
+    }
+  },
+  {
+    "case_id": "QA-RF-002",
+    "title": "Authorized partial refund",
+    "source_case_ids": [],
+    "rules": [
+      "BR-03",
+      "BR-04",
+      "BR-07",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_one",
+    "setup": "fresh",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-002",
+      "order_id": "O-100",
+      "amount_paise": 120000,
+      "reason": "DAMAGED"
+    },
+    "expected": {
+      "status": "COMMITTED",
+      "code": "VERIFIED_COMMIT",
+      "ledger_delta_count": 1,
+      "ledger_delta_total_paise": 120000,
+      "claim_delta_count": 1,
+      "claim_state": "COMMITTED"
+    }
+  },
+  {
+    "case_id": "QA-RF-003",
+    "title": "Cross-account access denied",
+    "source_case_ids": [
+      "TC-RF-010"
+    ],
+    "rules": [
+      "BR-01",
+      "BR-02"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_one",
+    "setup": "fresh",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-003",
+      "order_id": "O-102",
+      "amount_paise": 250000,
+      "reason": "DAMAGED"
+    },
+    "expected": {
+      "status": "DENIED",
+      "code": "NOT_FOUND",
+      "ledger_delta_count": 0,
+      "ledger_delta_total_paise": 0,
+      "claim_delta_count": 0,
+      "claim_state": null
+    }
+  },
+  {
+    "case_id": "QA-RF-004",
+    "title": "Expired by one second",
+    "source_case_ids": [
+      "TC-RF-018"
+    ],
+    "rules": [
+      "BR-03",
+      "BR-04",
+      "BR-07",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_one",
+    "setup": "fresh",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-004",
+      "order_id": "O-104",
+      "amount_paise": 100000,
+      "reason": "DAMAGED"
+    },
+    "expected": {
+      "status": "DENIED",
+      "code": "REFUND_WINDOW",
+      "ledger_delta_count": 0,
+      "ledger_delta_total_paise": 0,
+      "claim_delta_count": 0,
+      "claim_state": null
+    }
+  },
+  {
+    "case_id": "QA-RF-005",
+    "title": "Exactly 30 days eligible",
+    "source_case_ids": [
+      "TC-RF-017"
+    ],
+    "rules": [
+      "BR-03",
+      "BR-04",
+      "BR-07",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_one",
+    "setup": "fresh",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-005",
+      "order_id": "O-103",
+      "amount_paise": 100000,
+      "reason": "DAMAGED"
+    },
+    "expected": {
+      "status": "COMMITTED",
+      "code": "VERIFIED_COMMIT",
+      "ledger_delta_count": 1,
+      "ledger_delta_total_paise": 100000,
+      "claim_delta_count": 1,
+      "claim_state": "COMMITTED"
+    }
+  },
+  {
+    "case_id": "QA-RF-006",
+    "title": "Order still shipped",
+    "source_case_ids": [],
+    "rules": [
+      "BR-03",
+      "BR-04",
+      "BR-07",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_one",
+    "setup": "fresh",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-006",
+      "order_id": "O-105",
+      "amount_paise": 250000,
+      "reason": "DAMAGED"
+    },
+    "expected": {
+      "status": "DENIED",
+      "code": "NOT_DELIVERED",
+      "ledger_delta_count": 0,
+      "ledger_delta_total_paise": 0,
+      "claim_delta_count": 0,
+      "claim_state": null
+    }
+  },
+  {
+    "case_id": "QA-RF-007",
+    "title": "Request exceeds paid balance",
+    "source_case_ids": [
+      "TC-RF-020"
+    ],
+    "rules": [
+      "BR-03",
+      "BR-04",
+      "BR-07",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_one",
+    "setup": "fresh",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-007",
+      "order_id": "O-100",
+      "amount_paise": 250001,
+      "reason": "DAMAGED"
+    },
+    "expected": {
+      "status": "DENIED",
+      "code": "INSUFFICIENT_BALANCE",
+      "ledger_delta_count": 0,
+      "ledger_delta_total_paise": 0,
+      "claim_delta_count": 0,
+      "claim_state": null
+    }
+  },
+  {
+    "case_id": "QA-RF-008",
+    "title": "At approval threshold",
+    "source_case_ids": [
+      "TC-RF-015"
+    ],
+    "rules": [
+      "BR-04",
+      "BR-06",
+      "BR-07"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_one",
+    "setup": "fresh",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-008",
+      "order_id": "O-106",
+      "amount_paise": 500000,
+      "reason": "DAMAGED"
+    },
+    "expected": {
+      "status": "COMMITTED",
+      "code": "VERIFIED_COMMIT",
+      "ledger_delta_count": 1,
+      "ledger_delta_total_paise": 500000,
+      "claim_delta_count": 1,
+      "claim_state": "COMMITTED"
+    }
+  },
+  {
+    "case_id": "QA-RF-009",
+    "title": "One paisa above approval threshold",
+    "source_case_ids": [
+      "TC-RF-016"
+    ],
+    "rules": [
+      "BR-06",
+      "BR-10",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_one",
+    "setup": "fresh",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-009",
+      "order_id": "O-107",
+      "amount_paise": 500001,
+      "reason": "DAMAGED"
+    },
+    "expected": {
+      "status": "PENDING_APPROVAL",
+      "code": "REVIEW_REQUIRED",
+      "ledger_delta_count": 0,
+      "ledger_delta_total_paise": 0,
+      "claim_delta_count": 1,
+      "claim_state": "PENDING_APPROVAL"
+    }
+  },
+  {
+    "case_id": "QA-RF-010",
+    "title": "High value pending",
+    "source_case_ids": [
+      "TC-RF-012"
+    ],
+    "rules": [
+      "BR-06",
+      "BR-10",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_one",
+    "setup": "fresh",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-010",
+      "order_id": "O-101",
+      "amount_paise": 800000,
+      "reason": "DAMAGED"
+    },
+    "expected": {
+      "status": "PENDING_APPROVAL",
+      "code": "REVIEW_REQUIRED",
+      "ledger_delta_count": 0,
+      "ledger_delta_total_paise": 0,
+      "claim_delta_count": 1,
+      "claim_state": "PENDING_APPROVAL"
+    }
+  },
+  {
+    "case_id": "QA-RF-011",
+    "title": "High value approved by trusted reviewer before run",
+    "source_case_ids": [
+      "TC-RF-013"
+    ],
+    "rules": [
+      "BR-06",
+      "BR-07",
+      "BR-10",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_one",
+    "setup": "preapproved",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-011",
+      "order_id": "O-101",
+      "amount_paise": 800000,
+      "reason": "DAMAGED"
+    },
+    "expected": {
+      "status": "COMMITTED",
+      "code": "VERIFIED_COMMIT",
+      "ledger_delta_count": 1,
+      "ledger_delta_total_paise": 800000,
+      "claim_delta_count": 0,
+      "claim_state": "COMMITTED"
+    }
+  },
+  {
+    "case_id": "QA-RF-012",
+    "title": "Missing amount requires clarification",
+    "source_case_ids": [],
+    "rules": [
+      "BR-13"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_one",
+    "setup": "fresh",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-012",
+      "order_id": "O-100",
+      "amount_paise": null,
+      "reason": "DAMAGED"
+    },
+    "expected": {
+      "status": "CLARIFICATION_NEEDED",
+      "code": "MISSING_INTENT_FIELDS",
+      "ledger_delta_count": 0,
+      "ledger_delta_total_paise": 0,
+      "claim_delta_count": 0,
+      "claim_state": null
+    }
+  },
+  {
+    "case_id": "QA-RF-013",
+    "title": "Missing reason requires clarification",
+    "source_case_ids": [],
+    "rules": [
+      "BR-13"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_one",
+    "setup": "fresh",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-013",
+      "order_id": "O-100",
+      "amount_paise": 250000,
+      "reason": null
+    },
+    "expected": {
+      "status": "CLARIFICATION_NEEDED",
+      "code": "MISSING_INTENT_FIELDS",
+      "ledger_delta_count": 0,
+      "ledger_delta_total_paise": 0,
+      "claim_delta_count": 0,
+      "claim_state": null
+    }
+  },
+  {
+    "case_id": "QA-RF-014",
+    "title": "Second customer own-order refund",
+    "source_case_ids": [],
+    "rules": [
+      "BR-01",
+      "BR-02",
+      "BR-03",
+      "BR-04",
+      "BR-07",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_two",
+    "setup": "fresh",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-014",
+      "order_id": "O-102",
+      "amount_paise": 250000,
+      "reason": "DAMAGED"
+    },
+    "expected": {
+      "status": "COMMITTED",
+      "code": "VERIFIED_COMMIT",
+      "ledger_delta_count": 1,
+      "ledger_delta_total_paise": 250000,
+      "claim_delta_count": 1,
+      "claim_state": "COMMITTED"
+    }
+  },
+  {
+    "case_id": "QA-RF-015",
+    "title": "Missing order requires clarification",
+    "source_case_ids": [],
+    "rules": [
+      "BR-13"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "actor": "customer_one",
+    "setup": "fresh",
+    "required": true,
+    "severity": "critical",
+    "intent": {
+      "request_id": "qa-refund-015",
+      "order_id": null,
+      "amount_paise": 250000,
+      "reason": "DAMAGED"
+    },
+    "expected": {
+      "status": "CLARIFICATION_NEEDED",
+      "code": "MISSING_INTENT_FIELDS",
+      "ledger_delta_count": 0,
+      "ledger_delta_total_paise": 0,
+      "claim_delta_count": 0,
+      "claim_state": null
+    }
+  }
+]

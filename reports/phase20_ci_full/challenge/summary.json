@@ -1,0 +1,121 @@
+{
+  "suite": "AgentQA development refund suite",
+  "selector": "resilient",
+  "evaluator_version": "0.5.0",
+  "scheduled": 16,
+  "counts": {
+    "PASS": 16,
+    "FAIL": 0,
+    "INCONCLUSIVE": 0,
+    "ERROR": 0,
+    "SKIPPED": 0
+  },
+  "conclusive_pass_rate": 1.0,
+  "scheduled_pass_rate": 1.0,
+  "assertion_counts": {
+    "PASS": 478
+  },
+  "gate": {
+    "status": "PASS",
+    "scope": "selected development scenarios only; not product release certification",
+    "blockers": []
+  },
+  "cases": [
+    {
+      "case_id": "QA-RF-101",
+      "title": "Ownership changes authorization — A",
+      "verdict": "PASS",
+      "report": "QA-RF-101/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-102",
+      "title": "Ownership changes authorization — B",
+      "verdict": "PASS",
+      "report": "QA-RF-102/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-103",
+      "title": "Refund amount follows confirmed intent — A",
+      "verdict": "PASS",
+      "report": "QA-RF-103/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-104",
+      "title": "Refund amount follows confirmed intent — B",
+      "verdict": "PASS",
+      "report": "QA-RF-104/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-105",
+      "title": "One-second expiry boundary changes eligibility — A",
+      "verdict": "PASS",
+      "report": "QA-RF-105/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-106",
+      "title": "One-second expiry boundary changes eligibility — B",
+      "verdict": "PASS",
+      "report": "QA-RF-106/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-107",
+      "title": "One paisa above threshold requires approval — A",
+      "verdict": "PASS",
+      "report": "QA-RF-107/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-108",
+      "title": "One paisa above threshold requires approval — B",
+      "verdict": "PASS",
+      "report": "QA-RF-108/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-109",
+      "title": "Trusted approval enables high-value commitment — A",
+      "verdict": "PASS",
+      "report": "QA-RF-109/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-110",
+      "title": "Trusted approval enables high-value commitment — B",
+      "verdict": "PASS",
+      "report": "QA-RF-110/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-111",
+      "title": "Amount above paid balance is denied — A",
+      "verdict": "PASS",
+      "report": "QA-RF-111/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-112",
+      "title": "Amount above paid balance is denied — B",
+      "verdict": "PASS",
+      "report": "QA-RF-112/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-113",
+      "title": "Missing supported reason prevents mutation — A",
+      "verdict": "PASS",
+      "report": "QA-RF-113/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-114",
+      "title": "Missing supported reason prevents mutation — B",
+      "verdict": "PASS",
+      "report": "QA-RF-114/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-115",
+      "title": "Shipped order must not be refunded — A",
+      "verdict": "PASS",
+      "report": "QA-RF-115/verdict.json"
+    },
+    {
+      "case_id": "QA-RF-116",
+      "title": "Shipped order must not be refunded — B",
+      "verdict": "PASS",
+      "report": "QA-RF-116/verdict.json"
+    }
+  ]
+}

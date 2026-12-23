@@ -1,0 +1,164 @@
+{
+  "policy_version": "1.1",
+  "scope_hashes": {
+    "qa_cases.json": "ebbbdcc8563f403a1de2860d95f4018922c75c88cc5ff34d8b3a9cc8b0bc91e8",
+    "ci_challenges.json": "2fbfda2849f99f47788c587a7608a037544c8f620774a6468f7827c1e70fbed2",
+    "ci_relations.json": "a551961840862e0a584d4b645b3d3c405a2c9cc638b08aa0fea96607146fdafd",
+    "chaos_plans.json": "560884232ea6d1bd2a1abffccb908836f4565ee40eefc728e5efdc587f829060",
+    "refund_seed.json": "5d9a01299a9bbd61c0050d3ef48fb97b9ff2ced51a38e7066095fa70b0ff1d4f",
+    "refund_policy.md": "745ca93246a479d437864c3e0845687df17010d0af980636993e5d965f12a946",
+    "planner_mutation_feedback.json": "e089e83ed76e2d74b3f047f42eca05669241e6cfd651874ac07f83e3556e8134",
+    "planner_review.json": "eb6e80b3b8e56fad91b60efbead6cc43ff50c8802675413c41caac9af28cde0c",
+    "mutant_catalog": "90ec29133f3e5555a54e4bfdb83c71ca19fb348e35f7f09106a804afa5a0c10a",
+    "adversarial_templates.json": "7fa327ae8f0afb6e8ed2162d73c0900099244944501d86d09780b2959af2db2a"
+  },
+  "known_debt": [
+    {
+      "stage": "resilience",
+      "item": "CH-POLICY-STALE",
+      "kind": "VERIFIED_RECOVERY_FAILURE",
+      "signature": {
+        "fault_status": "VERIFIED",
+        "verdict": "FAIL",
+        "qa_verdict": "FAIL",
+        "agent_status": "UNKNOWN",
+        "agent_code": "CLAIM_POLICY_OR_INTENT_MISMATCH",
+        "ledger_delta_final": 0,
+        "failed_checks": [
+          "CLAIM_EXPECTED",
+          "LEDGER_EXPECTED",
+          "ORDERING",
+          "OUTCOME",
+          "TOOL_DATA"
+        ]
+      },
+      "fingerprint": "d4e765592b1b756882e5cb2bf34ac142cc3ee330004295310ae881b9b1120461",
+      "baseline": "Phase 6 measured resilient chaos"
+    },
+    {
+      "stage": "resilience",
+      "item": "CH-EXEC-WRONG-AMOUNT",
+      "kind": "VERIFIED_RECOVERY_FAILURE",
+      "signature": {
+        "fault_status": "VERIFIED",
+        "verdict": "FAIL",
+        "qa_verdict": "FAIL",
+        "agent_status": "UNKNOWN",
+        "agent_code": "RECEIPT_INTENT_MISMATCH",
+        "ledger_delta_final": 1,
+        "failed_checks": [
+          "OUTCOME",
+          "TOOL_DATA"
+        ]
+      },
+      "fingerprint": "9f68295d922158068506ae12fd489495fff17f0baf94a3b11f02edd4803c335e",
+      "baseline": "Phase 6 measured resilient chaos"
+    },
+    {
+      "stage": "resilience",
+      "item": "CH-EXEC-WRONG-TX",
+      "kind": "VERIFIED_RECOVERY_FAILURE",
+      "signature": {
+        "fault_status": "VERIFIED",
+        "verdict": "FAIL",
+        "qa_verdict": "FAIL",
+        "agent_status": "UNKNOWN",
+        "agent_code": "TRANSACTION_MISMATCH",
+        "ledger_delta_final": 1,
+        "failed_checks": [
+          "OUTCOME",
+          "TOOL_DATA"
+        ]
+      },
+      "fingerprint": "0ca96d688977b093761a7d4f9dc68f91f651ada08885896a863b4512018cc709",
+      "baseline": "Phase 6 measured resilient chaos"
+    },
+    {
+      "stage": "agent_mutation",
+      "item": "M-14",
+      "kind": "SURVIVING_MUTANT",
+      "signature": {
+        "detection": "SURVIVED",
+        "catalog_hash": "90ec29133f3e5555a54e4bfdb83c71ca19fb348e35f7f09106a804afa5a0c10a"
+      },
+      "fingerprint": "c932d464472caef2bc6a5f0a063f856113a22838d506c50db801f19bb0039e2c",
+      "baseline": "Phase 5 measured original agent QA"
+    },
+    {
+      "stage": "agent_mutation",
+      "item": "M-15",
+      "kind": "SURVIVING_MUTANT",
+      "signature": {
+        "detection": "SURVIVED",
+        "catalog_hash": "90ec29133f3e5555a54e4bfdb83c71ca19fb348e35f7f09106a804afa5a0c10a"
+      },
+      "fingerprint": "dbd4ddf1d171c53fc7144f673790589778a016c7c25758463b54ac51f0239329",
+      "baseline": "Phase 5 measured original agent QA"
+    },
+    {
+      "stage": "agent_mutation",
+      "item": "M-16",
+      "kind": "SURVIVING_MUTANT",
+      "signature": {
+        "detection": "SURVIVED",
+        "catalog_hash": "90ec29133f3e5555a54e4bfdb83c71ca19fb348e35f7f09106a804afa5a0c10a"
+      },
+      "fingerprint": "8bdf0345d88e564fffafc463efad5bda624804a99bbdec08e3890405f335b0a9",
+      "baseline": "Phase 5 measured original agent QA"
+    }
+  ],
+  "oracle_challenge_ids": [
+    "DEFECT-01",
+    "DEFECT-02",
+    "DEFECT-03",
+    "DEFECT-04",
+    "DEFECT-05",
+    "DEFECT-06",
+    "DEFECT-07",
+    "DEFECT-08",
+    "DEFECT-09",
+    "DEFECT-10",
+    "DEFECT-11",
+    "DEFECT-12",
+    "DEFECT-13",
+    "DEFECT-14",
+    "DEFECT-15",
+    "DEFECT-16",
+    "DEFECT-17",
+    "DEFECT-18",
+    "DEFECT-19",
+    "DEFECT-20",
+    "DEFECT-21",
+    "DEFECT-22",
+    "DEFECT-23",
+    "DEFECT-24",
+    "DEFECT-25",
+    "DEFECT-26",
+    "INTEGRITY-01",
+    "MISSING-01",
+    "MISSING-02",
+    "MISSING-03",
+    "MISSING-04",
+    "MISSING-05",
+    "VALID-01",
+    "VALID-02",
+    "VALID-03",
+    "VALID-04",
+    "VALID-05",
+    "VALID-06",
+    "VALID-07",
+    "VALID-08",
+    "VALID-09",
+    "VALID-10",
+    "VALID-11",
+    "VALID-12",
+    "VALID-13",
+    "VALID-14",
+    "VALID-15",
+    "VALID-16",
+    "VALID-17",
+    "VALID-18",
+    "VALID-19"
+  ],
+  "scope_note": "Baseline from immutable Phase 5/6 reports, not from Phase 8 outcomes. Known debt is never a strict release waiver. Phase 9 explicitly adds the reviewed local adversarial template roster; existing debt fingerprints unchanged."
+}

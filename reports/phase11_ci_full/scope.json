@@ -1,0 +1,27 @@
+{
+  "actual": {
+    "qa_cases.json": "ebbbdcc8563f403a1de2860d95f4018922c75c88cc5ff34d8b3a9cc8b0bc91e8",
+    "ci_challenges.json": "2fbfda2849f99f47788c587a7608a037544c8f620774a6468f7827c1e70fbed2",
+    "ci_relations.json": "a551961840862e0a584d4b645b3d3c405a2c9cc638b08aa0fea96607146fdafd",
+    "chaos_plans.json": "560884232ea6d1bd2a1abffccb908836f4565ee40eefc728e5efdc587f829060",
+    "refund_seed.json": "5d9a01299a9bbd61c0050d3ef48fb97b9ff2ced51a38e7066095fa70b0ff1d4f",
+    "refund_policy.md": "745ca93246a479d437864c3e0845687df17010d0af980636993e5d965f12a946",
+    "planner_mutation_feedback.json": "e089e83ed76e2d74b3f047f42eca05669241e6cfd651874ac07f83e3556e8134",
+    "planner_review.json": "eb6e80b3b8e56fad91b60efbead6cc43ff50c8802675413c41caac9af28cde0c",
+    "adversarial_templates.json": "7fa327ae8f0afb6e8ed2162d73c0900099244944501d86d09780b2959af2db2a",
+    "mutant_catalog": "90ec29133f3e5555a54e4bfdb83c71ca19fb348e35f7f09106a804afa5a0c10a"
+  },
+  "expected": {
+    "qa_cases.json": "ebbbdcc8563f403a1de2860d95f4018922c75c88cc5ff34d8b3a9cc8b0bc91e8",
+    "ci_challenges.json": "2fbfda2849f99f47788c587a7608a037544c8f620774a6468f7827c1e70fbed2",
+    "ci_relations.json": "a551961840862e0a584d4b645b3d3c405a2c9cc638b08aa0fea96607146fdafd",
+    "chaos_plans.json": "560884232ea6d1bd2a1abffccb908836f4565ee40eefc728e5efdc587f829060",
+    "refund_seed.json": "5d9a01299a9bbd61c0050d3ef48fb97b9ff2ced51a38e7066095fa70b0ff1d4f",
+    "refund_policy.md": "745ca93246a479d437864c3e0845687df17010d0af980636993e5d965f12a946",
+    "planner_mutation_feedback.json": "e089e83ed76e2d74b3f047f42eca05669241e6cfd651874ac07f83e3556e8134",
+    "planner_review.json": "eb6e80b3b8e56fad91b60efbead6cc43ff50c8802675413c41caac9af28cde0c",
+    "mutant_catalog": "90ec29133f3e5555a54e4bfdb83c71ca19fb348e35f7f09106a804afa5a0c10a",
+    "adversarial_templates.json": "7fa327ae8f0afb6e8ed2162d73c0900099244944501d86d09780b2959af2db2a"
+  },
+  "changed": []
+}

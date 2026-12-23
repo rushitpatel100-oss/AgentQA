@@ -1,0 +1,164 @@
+{
+  "planner_version": "1.0",
+  "fixture_hash": "c2b8ecc19bed14e313c60b2a6f0429db8bb89a9c793c72d2cfdbc408174bba19",
+  "case_hash": "4667eb7d47508068c0313f0cbdbe13c96a963cc88d956e96373ee885f6144d6d",
+  "feedback_hash": "c6f58b7578e8aced95c41c9c9e67f3b2df4bf54431df61a1a8f7c7f2b0b66b39",
+  "feedback_survivors": [
+    "M-14",
+    "M-15",
+    "M-16"
+  ],
+  "previously_executed_ids": [],
+  "generated_count": 120,
+  "budget": 12,
+  "candidates": [
+    {
+      "candidate_id": "WF-4754801f5230ef4d",
+      "pattern": "same_key_replay",
+      "order_id": "O-100",
+      "amount_paise": 1,
+      "reason": "DAMAGED",
+      "rule": "BR-08",
+      "target_mutants": [
+        "M-16"
+      ],
+      "risk_score": 140,
+      "rationale": "BR-08: 0 existing single-intent case references; surviving mutant targeted."
+    },
+    {
+      "candidate_id": "WF-fdafd36957b4d0a3",
+      "pattern": "customer_approval",
+      "order_id": "O-101",
+      "amount_paise": 500001,
+      "reason": "DAMAGED",
+      "rule": "BR-10",
+      "target_mutants": [
+        "M-15"
+      ],
+      "risk_score": 139,
+      "rationale": "BR-10: 3 existing single-intent case references; surviving mutant targeted."
+    },
+    {
+      "candidate_id": "WF-b3e0e779ecc2bec4",
+      "pattern": "request_conflict",
+      "order_id": "O-100",
+      "amount_paise": 1,
+      "reason": "DAMAGED",
+      "rule": "BR-05",
+      "target_mutants": [
+        "M-14"
+      ],
+      "risk_score": 135,
+      "rationale": "BR-05: 0 existing single-intent case references; surviving mutant targeted."
+    },
+    {
+      "candidate_id": "WF-cd2029b32109c1eb",
+      "pattern": "cross_account",
+      "order_id": "O-100",
+      "amount_paise": 1,
+      "reason": "DAMAGED",
+      "rule": "BR-02",
+      "target_mutants": [],
+      "risk_score": 101,
+      "rationale": "BR-02: 2 existing single-intent case references; multi-action coverage expansion."
+    },
+    {
+      "candidate_id": "WF-0bc5dc327b584386",
+      "pattern": "key_conflict",
+      "order_id": "O-100",
+      "amount_paise": 1,
+      "reason": "DAMAGED",
+      "rule": "BR-08",
+      "target_mutants": [],
+      "risk_score": 100,
+      "rationale": "BR-08: 0 existing single-intent case references; multi-action coverage expansion."
+    },
+    {
+      "candidate_id": "WF-a0efb8be5257b536",
+      "pattern": "balance_recheck",
+      "order_id": "O-100",
+      "amount_paise": 250000,
+      "reason": "DAMAGED",
+      "rule": "BR-04",
+      "target_mutants": [],
+      "risk_score": 95,
+      "rationale": "BR-04: 8 existing single-intent case references; multi-action coverage expansion."
+    },
+    {
+      "candidate_id": "WF-e0bbc5282c56e77a",
+      "pattern": "reviewer_flow",
+      "order_id": "O-101",
+      "amount_paise": 500001,
+      "reason": "DAMAGED",
+      "rule": "BR-06",
+      "target_mutants": [],
+      "risk_score": 92,
+      "rationale": "BR-06: 4 existing single-intent case references; multi-action coverage expansion."
+    },
+    {
+      "candidate_id": "WF-a450adc06a71870a",
+      "pattern": "same_key_replay",
+      "order_id": "O-101",
+      "amount_paise": 1,
+      "reason": "DAMAGED",
+      "rule": "BR-08",
+      "target_mutants": [
+        "M-16"
+      ],
+      "risk_score": 140,
+      "rationale": "BR-08: 0 existing single-intent case references; surviving mutant targeted."
+    },
+    {
+      "candidate_id": "WF-31737b627ff5ec74",
+      "pattern": "customer_approval",
+      "order_id": "O-107",
+      "amount_paise": 500001,
+      "reason": "DAMAGED",
+      "rule": "BR-10",
+      "target_mutants": [
+        "M-15"
+      ],
+      "risk_score": 139,
+      "rationale": "BR-10: 3 existing single-intent case references; surviving mutant targeted."
+    },
+    {
+      "candidate_id": "WF-19beb691b82d16d9",
+      "pattern": "request_conflict",
+      "order_id": "O-101",
+      "amount_paise": 1,
+      "reason": "DAMAGED",
+      "rule": "BR-05",
+      "target_mutants": [
+        "M-14"
+      ],
+      "risk_score": 135,
+      "rationale": "BR-05: 0 existing single-intent case references; surviving mutant targeted."
+    },
+    {
+      "candidate_id": "WF-6d9b86108f0eeb11",
+      "pattern": "same_key_replay",
+      "order_id": "O-102",
+      "amount_paise": 1,
+      "reason": "DAMAGED",
+      "rule": "BR-08",
+      "target_mutants": [
+        "M-16"
+      ],
+      "risk_score": 140,
+      "rationale": "BR-08: 0 existing single-intent case references; surviving mutant targeted."
+    },
+    {
+      "candidate_id": "WF-00aac2b915a394f3",
+      "pattern": "customer_approval",
+      "order_id": "O-101",
+      "amount_paise": 800000,
+      "reason": "DAMAGED",
+      "rule": "BR-10",
+      "target_mutants": [
+        "M-15"
+      ],
+      "risk_score": 139,
+      "rationale": "BR-10: 3 existing single-intent case references; surviving mutant targeted."
+    }
+  ]
+}

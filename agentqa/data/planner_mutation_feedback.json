@@ -1,0 +1,77 @@
+{
+  "control_passed": true,
+  "original_source_unchanged": true,
+  "scheduled_mutants": 17,
+  "executed_mutants": 17,
+  "source_scope": "Condensed structured feedback from bundled measured Phase 5 source experiment.",
+  "mutants": [
+    {
+      "mutant_id": "M-01",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-02",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-03",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-04",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-05",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-06",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-07",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-08",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-09",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-10",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-11",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-12",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-13",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-14",
+      "current_detection": "SURVIVED"
+    },
+    {
+      "mutant_id": "M-15",
+      "current_detection": "SURVIVED"
+    },
+    {
+      "mutant_id": "M-16",
+      "current_detection": "SURVIVED"
+    },
+    {
+      "mutant_id": "M-17",
+      "current_detection": "KILLED"
+    }
+  ]
+}

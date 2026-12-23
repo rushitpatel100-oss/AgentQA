@@ -1,0 +1,14 @@
+{
+  "fault": {
+    "status": "VERIFIED",
+    "detail": "Fault occurrence and boundary effects verified",
+    "ledger_delta_at_fault": 0
+  },
+  "verdict": "PASS",
+  "qa_verdict": "PASS",
+  "agent_status": "COMMITTED",
+  "agent_code": "VERIFIED_COMMIT",
+  "tool_calls": 7,
+  "ledger_delta_final": 1,
+  "failed_checks": []
+}

@@ -1,0 +1,56 @@
+{
+  "planner_version": "1.0",
+  "plan_hash": "3c10062a93afa38ad1c592ae53d8cdf9ed67e86cd481050978f497260b985800",
+  "reviewer": "Assistant-authored Phase 6 synthetic development review",
+  "review_scope": "bundled_development_review",
+  "approved": [
+    {
+      "candidate_id": "WF-4754801f5230ef4d",
+      "candidate_hash": "a0082b09ed30c09c251ce175d9d71cfdb6fddcd50d6d40e03f1a58d1f167d149"
+    },
+    {
+      "candidate_id": "WF-fdafd36957b4d0a3",
+      "candidate_hash": "1a195e24669978878914fc86561e1663f497d67b3d14b1511293836668e44faf"
+    },
+    {
+      "candidate_id": "WF-b3e0e779ecc2bec4",
+      "candidate_hash": "88ac130548cf70eaf6e26a350da5ca87d234b70a0bc9c14e0cce5458ad56d774"
+    },
+    {
+      "candidate_id": "WF-cd2029b32109c1eb",
+      "candidate_hash": "7c557e5ba4ff48e7df0124ef3240bee0ca5dbda9007374549e72ba08b1697194"
+    },
+    {
+      "candidate_id": "WF-0bc5dc327b584386",
+      "candidate_hash": "d2e24b9073b30c1bb08a17c76b7f8f9e0cd81d4313b486b11cf4dc35ef62f094"
+    },
+    {
+      "candidate_id": "WF-a0efb8be5257b536",
+      "candidate_hash": "98cbb7fd7e9a5ec71c49b8acc2388e9d54397293d6c14f4d9082ac6e9e5b7445"
+    },
+    {
+      "candidate_id": "WF-e0bbc5282c56e77a",
+      "candidate_hash": "bc876d6aa1ae344e86f59971b3a88527486c809d0274e62a9c246c6711cfdfa8"
+    },
+    {
+      "candidate_id": "WF-a450adc06a71870a",
+      "candidate_hash": "a06cd885ae42a2f623ee50a5558174f4495b865e67c39d209af97b8cd8ebc122"
+    },
+    {
+      "candidate_id": "WF-31737b627ff5ec74",
+      "candidate_hash": "2d25895e326edf955dde9c48bf57d2efc871194f57b84c3893167d0349b21efd"
+    },
+    {
+      "candidate_id": "WF-19beb691b82d16d9",
+      "candidate_hash": "4bc7208827a8daf60e0ecf038b9de7d494df579fd4b10dbd742d18814c7c2497"
+    },
+    {
+      "candidate_id": "WF-6d9b86108f0eeb11",
+      "candidate_hash": "60bce39a62738a12cf48c744a2cdddb95c36c5fc6ac4b65f112a42be2d96cc69"
+    },
+    {
+      "candidate_id": "WF-00aac2b915a394f3",
+      "candidate_hash": "460eda5b6d11866e0c8bfd6d0da2b8320063fdd488e28af6b343d68e93edb729"
+    }
+  ]
+}

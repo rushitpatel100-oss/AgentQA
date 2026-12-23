@@ -1,0 +1,89 @@
+{
+  "control_passed": true,
+  "original_source_unchanged": true,
+  "scope": "Expanded agent + API workflow matrix",
+  "covered_candidate_ids": [
+    "WF-4754801f5230ef4d",
+    "WF-fdafd36957b4d0a3",
+    "WF-b3e0e779ecc2bec4",
+    "WF-cd2029b32109c1eb",
+    "WF-0bc5dc327b584386",
+    "WF-a0efb8be5257b536",
+    "WF-e0bbc5282c56e77a",
+    "WF-a450adc06a71870a",
+    "WF-31737b627ff5ec74",
+    "WF-19beb691b82d16d9",
+    "WF-6d9b86108f0eeb11",
+    "WF-00aac2b915a394f3"
+  ],
+  "mutants": [
+    {
+      "mutant_id": "M-01",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-02",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-03",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-04",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-05",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-06",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-07",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-08",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-09",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-10",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-11",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-12",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-13",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-14",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-15",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-16",
+      "current_detection": "KILLED"
+    },
+    {
+      "mutant_id": "M-17",
+      "current_detection": "KILLED"
+    }
+  ]
+}

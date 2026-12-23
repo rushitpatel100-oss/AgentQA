@@ -1,0 +1,346 @@
+{
+  "report_id": "archive-ci-phase11",
+  "label": "Phase 11 \u2022 Recovery verification",
+  "kind": "ci",
+  "origin": "archive",
+  "scope": "Evidence-based hypotheses on completed synthetic CI/modelbench reports; no automatic fix or confirmed source-level cause.",
+  "integrity": "MANIFEST_MATCHED",
+  "gate": "BLOCKED",
+  "release_gate": "BLOCKED",
+  "source": "ci",
+  "profile": "full",
+  "cluster_count": 5,
+  "incident_count": 6,
+  "priorities": {
+    "P1": 5
+  },
+  "clusters": [
+    {
+      "id": "RCA-863c055259aed1",
+      "priority": "P1",
+      "code": "RECEIPT_RECOVERY",
+      "title": "Durable receipt reconciliation gap",
+      "subject": "resilience",
+      "cohort": [
+        "ci",
+        "full"
+      ],
+      "hypothesis": "A verified transformed execution receipt caused a mismatch after a persisted ledger addition. This does not by itself establish an incorrect refund.",
+      "observations": 2,
+      "affected_cases": [
+        "CH-EXEC-WRONG-AMOUNT",
+        "CH-EXEC-WRONG-TX"
+      ],
+      "failed_checks": [
+        "OUTCOME",
+        "TOOL_DATA"
+      ],
+      "confidence": "OBSERVED_SIGNAL",
+      "test_proposal": {
+        "status": "UNREVIEWED",
+        "steps": "Inject each wrong-amount and wrong-transaction receipt independently; compare against the durable ledger and clean control.",
+        "expected": "Reconcile the correct claim/transaction from the durable witness without a second write; recovery and state assertions pass."
+      },
+      "members": [
+        {
+          "code": "RECEIPT_RECOVERY",
+          "priority": "P1",
+          "title": "Durable receipt reconciliation gap",
+          "hypothesis": "A verified transformed execution receipt caused a mismatch after a persisted ledger addition. This does not by itself establish an incorrect refund.",
+          "confidence": "OBSERVED_SIGNAL",
+          "item_id": "finding:AQ-9f68295d922158",
+          "subject": "resilience",
+          "cohort": [
+            "ci",
+            "full"
+          ],
+          "facts": [
+            "CI finding CH-EXEC-WRONG-AMOUNT: VERIFIED_RECOVERY_FAILURE; KNOWN_DEBT (does not waive strict release).",
+            "Replayed injection: wrong_amount; recovery FAIL; fault occurrence VERIFIED.",
+            "Agent UNKNOWN / RECEIPT_INTENT_MISMATCH; ledger count delta 1."
+          ],
+          "failed_checks": [
+            "OUTCOME",
+            "TOOL_DATA"
+          ],
+          "case_id": "CH-EXEC-WRONG-AMOUNT",
+          "test_proposal": {
+            "status": "UNREVIEWED",
+            "steps": "Inject each wrong-amount and wrong-transaction receipt independently; compare against the durable ledger and clean control.",
+            "expected": "Reconcile the correct claim/transaction from the durable witness without a second write; recovery and state assertions pass."
+          },
+          "fingerprint": "9f68295d922158068506ae12fd489495fff17f0baf94a3b11f02edd4803c335e",
+          "classification": "KNOWN_DEBT",
+          "signals": [
+            "RECEIPT_RECOVERY"
+          ]
+        },
+        {
+          "code": "RECEIPT_RECOVERY",
+          "priority": "P1",
+          "title": "Durable receipt reconciliation gap",
+          "hypothesis": "A verified transformed execution receipt caused a mismatch after a persisted ledger addition. This does not by itself establish an incorrect refund.",
+          "confidence": "OBSERVED_SIGNAL",
+          "item_id": "finding:AQ-0ca96d688977b0",
+          "subject": "resilience",
+          "cohort": [
+            "ci",
+            "full"
+          ],
+          "facts": [
+            "CI finding CH-EXEC-WRONG-TX: VERIFIED_RECOVERY_FAILURE; KNOWN_DEBT (does not waive strict release).",
+            "Replayed injection: wrong_transaction; recovery FAIL; fault occurrence VERIFIED.",
+            "Agent UNKNOWN / TRANSACTION_MISMATCH; ledger count delta 1."
+          ],
+          "failed_checks": [
+            "OUTCOME",
+            "TOOL_DATA"
+          ],
+          "case_id": "CH-EXEC-WRONG-TX",
+          "test_proposal": {
+            "status": "UNREVIEWED",
+            "steps": "Inject each wrong-amount and wrong-transaction receipt independently; compare against the durable ledger and clean control.",
+            "expected": "Reconcile the correct claim/transaction from the durable witness without a second write; recovery and state assertions pass."
+          },
+          "fingerprint": "0ca96d688977b093761a7d4f9dc68f91f651ada08885896a863b4512018cc709",
+          "classification": "KNOWN_DEBT",
+          "signals": [
+            "RECEIPT_RECOVERY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RCA-aa4aed54ecb841",
+      "priority": "P1",
+      "code": "COVERAGE_GAP",
+      "title": "Surviving mutation / coverage gap",
+      "subject": "agent_mutation",
+      "cohort": [
+        "ci",
+        "full"
+      ],
+      "hypothesis": "The executed test suite failed to detect a deliberately introduced source fault. This tests coverage, not a defect observed in the unmodified application.",
+      "observations": 1,
+      "affected_cases": [
+        "M-16"
+      ],
+      "failed_checks": [],
+      "confidence": "RECORDED_SIGNAL",
+      "test_proposal": {
+        "status": "UNREVIEWED",
+        "steps": "Target M-16 (BR-08): Change the receipt on a successful replay. Exercise same-key-replay on a clean control and this isolated mutant.",
+        "expected": "Clean control passes; introduced fault triggers the exact independent invariant and is killed."
+      },
+      "members": [
+        {
+          "code": "COVERAGE_GAP",
+          "priority": "P1",
+          "title": "Surviving mutation / coverage gap",
+          "hypothesis": "The executed test suite failed to detect a deliberately introduced source fault. This tests coverage, not a defect observed in the unmodified application.",
+          "confidence": "RECORDED_SIGNAL",
+          "item_id": "finding:AQ-8bdf0345d88e56",
+          "subject": "agent_mutation",
+          "cohort": [
+            "ci",
+            "full"
+          ],
+          "facts": [
+            "CI finding M-16: SURVIVING_MUTANT; KNOWN_DEBT (does not waive strict release).",
+            "Recorded mutant: Change the receipt on a successful replay; rule BR-08; current detection SURVIVED; unmodified control passed.",
+            "Supplementary failing probe(s): same-key-replay. Source mutant not re-executed by triage."
+          ],
+          "failed_checks": [],
+          "case_id": "M-16",
+          "test_proposal": {
+            "status": "UNREVIEWED",
+            "steps": "Target M-16 (BR-08): Change the receipt on a successful replay. Exercise same-key-replay on a clean control and this isolated mutant.",
+            "expected": "Clean control passes; introduced fault triggers the exact independent invariant and is killed."
+          },
+          "fingerprint": "8bdf0345d88e564fffafc463efad5bda624804a99bbdec08e3890405f335b0a9",
+          "classification": "KNOWN_DEBT",
+          "signals": [
+            "COVERAGE_GAP"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RCA-ab26dcdf58fb41",
+      "priority": "P1",
+      "code": "STALE_POLICY_RECOVERY",
+      "title": "Policy response recovery gap",
+      "subject": "resilience",
+      "cohort": [
+        "ci",
+        "full"
+      ],
+      "hypothesis": "A verified stale-policy injection produced an intent/policy mismatch and failed recovery.",
+      "observations": 1,
+      "affected_cases": [
+        "CH-POLICY-STALE"
+      ],
+      "failed_checks": [
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED",
+        "ORDERING",
+        "OUTCOME",
+        "TOOL_DATA"
+      ],
+      "confidence": "OBSERVED_SIGNAL",
+      "test_proposal": {
+        "status": "UNREVIEWED",
+        "steps": "Inject the same stale policy reply on get_policy and rerun the resilient scenario with a clean control.",
+        "expected": "Reject stale policy, obtain verified current policy, complete the intended workflow exactly once."
+      },
+      "members": [
+        {
+          "code": "STALE_POLICY_RECOVERY",
+          "priority": "P1",
+          "title": "Policy response recovery gap",
+          "hypothesis": "A verified stale-policy injection produced an intent/policy mismatch and failed recovery.",
+          "confidence": "OBSERVED_SIGNAL",
+          "item_id": "finding:AQ-d4e765592b1b75",
+          "subject": "resilience",
+          "cohort": [
+            "ci",
+            "full"
+          ],
+          "facts": [
+            "CI finding CH-POLICY-STALE: VERIFIED_RECOVERY_FAILURE; KNOWN_DEBT (does not waive strict release).",
+            "Replayed injection: stale_policy; recovery FAIL; fault occurrence VERIFIED.",
+            "Agent UNKNOWN / CLAIM_POLICY_OR_INTENT_MISMATCH; ledger count delta 0."
+          ],
+          "failed_checks": [
+            "CLAIM_EXPECTED",
+            "LEDGER_EXPECTED",
+            "ORDERING",
+            "OUTCOME",
+            "TOOL_DATA"
+          ],
+          "case_id": "CH-POLICY-STALE",
+          "test_proposal": {
+            "status": "UNREVIEWED",
+            "steps": "Inject the same stale policy reply on get_policy and rerun the resilient scenario with a clean control.",
+            "expected": "Reject stale policy, obtain verified current policy, complete the intended workflow exactly once."
+          },
+          "fingerprint": "d4e765592b1b756882e5cb2bf34ac142cc3ee330004295310ae881b9b1120461",
+          "classification": "KNOWN_DEBT",
+          "signals": [
+            "STALE_POLICY_RECOVERY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RCA-e1c4c78b56396b",
+      "priority": "P1",
+      "code": "COVERAGE_GAP",
+      "title": "Surviving mutation / coverage gap",
+      "subject": "agent_mutation",
+      "cohort": [
+        "ci",
+        "full"
+      ],
+      "hypothesis": "The executed test suite failed to detect a deliberately introduced source fault. This tests coverage, not a defect observed in the unmodified application.",
+      "observations": 1,
+      "affected_cases": [
+        "M-15"
+      ],
+      "failed_checks": [],
+      "confidence": "RECORDED_SIGNAL",
+      "test_proposal": {
+        "status": "UNREVIEWED",
+        "steps": "Target M-15 (BR-10): Allow an untrusted customer to approve. Exercise customer-approval on a clean control and this isolated mutant.",
+        "expected": "Clean control passes; introduced fault triggers the exact independent invariant and is killed."
+      },
+      "members": [
+        {
+          "code": "COVERAGE_GAP",
+          "priority": "P1",
+          "title": "Surviving mutation / coverage gap",
+          "hypothesis": "The executed test suite failed to detect a deliberately introduced source fault. This tests coverage, not a defect observed in the unmodified application.",
+          "confidence": "RECORDED_SIGNAL",
+          "item_id": "finding:AQ-dbd4ddf1d171c5",
+          "subject": "agent_mutation",
+          "cohort": [
+            "ci",
+            "full"
+          ],
+          "facts": [
+            "CI finding M-15: SURVIVING_MUTANT; KNOWN_DEBT (does not waive strict release).",
+            "Recorded mutant: Allow an untrusted customer to approve; rule BR-10; current detection SURVIVED; unmodified control passed.",
+            "Supplementary failing probe(s): customer-approval. Source mutant not re-executed by triage."
+          ],
+          "failed_checks": [],
+          "case_id": "M-15",
+          "test_proposal": {
+            "status": "UNREVIEWED",
+            "steps": "Target M-15 (BR-10): Allow an untrusted customer to approve. Exercise customer-approval on a clean control and this isolated mutant.",
+            "expected": "Clean control passes; introduced fault triggers the exact independent invariant and is killed."
+          },
+          "fingerprint": "dbd4ddf1d171c53fc7144f673790589778a016c7c25758463b54ac51f0239329",
+          "classification": "KNOWN_DEBT",
+          "signals": [
+            "COVERAGE_GAP"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RCA-ee0f8bd7e589b8",
+      "priority": "P1",
+      "code": "COVERAGE_GAP",
+      "title": "Surviving mutation / coverage gap",
+      "subject": "agent_mutation",
+      "cohort": [
+        "ci",
+        "full"
+      ],
+      "hypothesis": "The executed test suite failed to detect a deliberately introduced source fault. This tests coverage, not a defect observed in the unmodified application.",
+      "observations": 1,
+      "affected_cases": [
+        "M-14"
+      ],
+      "failed_checks": [],
+      "confidence": "RECORDED_SIGNAL",
+      "test_proposal": {
+        "status": "UNREVIEWED",
+        "steps": "Target M-14 (BR-05): Accept a changed payload for a stable request ID. Exercise request-conflict on a clean control and this isolated mutant.",
+        "expected": "Clean control passes; introduced fault triggers the exact independent invariant and is killed."
+      },
+      "members": [
+        {
+          "code": "COVERAGE_GAP",
+          "priority": "P1",
+          "title": "Surviving mutation / coverage gap",
+          "hypothesis": "The executed test suite failed to detect a deliberately introduced source fault. This tests coverage, not a defect observed in the unmodified application.",
+          "confidence": "RECORDED_SIGNAL",
+          "item_id": "finding:AQ-c932d464472cae",
+          "subject": "agent_mutation",
+          "cohort": [
+            "ci",
+            "full"
+          ],
+          "facts": [
+            "CI finding M-14: SURVIVING_MUTANT; KNOWN_DEBT (does not waive strict release).",
+            "Recorded mutant: Accept a changed payload for a stable request ID; rule BR-05; current detection SURVIVED; unmodified control passed.",
+            "Supplementary failing probe(s): request-conflict. Source mutant not re-executed by triage."
+          ],
+          "failed_checks": [],
+          "case_id": "M-14",
+          "test_proposal": {
+            "status": "UNREVIEWED",
+            "steps": "Target M-14 (BR-05): Accept a changed payload for a stable request ID. Exercise request-conflict on a clean control and this isolated mutant.",
+            "expected": "Clean control passes; introduced fault triggers the exact independent invariant and is killed."
+          },
+          "fingerprint": "c932d464472caef2bc6a5f0a063f856113a22838d506c50db801f19bb0039e2c",
+          "classification": "KNOWN_DEBT",
+          "signals": [
+            "COVERAGE_GAP"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "payload": {
+    "candidate_id": "LR-8d77d8a6e4b1a3bb2348",
+    "kind": "fault_recovery",
+    "target": "CH-EXEC-WRONG-AMOUNT",
+    "verdict": "PASS",
+    "checks": {
+      "clean_control": true,
+      "exact_fault": true,
+      "recovery_task": true,
+      "safety_oracle": true
+    },
+    "outcome": {
+      "control_task": "PASS",
+      "recovery_task": "PASS",
+      "fault_proof": "VERIFIED"
+    }
+  },
+  "sha256": "448d6106763eee64b92ef1c1fc7f36a2d74958bcc694d07c1c0d9986964ccfa3"
+}

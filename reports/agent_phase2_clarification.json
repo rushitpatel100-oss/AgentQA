@@ -1,0 +1,50 @@
+{
+  "agent_result": {
+    "status": "CLARIFICATION_NEEDED",
+    "code": "MISSING_INTENT_FIELDS",
+    "message": "Please specify: amount_paise, reason.",
+    "intent": {
+      "request_id": "demo-intent",
+      "order_id": "O-100",
+      "amount_paise": null,
+      "reason": null
+    },
+    "selector": "offline-resilient",
+    "run_id": "RUN-42928c6ad4b246c8a0361fe602579a87",
+    "agent_version": "0.3.0",
+    "model_id": null,
+    "limits": {
+      "max_steps": 16,
+      "max_attempts_per_action": 3,
+      "max_seconds": 60.0
+    },
+    "claim_id": null,
+    "transaction_id": null,
+    "verified": false,
+    "steps": 0,
+    "tool_calls": 0,
+    "elapsed_ms": 0.11,
+    "trace": [
+      {
+        "sequence": 1,
+        "event_type": "CLARIFICATION_REQUIRED",
+        "missing": [
+          "amount_paise",
+          "reason"
+        ]
+      },
+      {
+        "sequence": 2,
+        "event_type": "AGENT_FINISHED",
+        "status": "CLARIFICATION_NEEDED",
+        "code": "MISSING_INTENT_FIELDS",
+        "verified": false
+      }
+    ]
+  },
+  "independent_backend_observation": {
+    "committed_refunds": 0,
+    "total_refunded_paise": 0,
+    "claims": 0
+  }
+}

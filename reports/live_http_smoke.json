@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "transport": "localhost HTTP via Uvicorn",
+  "operations_in_contract": 6,
+  "same_receipt": true,
+  "refunded_paise": 250000,
+  "cross_account_http_status": 404
+}

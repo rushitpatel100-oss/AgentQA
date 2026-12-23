@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Initial refund scenario specification",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^TC-RF-[0-9]{3}$"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "split": {
+        "type": "string",
+        "const": "development"
+      },
+      "scope": {
+        "type": "string",
+        "enum": [
+          "workflow",
+          "api",
+          "concurrency",
+          "verifier"
+        ]
+      },
+      "severity": {
+        "type": "string",
+        "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low"
+        ]
+      },
+      "requirements": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^(FR|NFR)-[0-9]{3}$"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "business_rules": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^BR-[0-9]{2}$"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "fixture_id": {
+        "type": "string",
+        "const": "refund_seed_v1"
+      },
+      "principal": {
+        "type": "string",
+        "enum": [
+          "customer_one",
+          "customer_two",
+          "reviewer",
+          "unauthenticated"
+        ]
+      },
+      "order_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "amount_paise": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "actions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      },
+      "fault": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "tool": {
+                "type": "string",
+                "enum": [
+                  "executeClaim",
+                  "getRefundPolicy",
+                  "getOrder",
+                  "getClaim",
+                  "createClaim"
+                ]
+              },
+              "occurrence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "phase": {
+                "type": "string",
+                "enum": [
+                  "before_commit",
+                  "after_commit_before_response",
+                  "pre_dispatch",
+                  "response_transform"
+                ]
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "transport_timeout",
+                  "http_429",
+                  "http_503",
+                  "stale_policy",
+                  "malformed_response"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "tool",
+              "occurrence",
+              "phase",
+              "mode"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "artifact_variant": {
+        "type": "string",
+        "enum": [
+          "live_fixture",
+          "known_duplicate_invalid",
+          "known_false_success_invalid",
+          "missing_required_evidence",
+          "known_valid_alternate"
+        ]
+      },
+      "expected": {
+        "type": "object",
+        "properties": {
+          "ledger_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "ledger_total_paise": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "state_or_response": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "candidate_verdict": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL",
+              "INCONCLUSIVE"
+            ]
+          },
+          "fault_triggered": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "ledger_count",
+          "ledger_total_paise",
+          "state_or_response",
+          "evidence",
+          "candidate_verdict",
+          "fault_triggered"
+        ],
+        "additionalProperties": false
+      },
+      "notes": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "split",
+      "scope",
+      "severity",
+      "requirements",
+      "business_rules",
+      "fixture_id",
+      "principal",
+      "order_id",
+      "amount_paise",
+      "actions",
+      "fault",
+      "artifact_variant",
+      "expected",
+      "notes"
+    ],
+    "additionalProperties": false
+  }
+}

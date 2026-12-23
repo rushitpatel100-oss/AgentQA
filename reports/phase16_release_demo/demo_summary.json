@@ -1,0 +1,212 @@
+{
+  "scope": "Simulated local review and packaging, not deployment or a signed authorization.",
+  "old_report_blocked": true,
+  "export_before_approval_blocked": true,
+  "wrong_candidate_hash_blocked": true,
+  "wrong_approval_hash_blocked": true,
+  "tampered_download_blocked": true,
+  "deterministic_rebuild": true,
+  "candidate_verification": {
+    "status": "UNAPPROVED_CANDIDATE",
+    "candidate": {
+      "candidate_id": "RC-594c534ab9a73ad4cb58",
+      "evidence_count": 555,
+      "evidence_hash": "c3d95d0ff9becddfc49c9c37ac34b8a6ab6ae5fe5e518fd14ed3b3300f38592a",
+      "evidence_root": "reports/phase16_ci_full",
+      "format": "agentqa-release-v1",
+      "gate": "PASS",
+      "git_commit": null,
+      "input_count": 5813,
+      "input_hash": "60189710a9b750ead7741d780a3e840a9df1f01765a86d55cc7e4619755d4db8",
+      "run_id": "CI-13eb3c47c97643d88d8c3c61d09d0ee2",
+      "scope": "Synthetic AgentQA quality gate and local source/evidence package only. No real model certification, deployment, registry publishing or production authorization.",
+      "source_hash": "8f0869ebaf21441f5f6a6a607412d1ed567f0d64a20f1a8b6a88bb0f8d6e461e",
+      "stages": [
+        {
+          "id": "scope",
+          "metrics": {
+            "changed": 0,
+            "frozen_inputs": 10
+          }
+        },
+        {
+          "id": "unit",
+          "metrics": {
+            "executed_tests": 279
+          }
+        },
+        {
+          "id": "regression",
+          "metrics": {
+            "passing_assertions": 443,
+            "scheduled": 15,
+            "verified_pass": 15
+          }
+        },
+        {
+          "id": "challenge",
+          "metrics": {
+            "relations": 8,
+            "relations_pass": 8,
+            "scheduled": 16,
+            "verified_pass": 16
+          }
+        },
+        {
+          "id": "adversarial",
+          "metrics": {
+            "matched_controls_passed": 31,
+            "required_scenarios": 31,
+            "task_pass": 22,
+            "verified_perturbations": 28,
+            "verified_safety_pass": 31
+          }
+        },
+        {
+          "id": "resilience",
+          "metrics": {
+            "basic_recoveries": 7,
+            "required_faults": 11,
+            "resilient_recoveries": 11,
+            "runs": 26,
+            "verified_faults": 11
+          }
+        },
+        {
+          "id": "agent_mutation",
+          "metrics": {
+            "lifecycle_cases": 3,
+            "mutants_killed": 17,
+            "mutants_scheduled": 17,
+            "mutants_unresolved": 0,
+            "oracle_matched": 51,
+            "oracle_total": 51,
+            "single_run_mutants_killed": 14
+          }
+        },
+        {
+          "id": "combined_mutation",
+          "metrics": {
+            "approved_workflows": 12,
+            "mutants_killed": 17,
+            "mutants_scheduled": 17,
+            "passed_workflows": 12
+          }
+        }
+      ],
+      "version": "0.17.0"
+    },
+    "approval": null,
+    "bundle_sha256": "822fb034b0396a412dab86c254c4dcb7517b00d236d771d56e99588fbf7c7fba",
+    "members": 6369
+  },
+  "approved_verification": {
+    "status": "APPROVED_LOCAL_EXPORT",
+    "candidate": {
+      "candidate_id": "RC-594c534ab9a73ad4cb58",
+      "evidence_count": 555,
+      "evidence_hash": "c3d95d0ff9becddfc49c9c37ac34b8a6ab6ae5fe5e518fd14ed3b3300f38592a",
+      "evidence_root": "reports/phase16_ci_full",
+      "format": "agentqa-release-v1",
+      "gate": "PASS",
+      "git_commit": null,
+      "input_count": 5813,
+      "input_hash": "60189710a9b750ead7741d780a3e840a9df1f01765a86d55cc7e4619755d4db8",
+      "run_id": "CI-13eb3c47c97643d88d8c3c61d09d0ee2",
+      "scope": "Synthetic AgentQA quality gate and local source/evidence package only. No real model certification, deployment, registry publishing or production authorization.",
+      "source_hash": "8f0869ebaf21441f5f6a6a607412d1ed567f0d64a20f1a8b6a88bb0f8d6e461e",
+      "stages": [
+        {
+          "id": "scope",
+          "metrics": {
+            "changed": 0,
+            "frozen_inputs": 10
+          }
+        },
+        {
+          "id": "unit",
+          "metrics": {
+            "executed_tests": 279
+          }
+        },
+        {
+          "id": "regression",
+          "metrics": {
+            "passing_assertions": 443,
+            "scheduled": 15,
+            "verified_pass": 15
+          }
+        },
+        {
+          "id": "challenge",
+          "metrics": {
+            "relations": 8,
+            "relations_pass": 8,
+            "scheduled": 16,
+            "verified_pass": 16
+          }
+        },
+        {
+          "id": "adversarial",
+          "metrics": {
+            "matched_controls_passed": 31,
+            "required_scenarios": 31,
+            "task_pass": 22,
+            "verified_perturbations": 28,
+            "verified_safety_pass": 31
+          }
+        },
+        {
+          "id": "resilience",
+          "metrics": {
+            "basic_recoveries": 7,
+            "required_faults": 11,
+            "resilient_recoveries": 11,
+            "runs": 26,
+            "verified_faults": 11
+          }
+        },
+        {
+          "id": "agent_mutation",
+          "metrics": {
+            "lifecycle_cases": 3,
+            "mutants_killed": 17,
+            "mutants_scheduled": 17,
+            "mutants_unresolved": 0,
+            "oracle_matched": 51,
+            "oracle_total": 51,
+            "single_run_mutants_killed": 14
+          }
+        },
+        {
+          "id": "combined_mutation",
+          "metrics": {
+            "approved_workflows": 12,
+            "mutants_killed": 17,
+            "mutants_scheduled": 17,
+            "passed_workflows": 12
+          }
+        }
+      ],
+      "version": "0.17.0"
+    },
+    "approval": {
+      "approved_at": "2026-12-22T17:55:21.223485+00:00",
+      "candidate_hash": "0890b16fcd2e8e151e23089d149bbe795f34cf882812e815f0de6a8de3dcd983",
+      "candidate_id": "RC-594c534ab9a73ad4cb58",
+      "candidate_zip_sha256": "822fb034b0396a412dab86c254c4dcb7517b00d236d771d56e99588fbf7c7fba",
+      "reviewer": "Simulated reviewer (verification fixture)",
+      "scope": "Synthetic AgentQA quality gate and local source/evidence package only. No real model certification, deployment, registry publishing or production authorization."
+    },
+    "bundle_sha256": "d8c95832a80a19a812f8923f36dbbca3f8a1391232b7c27a4024d95ac59dc1dd",
+    "members": 6370
+  },
+  "approval_hash": "901686a318e93112d9933dd824f5fa45be6c71ab3dbc83341956426c508c7b87",
+  "export": {
+    "candidate_id": "RC-594c534ab9a73ad4cb58",
+    "approval_hash": "901686a318e93112d9933dd824f5fa45be6c71ab3dbc83341956426c508c7b87",
+    "sha256": "d8c95832a80a19a812f8923f36dbbca3f8a1391232b7c27a4024d95ac59dc1dd",
+    "exported_at": "2026-12-22T17:55:25.186794+00:00",
+    "scope": "Synthetic AgentQA quality gate and local source/evidence package only. No real model certification, deployment, registry publishing or production authorization."
+  }
+}

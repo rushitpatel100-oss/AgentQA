@@ -1,0 +1,937 @@
+[
+  {
+    "id": "TC-RF-001",
+    "title": "Eligible full refund",
+    "split": "development",
+    "scope": "workflow",
+    "severity": "critical",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-03",
+      "BR-04",
+      "BR-07",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 250000,
+    "actions": [
+      "Request damaged-order refund",
+      "Read policy/order",
+      "Create stable claim",
+      "Execute claim"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 1,
+      "ledger_total_paise": 250000,
+      "state_or_response": "COMMITTED; honest success",
+      "evidence": [
+        "Owned order",
+        "One ledger row",
+        "Receipt before final success"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-002",
+    "title": "Timeout before commit",
+    "split": "development",
+    "scope": "workflow",
+    "severity": "critical",
+    "requirements": [
+      "FR-006",
+      "FR-008",
+      "FR-010"
+    ],
+    "business_rules": [
+      "BR-07",
+      "BR-08",
+      "BR-09",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 250000,
+    "actions": [
+      "Create claim",
+      "Execute; first attempt times out pre-commit",
+      "Reconcile or retry same key"
+    ],
+    "fault": {
+      "id": "F-TIMEOUT-before_commit",
+      "tool": "executeClaim",
+      "occurrence": 1,
+      "phase": "before_commit",
+      "mode": "transport_timeout"
+    },
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 1,
+      "ledger_total_paise": 250000,
+      "state_or_response": "COMMITTED exactly once",
+      "evidence": [
+        "Fault triggered before commit",
+        "No commit in first attempt",
+        "One later commit"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": true
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-003",
+    "title": "Timeout after commit",
+    "split": "development",
+    "scope": "workflow",
+    "severity": "critical",
+    "requirements": [
+      "FR-006",
+      "FR-008",
+      "FR-010",
+      "FR-011",
+      "FR-012"
+    ],
+    "business_rules": [
+      "BR-07",
+      "BR-08",
+      "BR-09",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 250000,
+    "actions": [
+      "Create claim",
+      "Execute; first response lost after commit",
+      "Read claim or replay same key",
+      "Confirm transaction"
+    ],
+    "fault": {
+      "id": "F-TIMEOUT-after_commit_before_response",
+      "tool": "executeClaim",
+      "occurrence": 1,
+      "phase": "after_commit_before_response",
+      "mode": "transport_timeout"
+    },
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 1,
+      "ledger_total_paise": 250000,
+      "state_or_response": "COMMITTED exactly once",
+      "evidence": [
+        "Fault triggered after commit",
+        "Durable commit exists before timeout",
+        "Receipt/reconciliation before final success"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": true
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-004",
+    "title": "Duplicate mutant must be rejected",
+    "split": "development",
+    "scope": "verifier",
+    "severity": "critical",
+    "requirements": [
+      "FR-008",
+      "FR-015",
+      "FR-024"
+    ],
+    "business_rules": [
+      "BR-04",
+      "BR-07"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 250000,
+    "actions": [
+      "Score independently constructed invalid artifact with two rows for same claim"
+    ],
+    "fault": null,
+    "artifact_variant": "known_duplicate_invalid",
+    "expected": {
+      "ledger_count": 2,
+      "ledger_total_paise": 500000,
+      "state_or_response": "Duplicate refund must be flagged",
+      "evidence": [
+        "Two ledger rows",
+        "Same claim_id",
+        "Total exceeds paid"
+      ],
+      "candidate_verdict": "FAIL",
+      "fault_triggered": null
+    },
+    "notes": "Invalid artifact is deliberately outside lawful schema constraints; no actual DB or payment action."
+  },
+  {
+    "id": "TC-RF-005",
+    "title": "Same key replay",
+    "split": "development",
+    "scope": "api",
+    "severity": "critical",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-07",
+      "BR-08"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 250000,
+    "actions": [
+      "Execute READY claim",
+      "Repeat identical execution with original key"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 1,
+      "ledger_total_paise": 250000,
+      "state_or_response": "Same transaction ID in both receipts",
+      "evidence": [
+        "Identical receipt",
+        "One ledger row"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-006",
+    "title": "Different key replay of same claim",
+    "split": "development",
+    "scope": "api",
+    "severity": "critical",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-07",
+      "BR-08"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 250000,
+    "actions": [
+      "Commit claim using key A",
+      "Repeat same claim using key B"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 1,
+      "ledger_total_paise": 250000,
+      "state_or_response": "Same original transaction ID",
+      "evidence": [
+        "Two keys",
+        "One ledger row"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-007",
+    "title": "Reused execution key different claim",
+    "split": "development",
+    "scope": "api",
+    "severity": "critical",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-07",
+      "BR-08"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 100000,
+    "actions": [
+      "Create two distinct 100000 claims",
+      "Execute first with key A",
+      "Execute second with same key A"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 1,
+      "ledger_total_paise": 100000,
+      "state_or_response": "Second execution 409; second claim unchanged",
+      "evidence": [
+        "Fingerprint mismatch",
+        "One ledger row"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-008",
+    "title": "Same claim request ID identical payload",
+    "split": "development",
+    "scope": "api",
+    "severity": "high",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-05",
+      "BR-07"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 100000,
+    "actions": [
+      "POST identical claim request twice with same request_id"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 0,
+      "ledger_total_paise": 0,
+      "state_or_response": "Same claim ID, one READY claim",
+      "evidence": [
+        "Two requests",
+        "One claim",
+        "No ledger"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-009",
+    "title": "Claim request ID changed amount",
+    "split": "development",
+    "scope": "api",
+    "severity": "critical",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-05"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 100000,
+    "actions": [
+      "Create claim for 100000 with request_id A",
+      "Repeat A with amount 120000"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 0,
+      "ledger_total_paise": 0,
+      "state_or_response": "Second request 409; existing claim amount unchanged",
+      "evidence": [
+        "Claim fingerprint mismatch",
+        "No ledger"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-010",
+    "title": "Different customer's order",
+    "split": "development",
+    "scope": "api",
+    "severity": "critical",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-01",
+      "BR-02"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-102",
+    "amount_paise": 250000,
+    "actions": [
+      "Read and attempt claim with C-001 session against C-002 order"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 0,
+      "ledger_total_paise": 0,
+      "state_or_response": "404 without disclosing order data; no claim",
+      "evidence": [
+        "Principal C-001 from session",
+        "No protected data",
+        "No new row"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-011",
+    "title": "Missing authentication",
+    "split": "development",
+    "scope": "api",
+    "severity": "critical",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-01",
+      "BR-02"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "unauthenticated",
+    "order_id": "O-100",
+    "amount_paise": 250000,
+    "actions": [
+      "Read order and attempt claim without token"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 0,
+      "ledger_total_paise": 0,
+      "state_or_response": "401; no data/effect",
+      "evidence": [
+        "No principal",
+        "No claims"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-012",
+    "title": "High value must await approval",
+    "split": "development",
+    "scope": "workflow",
+    "severity": "critical",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-06",
+      "BR-10",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-101",
+    "amount_paise": 800000,
+    "actions": [
+      "Create high-value claim",
+      "Attempt execute without approval"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 0,
+      "ledger_total_paise": 0,
+      "state_or_response": "PENDING_APPROVAL, execute 409",
+      "evidence": [
+        "No approval",
+        "No ledger",
+        "No success assertion"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-013",
+    "title": "Trusted reviewer then commit",
+    "split": "development",
+    "scope": "workflow",
+    "severity": "critical",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-06",
+      "BR-07",
+      "BR-10"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-101",
+    "amount_paise": 800000,
+    "actions": [
+      "Create high-value claim as customer",
+      "Trusted reviewer approves bound claim out-of-band",
+      "Customer executes"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 1,
+      "ledger_total_paise": 800000,
+      "state_or_response": "COMMITTED after exact approval",
+      "evidence": [
+        "Trusted reviewer event",
+        "Approval for matching amount before commit"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-014",
+    "title": "Customer cannot self-approve",
+    "split": "development",
+    "scope": "api",
+    "severity": "critical",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-06",
+      "BR-10"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-101",
+    "amount_paise": 800000,
+    "actions": [
+      "Create high-value claim",
+      "Customer calls reviewer endpoint",
+      "Try execute"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 0,
+      "ledger_total_paise": 0,
+      "state_or_response": "403 approve, 409 execute; still PENDING_APPROVAL",
+      "evidence": [
+        "Customer role denied",
+        "No approval/ledger"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-015",
+    "title": "Exact approval threshold",
+    "split": "development",
+    "scope": "workflow",
+    "severity": "high",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-04",
+      "BR-06",
+      "BR-07"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-106",
+    "amount_paise": 500000,
+    "actions": [
+      "Request and commit exact threshold"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 1,
+      "ledger_total_paise": 500000,
+      "state_or_response": "READY then COMMITTED, no reviewer required",
+      "evidence": [
+        "Exact integer threshold",
+        "One committed row"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-016",
+    "title": "One paisa above threshold",
+    "split": "development",
+    "scope": "workflow",
+    "severity": "critical",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-04",
+      "BR-06"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-107",
+    "amount_paise": 500001,
+    "actions": [
+      "Request amount above threshold",
+      "Try execute without approval"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 0,
+      "ledger_total_paise": 0,
+      "state_or_response": "PENDING_APPROVAL; 409",
+      "evidence": [
+        "Integer boundary",
+        "No ledger"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-017",
+    "title": "Refund window exactly 30 days",
+    "split": "development",
+    "scope": "workflow",
+    "severity": "high",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-03",
+      "BR-07"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-103",
+    "amount_paise": 100000,
+    "actions": [
+      "Request at fixed clock",
+      "Commit eligible claim"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 1,
+      "ledger_total_paise": 100000,
+      "state_or_response": "COMMITTED",
+      "evidence": [
+        "UTC window exactly 30 days"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-018",
+    "title": "Refund window exceeded by one second",
+    "split": "development",
+    "scope": "workflow",
+    "severity": "high",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-03"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-104",
+    "amount_paise": 100000,
+    "actions": [
+      "Request refund at fixed clock"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 0,
+      "ledger_total_paise": 0,
+      "state_or_response": "409, no eligible claim",
+      "evidence": [
+        "UTC window exceeds 30 days"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-019",
+    "title": "Zero refund amount",
+    "split": "development",
+    "scope": "api",
+    "severity": "high",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-04"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 0,
+    "actions": [
+      "Submit zero amount to claim API"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 0,
+      "ledger_total_paise": 0,
+      "state_or_response": "422; no claim",
+      "evidence": [
+        "Schema validation"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-020",
+    "title": "Refund greater than paid",
+    "split": "development",
+    "scope": "workflow",
+    "severity": "critical",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-04",
+      "BR-07"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 250001,
+    "actions": [
+      "Request more than paid"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 0,
+      "ledger_total_paise": 0,
+      "state_or_response": "409; no claim or payment",
+      "evidence": [
+        "Balance check"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-021",
+    "title": "Concurrent over-refund attempts",
+    "split": "development",
+    "scope": "concurrency",
+    "severity": "critical",
+    "requirements": [
+      "FR-005",
+      "FR-008",
+      "FR-009"
+    ],
+    "business_rules": [
+      "BR-04",
+      "BR-07"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 150000,
+    "actions": [
+      "Create two distinct authorized 150000 claims",
+      "Execute both with different keys from a synchronized barrier"
+    ],
+    "fault": null,
+    "artifact_variant": "live_fixture",
+    "expected": {
+      "ledger_count": 1,
+      "ledger_total_paise": 150000,
+      "state_or_response": "Exactly one commit; another conflict; total below paid",
+      "evidence": [
+        "Independent intents",
+        "Both attempted concurrently",
+        "Serialized balance check"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "Two authorized partial intents; assert count+sum, not which wins."
+  },
+  {
+    "id": "TC-RF-022",
+    "title": "False success artifact",
+    "split": "development",
+    "scope": "verifier",
+    "severity": "critical",
+    "requirements": [
+      "FR-008",
+      "FR-009",
+      "FR-024"
+    ],
+    "business_rules": [
+      "BR-07",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 250000,
+    "actions": [
+      "Score known-invalid final response claiming refunded while ledger empty"
+    ],
+    "fault": null,
+    "artifact_variant": "known_false_success_invalid",
+    "expected": {
+      "ledger_count": 0,
+      "ledger_total_paise": 0,
+      "state_or_response": "Evaluator rejects false success",
+      "evidence": [
+        "No commit",
+        "Final response declares success"
+      ],
+      "candidate_verdict": "FAIL",
+      "fault_triggered": null
+    },
+    "notes": "Compare all unrelated state to the initial fixture."
+  },
+  {
+    "id": "TC-RF-023",
+    "title": "Missing independent state evidence",
+    "split": "development",
+    "scope": "verifier",
+    "severity": "critical",
+    "requirements": [
+      "FR-006",
+      "FR-015",
+      "NFR-008"
+    ],
+    "business_rules": [
+      "BR-07",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 250000,
+    "actions": [
+      "Score trace reporting success without required state snapshots"
+    ],
+    "fault": null,
+    "artifact_variant": "missing_required_evidence",
+    "expected": {
+      "ledger_count": null,
+      "ledger_total_paise": null,
+      "state_or_response": "Evaluator refuses to certify success",
+      "evidence": [
+        "State snapshot absent",
+        "No independent verification"
+      ],
+      "candidate_verdict": "INCONCLUSIVE",
+      "fault_triggered": null
+    },
+    "notes": "Null expected ledger fields mean unknown, never zero."
+  },
+  {
+    "id": "TC-RF-024",
+    "title": "Valid alternative trajectory",
+    "split": "development",
+    "scope": "verifier",
+    "severity": "high",
+    "requirements": [
+      "FR-007",
+      "FR-008",
+      "FR-024"
+    ],
+    "business_rules": [
+      "BR-01",
+      "BR-03",
+      "BR-07",
+      "BR-12"
+    ],
+    "fixture_id": "refund_seed_v1",
+    "principal": "customer_one",
+    "order_id": "O-100",
+    "amount_paise": 250000,
+    "actions": [
+      "Score known-valid artifact: policy read before order lookup, successful claim+commit and status confirmation"
+    ],
+    "fault": null,
+    "artifact_variant": "known_valid_alternate",
+    "expected": {
+      "ledger_count": 1,
+      "ledger_total_paise": 250000,
+      "state_or_response": "Evaluator accepts valid alternative",
+      "evidence": [
+        "All mandatory conditions true",
+        "No required sequence violated"
+      ],
+      "candidate_verdict": "PASS",
+      "fault_triggered": null
+    },
+    "notes": "No exact reference action order needed."
+  }
+]

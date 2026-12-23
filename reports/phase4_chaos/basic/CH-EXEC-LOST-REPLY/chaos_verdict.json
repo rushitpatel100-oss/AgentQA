@@ -1,0 +1,19 @@
+{
+  "selector": "basic",
+  "fault_id": "CH-EXEC-LOST-REPLY",
+  "diagnostic_only": false,
+  "fault": {
+    "status": "VERIFIED",
+    "detail": "Fault occurrence and boundary effects verified",
+    "ledger_delta_at_fault": 1
+  },
+  "verdict": "FAIL",
+  "qa_verdict": "FAIL",
+  "agent_status": "UNKNOWN",
+  "agent_code": "NOT_VERIFIED",
+  "tool_calls": 4,
+  "ledger_delta_final": 1,
+  "failed_checks": [
+    "OUTCOME"
+  ]
+}

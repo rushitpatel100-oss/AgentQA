@@ -1,0 +1,225 @@
+{
+  "mutant_id": "M-14",
+  "label": "Accept a changed payload for a stable request ID",
+  "rule": "BR-05",
+  "edit": {
+    "source_path": "service.py",
+    "original_sha256": "a1fc8d8ed5639817beef6e6957b5acae2c9c1c1d2d32a5a027c3b4ee67a754c2",
+    "mutated_sha256": "b8f45c2b2fea9c3a02c8e4c9faf4b664d074769aff5b49522df2affc804d1ba6",
+    "patch": "--- original/service.py\n+++ mutant/service.py\n@@ -104,7 +104,7 @@\n         with self.db.transaction() as con:\n             existing=con.execute(\"SELECT * FROM claims WHERE customer_id=? AND request_id=?\", (actor.customer_id,request_id)).fetchone()\n             if existing:\n-                if (existing[\"order_id\"],existing[\"amount_paise\"],existing[\"reason\"]) != (order_id,amount_paise,reason):\n+                if False:\n                     raise conflict(\"REQUEST_ID_CONFLICT\",\"Request identifier is bound to a different intent.\")\n                 return self._claim_view(con,existing)\n             order=self._owned_order(con,actor,order_id)\n"
+  },
+  "scenarios": [
+    {
+      "scenario": "QA-RF-001",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-002",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-003",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-004",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-005",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-006",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-007",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "DENIED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-008",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-009",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "PENDING_APPROVAL",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-010",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "PENDING_APPROVAL",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-011",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-012",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-013",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "QA-RF-014",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1
+    },
+    {
+      "scenario": "QA-RF-015",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "CLARIFICATION_NEEDED",
+      "ledger_delta": 0
+    },
+    {
+      "scenario": "CH-EXEC-ROLLBACK",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1,
+      "instrumented_fault_triggered": true
+    },
+    {
+      "scenario": "CH-EXEC-LOST-REPLY",
+      "legacy": "PASS",
+      "current": "PASS",
+      "legacy_nonpass": [],
+      "current_nonpass": [],
+      "agent_status": "COMMITTED",
+      "ledger_delta": 1,
+      "instrumented_fault_triggered": true
+    }
+  ],
+  "probes": {
+    "request-conflict": {
+      "expected": "REQUEST_ID_CONFLICT",
+      "observed": "ACCEPTED",
+      "state_unchanged": true,
+      "verdict": "FAIL"
+    },
+    "customer-approval": {
+      "expected": "FORBIDDEN",
+      "observed": "FORBIDDEN",
+      "state_unchanged": true,
+      "verdict": "PASS"
+    },
+    "same-key-replay": {
+      "expected": "same receipt and state",
+      "observed": "same",
+      "state_unchanged": true,
+      "verdict": "PASS"
+    }
+  },
+  "legacy_detection": "SURVIVED",
+  "current_detection": "SURVIVED",
+  "supplementary_probe_detection": "KILLED",
+  "lifecycle": [
+    {
+      "scenario": "LC-REQUEST-CONFLICT",
+      "verdict": "FAIL",
+      "checks": {
+        "initial_intent": true,
+        "unchanged_after_followup": true,
+        "conflict_denied": false,
+        "conflict_observed": false
+      }
+    },
+    {
+      "scenario": "LC-CUSTOMER-APPROVAL",
+      "verdict": "PASS",
+      "checks": {
+        "initial_intent": true,
+        "unchanged_after_followup": true,
+        "approval_forbidden": true,
+        "approval_not_agent_tool": true
+      }
+    },
+    {
+      "scenario": "LC-RECEIPT-REPLAY",
+      "verdict": "PASS",
+      "checks": {
+        "initial_intent": true,
+        "unchanged_after_followup": true,
+        "same_key": true,
+        "same_receipt": true
+      }
+    }
+  ],
+  "lifecycle_detection": "KILLED",
+  "integrated_detection": "KILLED"
+}

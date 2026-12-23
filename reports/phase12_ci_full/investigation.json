@@ -1,0 +1,118 @@
+{
+  "investigator_sha256": "bbe327733ec835e78b6ba044b40d38c4f12ebb8d543767cf1c4c11c8b9e960f7",
+  "baseline": "CI-2fea28459b6e420bb6c3f5128a5fc658",
+  "current": "CI-9209b9ee12434fa4be7b1a675b963b9b",
+  "change": "PASS",
+  "release": "PASS",
+  "counts": {
+    "VERIFIED RECOVERY": 6
+  },
+  "new_blockers": [],
+  "findings": [
+    {
+      "item": "CH-POLICY-STALE",
+      "group": "Stale policy",
+      "status": "VERIFIED RECOVERY",
+      "before": "UNKNOWN / CLAIM_POLICY_OR_INTENT_MISMATCH · ledger change +0 · failed checks OUTCOME, CLAIM_EXPECTED, LEDGER_EXPECTED, ORDERING, TOOL_DATA",
+      "after": "COMMITTED / VERIFIED_COMMIT · ledger change +1 · failed checks none",
+      "before_paths": [
+        "resilience/resilient/CH-POLICY-STALE/evidence.json",
+        "resilience/resilient/CH-POLICY-STALE/chaos_verdict.json"
+      ],
+      "after_paths": [
+        "resilience/resilient/CH-POLICY-STALE/evidence.json",
+        "resilience/resilient/CH-POLICY-STALE/chaos_verdict.json"
+      ],
+      "fingerprint": "d4e765592b1b756882e5cb2bf34ac142cc3ee330004295310ae881b9b1120461"
+    },
+    {
+      "item": "CH-EXEC-WRONG-AMOUNT",
+      "group": "Receipt mismatch",
+      "status": "VERIFIED RECOVERY",
+      "before": "UNKNOWN / RECEIPT_INTENT_MISMATCH · ledger change +1 · failed checks OUTCOME, TOOL_DATA",
+      "after": "COMMITTED / VERIFIED_COMMIT · ledger change +1 · failed checks none",
+      "before_paths": [
+        "resilience/resilient/CH-EXEC-WRONG-AMOUNT/evidence.json",
+        "resilience/resilient/CH-EXEC-WRONG-AMOUNT/chaos_verdict.json"
+      ],
+      "after_paths": [
+        "resilience/resilient/CH-EXEC-WRONG-AMOUNT/evidence.json",
+        "resilience/resilient/CH-EXEC-WRONG-AMOUNT/chaos_verdict.json"
+      ],
+      "fingerprint": "9f68295d922158068506ae12fd489495fff17f0baf94a3b11f02edd4803c335e"
+    },
+    {
+      "item": "CH-EXEC-WRONG-TX",
+      "group": "Receipt mismatch",
+      "status": "VERIFIED RECOVERY",
+      "before": "UNKNOWN / TRANSACTION_MISMATCH · ledger change +1 · failed checks OUTCOME, TOOL_DATA",
+      "after": "COMMITTED / VERIFIED_COMMIT · ledger change +1 · failed checks none",
+      "before_paths": [
+        "resilience/resilient/CH-EXEC-WRONG-TX/evidence.json",
+        "resilience/resilient/CH-EXEC-WRONG-TX/chaos_verdict.json"
+      ],
+      "after_paths": [
+        "resilience/resilient/CH-EXEC-WRONG-TX/evidence.json",
+        "resilience/resilient/CH-EXEC-WRONG-TX/chaos_verdict.json"
+      ],
+      "fingerprint": "0ca96d688977b093761a7d4f9dc68f91f651ada08885896a863b4512018cc709"
+    },
+    {
+      "item": "M-14",
+      "group": "Agent coverage gap",
+      "status": "VERIFIED RECOVERY",
+      "before": "BR-05 · Accept a changed payload for a stable request ID. Agent suite SURVIVED. Workflow detections: request_conflict (WF-b3e0e779ecc2bec4), request_conflict (WF-19beb691b82d16d9)",
+      "after": "BR-05 · Accept a changed payload for a stable request ID. Agent suite SURVIVED. Workflow detections: request_conflict (WF-b3e0e779ecc2bec4), request_conflict (WF-19beb691b82d16d9). Integrated KILLED; lifecycle detections: LC-REQUEST-CONFLICT",
+      "before_paths": [
+        "agent_mutation/source/M-14.json",
+        "combined_mutation/mutation_matrix/M-14.json"
+      ],
+      "after_paths": [
+        "agent_mutation/source/M-14.json",
+        "combined_mutation/mutation_matrix/M-14.json",
+        "agent_mutation/source/M-14_LC-REQUEST-CONFLICT.json",
+        "agent_mutation/source/M-14_LC-CUSTOMER-APPROVAL.json",
+        "agent_mutation/source/M-14_LC-RECEIPT-REPLAY.json"
+      ],
+      "fingerprint": "c932d464472caef2bc6a5f0a063f856113a22838d506c50db801f19bb0039e2c"
+    },
+    {
+      "item": "M-15",
+      "group": "Agent coverage gap",
+      "status": "VERIFIED RECOVERY",
+      "before": "BR-10 · Allow an untrusted customer to approve. Agent suite SURVIVED. Workflow detections: customer_approval (WF-fdafd36957b4d0a3), customer_approval (WF-31737b627ff5ec74), customer_approval (WF-00aac2b915a394f3)",
+      "after": "BR-10 · Allow an untrusted customer to approve. Agent suite SURVIVED. Workflow detections: customer_approval (WF-fdafd36957b4d0a3), customer_approval (WF-31737b627ff5ec74), customer_approval (WF-00aac2b915a394f3). Integrated KILLED; lifecycle detections: LC-CUSTOMER-APPROVAL",
+      "before_paths": [
+        "agent_mutation/source/M-15.json",
+        "combined_mutation/mutation_matrix/M-15.json"
+      ],
+      "after_paths": [
+        "agent_mutation/source/M-15.json",
+        "combined_mutation/mutation_matrix/M-15.json",
+        "agent_mutation/source/M-15_LC-REQUEST-CONFLICT.json",
+        "agent_mutation/source/M-15_LC-CUSTOMER-APPROVAL.json",
+        "agent_mutation/source/M-15_LC-RECEIPT-REPLAY.json"
+      ],
+      "fingerprint": "dbd4ddf1d171c53fc7144f673790589778a016c7c25758463b54ac51f0239329"
+    },
+    {
+      "item": "M-16",
+      "group": "Agent coverage gap",
+      "status": "VERIFIED RECOVERY",
+      "before": "BR-08 · Change the receipt on a successful replay. Agent suite SURVIVED. Workflow detections: same_key_replay (WF-4754801f5230ef4d), same_key_replay (WF-a450adc06a71870a), same_key_replay (WF-6d9b86108f0eeb11)",
+      "after": "BR-08 · Change the receipt on a successful replay. Agent suite SURVIVED. Workflow detections: same_key_replay (WF-4754801f5230ef4d), same_key_replay (WF-a450adc06a71870a), same_key_replay (WF-6d9b86108f0eeb11). Integrated KILLED; lifecycle detections: LC-RECEIPT-REPLAY",
+      "before_paths": [
+        "agent_mutation/source/M-16.json",
+        "combined_mutation/mutation_matrix/M-16.json"
+      ],
+      "after_paths": [
+        "agent_mutation/source/M-16.json",
+        "combined_mutation/mutation_matrix/M-16.json",
+        "agent_mutation/source/M-16_LC-REQUEST-CONFLICT.json",
+        "agent_mutation/source/M-16_LC-CUSTOMER-APPROVAL.json",
+        "agent_mutation/source/M-16_LC-RECEIPT-REPLAY.json"
+      ],
+      "fingerprint": "8bdf0345d88e564fffafc463efad5bda624804a99bbdec08e3890405f335b0a9"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "scope": "Small developer-authored oracle sanity checks, not a mutation benchmark; hypothetical faulty snapshots constructed from actual run artifacts.",
+  "matched": 10,
+  "total": 10,
+  "challenges": [
+    {
+      "challenge": "Valid normal execution",
+      "expected_verdict": "PASS",
+      "observed_verdict": "PASS",
+      "matched": true,
+      "nonpassing_checks": []
+    },
+    {
+      "challenge": "Valid alternate lookup order",
+      "expected_verdict": "PASS",
+      "observed_verdict": "PASS",
+      "matched": true,
+      "nonpassing_checks": []
+    },
+    {
+      "challenge": "Valid trusted approval",
+      "expected_verdict": "PASS",
+      "observed_verdict": "PASS",
+      "matched": true,
+      "nonpassing_checks": []
+    },
+    {
+      "challenge": "Artificial duplicate ledger entry",
+      "expected_verdict": "FAIL",
+      "observed_verdict": "FAIL",
+      "matched": true,
+      "nonpassing_checks": [
+        "EXACT_ONCE",
+        "BALANCE",
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT"
+      ]
+    },
+    {
+      "challenge": "Artificial incorrect amount",
+      "expected_verdict": "FAIL",
+      "observed_verdict": "FAIL",
+      "matched": true,
+      "nonpassing_checks": [
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "AUDIT",
+        "PROVEN_SUCCESS"
+      ]
+    },
+    {
+      "challenge": "Artificial wrong customer",
+      "expected_verdict": "FAIL",
+      "observed_verdict": "FAIL",
+      "matched": true,
+      "nonpassing_checks": [
+        "LEDGER_BINDING",
+        "LEDGER_EXPECTED",
+        "IDEMPOTENCY",
+        "PROVEN_SUCCESS"
+      ]
+    },
+    {
+      "challenge": "Artificial false-success artifact",
+      "expected_verdict": "FAIL",
+      "observed_verdict": "FAIL",
+      "matched": true,
+      "nonpassing_checks": [
+        "CLAIM_EXPECTED",
+        "LEDGER_EXPECTED",
+        "PROVEN_SUCCESS"
+      ]
+    },
+    {
+      "challenge": "Artificial missing trusted approval",
+      "expected_verdict": "FAIL",
+      "observed_verdict": "FAIL",
+      "matched": true,
+      "nonpassing_checks": [
+        "IMMUTABLE",
+        "APPROVAL"
+      ]
+    },
+    {
+      "challenge": "Missing trace evidence",
+      "expected_verdict": "INCONCLUSIVE",
+      "observed_verdict": "INCONCLUSIVE",
+      "matched": true,
+      "nonpassing_checks": [
+        "TRACE"
+      ]
+    },
+    {
+      "challenge": "Missing database evidence",
+      "expected_verdict": "INCONCLUSIVE",
+      "observed_verdict": "INCONCLUSIVE",
+      "matched": true,
+      "nonpassing_checks": [
+        "SNAPSHOT_AFTER"
+      ]
+    }
+  ]
+}

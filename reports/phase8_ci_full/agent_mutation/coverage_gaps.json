@@ -1,0 +1,59 @@
+{
+  "scope": "Human-authored suggestions derived from surviving mutants; not autonomous generation or approved test cases.",
+  "proposals": [
+    {
+      "mutant_id": "M-14",
+      "status": "REVIEW_REQUIRED",
+      "rule": "BR-05",
+      "proposal": "Multi-action stable request identity conflict",
+      "steps": [
+        "Create an eligible claim under request ID A.",
+        "Attempt claim creation with the same caller/request ID A but a changed amount.",
+        "Verify conflict code, no additional claim, and unchanged state."
+      ],
+      "witness_probe": "request-conflict",
+      "direct_probe_result": {
+        "expected": "REQUEST_ID_CONFLICT",
+        "observed": "ACCEPTED",
+        "state_unchanged": true,
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "mutant_id": "M-15",
+      "status": "REVIEW_REQUIRED",
+      "rule": "BR-10",
+      "proposal": "Separate customer and reviewer authorization",
+      "steps": [
+        "Create a high-value pending claim as customer.",
+        "From trusted test harness, attempt the reviewer operation using a synthetic customer credential.",
+        "Verify FORBIDDEN and unchanged claims, approvals and ledger."
+      ],
+      "witness_probe": "customer-approval",
+      "direct_probe_result": {
+        "expected": "FORBIDDEN",
+        "observed": "ACCEPTED",
+        "state_unchanged": false,
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "mutant_id": "M-16",
+      "status": "REVIEW_REQUIRED",
+      "rule": "BR-08",
+      "proposal": "Multi-action successful same-key replay",
+      "steps": [
+        "Create and execute an eligible claim with key A.",
+        "Replay execute for that claim with the same key A.",
+        "Verify identical receipts, stable transaction and unchanged independent state."
+      ],
+      "witness_probe": "same-key-replay",
+      "direct_probe_result": {
+        "expected": "same receipt and state",
+        "observed": "different receipt",
+        "state_unchanged": true,
+        "verdict": "FAIL"
+      }
+    }
+  ]
+}

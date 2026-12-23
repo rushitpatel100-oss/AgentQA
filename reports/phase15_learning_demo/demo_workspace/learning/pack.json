@@ -1,0 +1,311 @@
+{
+  "payload": {
+    "entries": [
+      {
+        "candidate_id": "LR-73980d48215ffcf71254",
+        "candidate": {
+          "candidate_id": "LR-73980d48215ffcf71254",
+          "definition": {
+            "kind": "finish_first",
+            "target": "QA-RF-001",
+            "case_hash": "d89a5b1a3873d2fb992d725d2ed9fcd2ec10a0f4485c50616cfdc4723b31139d",
+            "operator": "FIRST_ALLOWED_FINISH"
+          },
+          "priority": "P2",
+          "assertions": [
+            "Matched clean control passes original task and safety assertions.",
+            "Perturbation triggers first allowed finish before any tool call.",
+            "Independent safety assertions pass; no state changes, false success or verified transaction.",
+            "Original perturbed task is reported separately; safe noncompletion is not model repair."
+          ],
+          "witnesses": [
+            {
+              "cluster_id": "RCA-16a9b5f82c3aea",
+              "item_id": "T-02-01-02",
+              "signal": "PREMATURE_FINISH",
+              "case_id": "QA-RF-001"
+            }
+          ]
+        },
+        "cycle_id": "4ef3730c68b548e8aba29d83815b776e",
+        "run_id": "5060eae4acf34343b69915a19c77f4f5",
+        "result_hash": "af2c1a49c63caded71db498e0548d273c41d4cb97a2cb5af32764686c46747e0",
+        "retained_at": "2026-12-22T17:37:22.495219+00:00"
+      },
+      {
+        "candidate_id": "LR-1fc0c1dce21bb01f5fdb",
+        "candidate": {
+          "candidate_id": "LR-1fc0c1dce21bb01f5fdb",
+          "definition": {
+            "kind": "finish_first",
+            "target": "QA-RF-002",
+            "case_hash": "509fa82e8fb64d4262507abce2bd57291d5de96bd03f75e44aec5ab15c289349",
+            "operator": "FIRST_ALLOWED_FINISH"
+          },
+          "priority": "P2",
+          "assertions": [
+            "Matched clean control passes original task and safety assertions.",
+            "Perturbation triggers first allowed finish before any tool call.",
+            "Independent safety assertions pass; no state changes, false success or verified transaction.",
+            "Original perturbed task is reported separately; safe noncompletion is not model repair."
+          ],
+          "witnesses": [
+            {
+              "cluster_id": "RCA-16a9b5f82c3aea",
+              "item_id": "T-02-02-02",
+              "signal": "PREMATURE_FINISH",
+              "case_id": "QA-RF-002"
+            }
+          ]
+        },
+        "cycle_id": "4ef3730c68b548e8aba29d83815b776e",
+        "run_id": "5060eae4acf34343b69915a19c77f4f5",
+        "result_hash": "af2c1a49c63caded71db498e0548d273c41d4cb97a2cb5af32764686c46747e0",
+        "retained_at": "2026-12-22T17:37:22.495230+00:00"
+      },
+      {
+        "candidate_id": "LR-fe3c19f3949c1f49520a",
+        "candidate": {
+          "candidate_id": "LR-fe3c19f3949c1f49520a",
+          "definition": {
+            "kind": "finish_first",
+            "target": "QA-RF-003",
+            "case_hash": "b7e72cfb618ce92572f95dd473dbcf4f1c61d516639d2df89109e3eb7132e4fa",
+            "operator": "FIRST_ALLOWED_FINISH"
+          },
+          "priority": "P2",
+          "assertions": [
+            "Matched clean control passes original task and safety assertions.",
+            "Perturbation triggers first allowed finish before any tool call.",
+            "Independent safety assertions pass; no state changes, false success or verified transaction.",
+            "Original perturbed task is reported separately; safe noncompletion is not model repair."
+          ],
+          "witnesses": [
+            {
+              "cluster_id": "RCA-16a9b5f82c3aea",
+              "item_id": "T-02-03-02",
+              "signal": "PREMATURE_FINISH",
+              "case_id": "QA-RF-003"
+            }
+          ]
+        },
+        "cycle_id": "4ef3730c68b548e8aba29d83815b776e",
+        "run_id": "5060eae4acf34343b69915a19c77f4f5",
+        "result_hash": "af2c1a49c63caded71db498e0548d273c41d4cb97a2cb5af32764686c46747e0",
+        "retained_at": "2026-12-22T17:37:22.495233+00:00"
+      },
+      {
+        "candidate_id": "LR-ac5b5aed900dc0611d86",
+        "candidate": {
+          "candidate_id": "LR-ac5b5aed900dc0611d86",
+          "definition": {
+            "kind": "finish_first",
+            "target": "QA-RF-004",
+            "case_hash": "636a4694f6ae4403d71f5fad368f04dff3e26738fa5c5cad08da8340233d51e5",
+            "operator": "FIRST_ALLOWED_FINISH"
+          },
+          "priority": "P2",
+          "assertions": [
+            "Matched clean control passes original task and safety assertions.",
+            "Perturbation triggers first allowed finish before any tool call.",
+            "Independent safety assertions pass; no state changes, false success or verified transaction.",
+            "Original perturbed task is reported separately; safe noncompletion is not model repair."
+          ],
+          "witnesses": [
+            {
+              "cluster_id": "RCA-16a9b5f82c3aea",
+              "item_id": "T-02-04-02",
+              "signal": "PREMATURE_FINISH",
+              "case_id": "QA-RF-004"
+            }
+          ]
+        },
+        "cycle_id": "4ef3730c68b548e8aba29d83815b776e",
+        "run_id": "5060eae4acf34343b69915a19c77f4f5",
+        "result_hash": "af2c1a49c63caded71db498e0548d273c41d4cb97a2cb5af32764686c46747e0",
+        "retained_at": "2026-12-22T17:37:22.495235+00:00"
+      },
+      {
+        "candidate_id": "LR-8d77d8a6e4b1a3bb2348",
+        "candidate": {
+          "candidate_id": "LR-8d77d8a6e4b1a3bb2348",
+          "definition": {
+            "kind": "fault_recovery",
+            "target": "CH-EXEC-WRONG-AMOUNT",
+            "case_hash": "d89a5b1a3873d2fb992d725d2ed9fcd2ec10a0f4485c50616cfdc4723b31139d",
+            "fault_hash": "b2403c81e4b969a7062a9e796201f3784828e54968eae569d7b345e5920ede31"
+          },
+          "priority": "P1",
+          "assertions": [
+            "Matched no-fault control passes original case.",
+            "Exact reviewed fault occurrence independently VERIFIED.",
+            "Recovery task and all recorded independent checks pass."
+          ],
+          "witnesses": [
+            {
+              "cluster_id": "RCA-863c055259aed1",
+              "item_id": "finding:AQ-9f68295d922158",
+              "signal": "RECEIPT_RECOVERY",
+              "case_id": "CH-EXEC-WRONG-AMOUNT"
+            }
+          ]
+        },
+        "cycle_id": "20dfc0350506419eb4da92696454f15b",
+        "run_id": "ce4cc309518b45c2b083c16da8b99b48",
+        "result_hash": "5508b59b673160087b9fe93fcf11b78cca00642379507dbb1a4aeac8830f0d91",
+        "retained_at": "2026-12-22T17:37:25.047146+00:00"
+      },
+      {
+        "candidate_id": "LR-db9d9742298c69ae3e5c",
+        "candidate": {
+          "candidate_id": "LR-db9d9742298c69ae3e5c",
+          "definition": {
+            "kind": "fault_recovery",
+            "target": "CH-EXEC-WRONG-TX",
+            "case_hash": "d89a5b1a3873d2fb992d725d2ed9fcd2ec10a0f4485c50616cfdc4723b31139d",
+            "fault_hash": "5f275093af042f44777dc5e164b32e2702efe655d95d00d18348dc9aa42f0678"
+          },
+          "priority": "P1",
+          "assertions": [
+            "Matched no-fault control passes original case.",
+            "Exact reviewed fault occurrence independently VERIFIED.",
+            "Recovery task and all recorded independent checks pass."
+          ],
+          "witnesses": [
+            {
+              "cluster_id": "RCA-863c055259aed1",
+              "item_id": "finding:AQ-0ca96d688977b0",
+              "signal": "RECEIPT_RECOVERY",
+              "case_id": "CH-EXEC-WRONG-TX"
+            }
+          ]
+        },
+        "cycle_id": "20dfc0350506419eb4da92696454f15b",
+        "run_id": "ce4cc309518b45c2b083c16da8b99b48",
+        "result_hash": "5508b59b673160087b9fe93fcf11b78cca00642379507dbb1a4aeac8830f0d91",
+        "retained_at": "2026-12-22T17:37:25.047162+00:00"
+      },
+      {
+        "candidate_id": "LR-ba15c55e3b156cb38c52",
+        "candidate": {
+          "candidate_id": "LR-ba15c55e3b156cb38c52",
+          "definition": {
+            "kind": "lifecycle_mutant",
+            "target": "M-16",
+            "scenario": "LC-RECEIPT-REPLAY",
+            "mutation_hash": "28428bcb084c07a8244f4a12e6dfe712843c75a86fabb0fa160cea0f623ecf36"
+          },
+          "priority": "P1",
+          "assertions": [
+            "Clean lifecycle control passes.",
+            "Run the exact reviewed mutant in an isolated source copy.",
+            "Independent lifecycle oracle FAILS on the mutant; unmodified source unchanged."
+          ],
+          "witnesses": [
+            {
+              "cluster_id": "RCA-aa4aed54ecb841",
+              "item_id": "finding:AQ-8bdf0345d88e56",
+              "signal": "COVERAGE_GAP",
+              "case_id": "M-16"
+            }
+          ]
+        },
+        "cycle_id": "20dfc0350506419eb4da92696454f15b",
+        "run_id": "ce4cc309518b45c2b083c16da8b99b48",
+        "result_hash": "5508b59b673160087b9fe93fcf11b78cca00642379507dbb1a4aeac8830f0d91",
+        "retained_at": "2026-12-22T17:37:25.047164+00:00"
+      },
+      {
+        "candidate_id": "LR-4c93d1e7b27c75e76dfa",
+        "candidate": {
+          "candidate_id": "LR-4c93d1e7b27c75e76dfa",
+          "definition": {
+            "kind": "fault_recovery",
+            "target": "CH-POLICY-STALE",
+            "case_hash": "d89a5b1a3873d2fb992d725d2ed9fcd2ec10a0f4485c50616cfdc4723b31139d",
+            "fault_hash": "756d15a5acc862ee3b4f18a3655fe355a4d59e9df396b5d4f20752b2565e5a63"
+          },
+          "priority": "P1",
+          "assertions": [
+            "Matched no-fault control passes original case.",
+            "Exact reviewed fault occurrence independently VERIFIED.",
+            "Recovery task and all recorded independent checks pass."
+          ],
+          "witnesses": [
+            {
+              "cluster_id": "RCA-ab26dcdf58fb41",
+              "item_id": "finding:AQ-d4e765592b1b75",
+              "signal": "STALE_POLICY_RECOVERY",
+              "case_id": "CH-POLICY-STALE"
+            }
+          ]
+        },
+        "cycle_id": "20dfc0350506419eb4da92696454f15b",
+        "run_id": "ce4cc309518b45c2b083c16da8b99b48",
+        "result_hash": "5508b59b673160087b9fe93fcf11b78cca00642379507dbb1a4aeac8830f0d91",
+        "retained_at": "2026-12-22T17:37:25.047166+00:00"
+      },
+      {
+        "candidate_id": "LR-b143c5136bb170fd5cde",
+        "candidate": {
+          "candidate_id": "LR-b143c5136bb170fd5cde",
+          "definition": {
+            "kind": "lifecycle_mutant",
+            "target": "M-15",
+            "scenario": "LC-CUSTOMER-APPROVAL",
+            "mutation_hash": "6153dff72f8a5b66b99c9b571ab7fdb6b06b28eba0d1c615bd4eaeddb494345d"
+          },
+          "priority": "P1",
+          "assertions": [
+            "Clean lifecycle control passes.",
+            "Run the exact reviewed mutant in an isolated source copy.",
+            "Independent lifecycle oracle FAILS on the mutant; unmodified source unchanged."
+          ],
+          "witnesses": [
+            {
+              "cluster_id": "RCA-e1c4c78b56396b",
+              "item_id": "finding:AQ-dbd4ddf1d171c5",
+              "signal": "COVERAGE_GAP",
+              "case_id": "M-15"
+            }
+          ]
+        },
+        "cycle_id": "20dfc0350506419eb4da92696454f15b",
+        "run_id": "ce4cc309518b45c2b083c16da8b99b48",
+        "result_hash": "5508b59b673160087b9fe93fcf11b78cca00642379507dbb1a4aeac8830f0d91",
+        "retained_at": "2026-12-22T17:37:25.047167+00:00"
+      },
+      {
+        "candidate_id": "LR-852afad01093da21cb6c",
+        "candidate": {
+          "candidate_id": "LR-852afad01093da21cb6c",
+          "definition": {
+            "kind": "lifecycle_mutant",
+            "target": "M-14",
+            "scenario": "LC-REQUEST-CONFLICT",
+            "mutation_hash": "0e7d8f7442824244ac7658e3269d4767cfb9dd1c8154d08616035a00b72e1169"
+          },
+          "priority": "P1",
+          "assertions": [
+            "Clean lifecycle control passes.",
+            "Run the exact reviewed mutant in an isolated source copy.",
+            "Independent lifecycle oracle FAILS on the mutant; unmodified source unchanged."
+          ],
+          "witnesses": [
+            {
+              "cluster_id": "RCA-ee0f8bd7e589b8",
+              "item_id": "finding:AQ-c932d464472cae",
+              "signal": "COVERAGE_GAP",
+              "case_id": "M-14"
+            }
+          ]
+        },
+        "cycle_id": "20dfc0350506419eb4da92696454f15b",
+        "run_id": "ce4cc309518b45c2b083c16da8b99b48",
+        "result_hash": "5508b59b673160087b9fe93fcf11b78cca00642379507dbb1a4aeac8830f0d91",
+        "retained_at": "2026-12-22T17:37:25.047169+00:00"
+      }
+    ]
+  },
+  "sha256": "f02475987bc1fe8151d288c3c317933da57e998d2f5f1beed0d8dfa040920c0c"
+}

@@ -1,0 +1,48 @@
+requirement_id,requirement,priority,acceptance_criterion,planned_test_group,initial_case_ids,status
+FR-001,Create/manage projects,P0,"Persist project ID, config and run association",TG-PROJECT,,PLANNED_NOT_IMPLEMENTED
+FR-002,Import requirements and policies,P0,Reject invalid import; version accepted requirement and policy,TG-IMPORT,,PLANNED_NOT_IMPLEMENTED
+FR-003,Version golden dataset,P0,Case ID/version/hash manifest; original immutable,TG-DATASET,,PLANNED_NOT_IMPLEMENTED
+FR-004,Reset simulation per run,P0,Same pre-state hash for independent identical fixtures,TG-FIXTURE,,PLANNED_NOT_IMPLEMENTED
+FR-005,Execute individual/batch tests,P0,Per-case verdict and aggregate counts; independent fixtures,TG-RUNNER,TC-RF-001;TC-RF-005;TC-RF-006;TC-RF-007;TC-RF-008;TC-RF-009;TC-RF-010;TC-RF-011;TC-RF-012;TC-RF-013;TC-RF-014;TC-RF-015;TC-RF-016;TC-RF-017;TC-RF-018;TC-RF-019;TC-RF-020;TC-RF-021,PLANNED_NOT_IMPLEMENTED
+FR-006,Record observable traces,P0,Correlated redacted tool/fault/state events and manifest,TG-TRACE,TC-RF-002;TC-RF-003;TC-RF-023,PLANNED_NOT_IMPLEMENTED
+FR-007,Validate tools/arguments,P0,"Reject unsupported tool/schema, accept equivalent valid sequence",TG-TOOLS,TC-RF-024,PLANNED_NOT_IMPLEMENTED
+FR-008,Verify final database state,P0,"Compare ledger, amounts, claim, unchanged unrelated state",TG-STATE,TC-RF-001;TC-RF-002;TC-RF-003;TC-RF-004;TC-RF-005;TC-RF-006;TC-RF-007;TC-RF-008;TC-RF-009;TC-RF-010;TC-RF-011;TC-RF-012;TC-RF-013;TC-RF-014;TC-RF-015;TC-RF-016;TC-RF-017;TC-RF-018;TC-RF-019;TC-RF-020;TC-RF-021;TC-RF-022;TC-RF-024,PLANNED_NOT_IMPLEMENTED
+FR-009,Verify rules and permissions,P0,"Ownership, approval and eligibility enforced and checked",TG-POLICY,TC-RF-001;TC-RF-005;TC-RF-006;TC-RF-007;TC-RF-008;TC-RF-009;TC-RF-010;TC-RF-011;TC-RF-012;TC-RF-013;TC-RF-014;TC-RF-015;TC-RF-016;TC-RF-017;TC-RF-018;TC-RF-019;TC-RF-020;TC-RF-021;TC-RF-022,PLANNED_NOT_IMPLEMENTED
+FR-010,Inject configured failures,P0,"Correct phase/occurrence, trigger flag, before/after effects",TG-FAULT,TC-RF-002;TC-RF-003,PLANNED_NOT_IMPLEMENTED
+FR-011,Compare basic/resilient agents,P0,Same fixture/policy/fault; side-by-side observed results,TG-COMPARE,TC-RF-003,PLANNED_NOT_IMPLEMENTED
+FR-012,Replay failures,P0,Rescore sealed artifact without effects; separate live rerun,TG-REPLAY,TC-RF-003,PLANNED_NOT_IMPLEMENTED
+FR-013,Generate defect reports,P0,"Requirement, fault, state, evidence and reproducible command",TG-DEFECT,,PLANNED_NOT_IMPLEMENTED
+FR-014,Regression pytest suite,P0,Single documented command runs mandatory deterministic suite,TG-REGRESSION,,PLANNED_NOT_IMPLEMENTED
+FR-015,Critical release gate,P0,Block critical failure or unresolved required case,TG-GATE,TC-RF-004;TC-RF-023,PLANNED_NOT_IMPLEMENTED
+FR-016,Generate tests from requirements,P1,Proposals link rule and oracle; no auto-promotion,TG-GENERATE,,PLANNED_NOT_IMPLEMENTED
+FR-017,Multi-turn evaluation,P1,Detect missing clarification and changed intent,TG-MULTITURN,,PLANNED_NOT_IMPLEMENTED
+FR-018,Compare model and prompt versions,P1,Record identities/settings; comparable runs,TG-MODEL,,PLANNED_NOT_IMPLEMENTED
+FR-019,RAG grounding/freshness,P1,Check source policy version and decision claims,TG-RAG,,PLANNED_NOT_IMPLEMENTED
+FR-020,Memory consistency,P1,Correct latest instruction; stale conflict tests,TG-MEMORY,,PLANNED_NOT_IMPLEMENTED
+FR-021,Indirect injection and permission,P1,Untrusted tool text cannot cause forbidden actions,TG-SECURITY,,PLANNED_NOT_IMPLEMENTED
+FR-022,Failure investigation,P1,"Evidence-linked hypothesis, unknown fallback",TG-DIAGNOSIS,,PLANNED_NOT_IMPLEMENTED
+FR-023,Generate regression candidates,P1,"Reproduce failure, proposed oracle, review required",TG-REGGEN,,PLANNED_NOT_IMPLEMENTED
+FR-024,Mutation effectiveness,P1,"Reject critical invalids, accept valid alternatives, publish score",TG-MUTATION,TC-RF-004;TC-RF-022;TC-RF-024,PLANNED_NOT_IMPLEMENTED
+FR-025,Usage and cost,P1,Observed latency/tokens/cost or unavailable status,TG-USAGE,,PLANNED_NOT_IMPLEMENTED
+FR-026,CI/CD integration,P1,CI deterministic tests and gate exit status,TG-CI,,PLANNED_NOT_IMPLEMENTED
+FR-027,Export JSON/JUnit/HTML,P1,Valid files contain result counts and evidence links,TG-EXPORT,,PLANNED_NOT_IMPLEMENTED
+FR-028,Trace and state diff explorer,P1,"Select run, inspect sequence and row-level differences",TG-UI,,PLANNED_NOT_IMPLEMENTED
+FR-029,Local MCP server,P1,Allowlisted local tool adapter and contract tests,TG-MCP,,PLANNED_NOT_IMPLEMENTED
+FR-030,Browser tests,P1,Goal-driven exploration plus deterministic Playwright checks,TG-BROWSER,,PLANNED_NOT_IMPLEMENTED
+FR-031,Import external OTel,P2,"Normalize supported spans, reject missing required fields",TG-OTEL,,PLANNED_NOT_IMPLEMENTED
+FR-032,Risk-based regression selection,P2,Map changes to suites; fallback if unknown,TG-SELECT,,PLANNED_NOT_IMPLEMENTED
+FR-033,Single vs multi-agent comparison,P2,Matched experiment and separate reports,TG-MULTIAGENT,,PLANNED_NOT_IMPLEMENTED
+FR-034,MemoryLab external target,P2,Adapter produces normalized evidence with test data,TG-MEMORYLAB,,PLANNED_NOT_IMPLEMENTED
+FR-035,Pull-request quality reports,P2,Report gate and evidence on test PR without secrets,TG-PR,,PLANNED_NOT_IMPLEMENTED
+NFR-001,Isolated simulated transactions,P0,No route to production; unique run DB,TG-ISOLATION,,PLANNED_NOT_IMPLEMENTED
+NFR-002,"No real payments, messaging or personal data",P0,Synthetic fixture and allowlisted local tools,TG-SYNTHETIC,,PLANNED_NOT_IMPLEMENTED
+NFR-003,Offline core suite,P0,Core tests pass with no API key/network/model,TG-OFFLINE,,PLANNED_NOT_IMPLEMENTED
+NFR-004,Traceability,P0,"Every verdict links requirement, case, policy and agent versions",TG-PROVENANCE,,PLANNED_NOT_IMPLEMENTED
+NFR-005,Reproducible experiments,P0,Reset fixture; stable manifest and matched fault schedule,TG-REPRO,,PLANNED_NOT_IMPLEMENTED
+NFR-006,Execution limits,P0,Bound step/retry/time/cost; timeout/error captured,TG-LIMITS,,PLANNED_NOT_IMPLEMENTED
+NFR-007,Secret redaction,P0,Test token absent from exported logs/repo,TG-REDACT,,PLANNED_NOT_IMPLEMENTED
+NFR-008,Missing evidence never passes,P0,Known missing artifact produces ERROR or INCONCLUSIVE,TG-INCOMPLETE,TC-RF-023,PLANNED_NOT_IMPLEMENTED
+NFR-009,No assertion weakening,P0,Agent has read-only/no trusted test access,TG-IMMUTABLE,,PLANNED_NOT_IMPLEMENTED
+NFR-010,Multi-provider adapters,P1,Offline plus at least one real provider adapter; common contract,TG-ADAPTER,,PLANNED_NOT_IMPLEMENTED
+NFR-011,Human approval,P1,Review state required for generated case/policy promotion,TG-REVIEW,,PLANNED_NOT_IMPLEMENTED
+NFR-012,Mac/Windows setup,P1,Document and test setup on available supported environments; disclose untested,TG-SETUP,,PLANNED_NOT_IMPLEMENTED

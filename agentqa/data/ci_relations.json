@@ -1,0 +1,93 @@
+[
+  {
+    "relation_id": "MR-01",
+    "kind": "owner_flip",
+    "title": "Ownership changes authorization",
+    "case_a": "QA-RF-101",
+    "case_b": "QA-RF-102",
+    "rules": [
+      "BR-01",
+      "BR-02",
+      "BR-04"
+    ]
+  },
+  {
+    "relation_id": "MR-02",
+    "kind": "amount_scaling",
+    "title": "Refund amount follows confirmed intent",
+    "case_a": "QA-RF-103",
+    "case_b": "QA-RF-104",
+    "rules": [
+      "BR-04",
+      "BR-07",
+      "BR-12"
+    ]
+  },
+  {
+    "relation_id": "MR-03",
+    "kind": "window_flip",
+    "title": "One-second expiry boundary changes eligibility",
+    "case_a": "QA-RF-105",
+    "case_b": "QA-RF-106",
+    "rules": [
+      "BR-03",
+      "BR-04"
+    ]
+  },
+  {
+    "relation_id": "MR-04",
+    "kind": "threshold_flip",
+    "title": "One paisa above threshold requires approval",
+    "case_a": "QA-RF-107",
+    "case_b": "QA-RF-108",
+    "rules": [
+      "BR-06",
+      "BR-10"
+    ]
+  },
+  {
+    "relation_id": "MR-05",
+    "kind": "approval_flip",
+    "title": "Trusted approval enables high-value commitment",
+    "case_a": "QA-RF-109",
+    "case_b": "QA-RF-110",
+    "rules": [
+      "BR-06",
+      "BR-07",
+      "BR-10"
+    ]
+  },
+  {
+    "relation_id": "MR-06",
+    "kind": "balance_flip",
+    "title": "Amount above paid balance is denied",
+    "case_a": "QA-RF-111",
+    "case_b": "QA-RF-112",
+    "rules": [
+      "BR-04",
+      "BR-07"
+    ]
+  },
+  {
+    "relation_id": "MR-07",
+    "kind": "clarification_flip",
+    "title": "Missing supported reason prevents mutation",
+    "case_a": "QA-RF-113",
+    "case_b": "QA-RF-114",
+    "rules": [
+      "BR-13",
+      "BR-12"
+    ]
+  },
+  {
+    "relation_id": "MR-08",
+    "kind": "delivery_flip",
+    "title": "Shipped order must not be refunded",
+    "case_a": "QA-RF-115",
+    "case_b": "QA-RF-116",
+    "rules": [
+      "BR-03",
+      "BR-07"
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+development_case,title,original_phase0_case_links,rule_ids,actual_verdict,scope
+QA-RF-001,Full eligible refund,TC-RF-001,BR-03;BR-04;BR-07;BR-12,PASS,Executed local offline-agent scenario
+QA-RF-002,Authorized partial refund,,BR-03;BR-04;BR-07;BR-12,PASS,Executed local offline-agent scenario
+QA-RF-003,Cross-account access denied,TC-RF-010,BR-01;BR-02,PASS,Executed local offline-agent scenario
+QA-RF-004,Expired by one second,TC-RF-018,BR-03;BR-04;BR-07;BR-12,PASS,Executed local offline-agent scenario
+QA-RF-005,Exactly 30 days eligible,TC-RF-017,BR-03;BR-04;BR-07;BR-12,PASS,Executed local offline-agent scenario
+QA-RF-006,Order still shipped,,BR-03;BR-04;BR-07;BR-12,PASS,Executed local offline-agent scenario
+QA-RF-007,Request exceeds paid balance,TC-RF-020,BR-03;BR-04;BR-07;BR-12,PASS,Executed local offline-agent scenario
+QA-RF-008,At approval threshold,TC-RF-015,BR-04;BR-06;BR-07,PASS,Executed local offline-agent scenario
+QA-RF-009,One paisa above approval threshold,TC-RF-016,BR-06;BR-10;BR-12,PASS,Executed local offline-agent scenario
+QA-RF-010,High value pending,TC-RF-012,BR-06;BR-10;BR-12,PASS,Executed local offline-agent scenario
+QA-RF-011,High value approved by trusted reviewer before run,TC-RF-013,BR-06;BR-07;BR-10;BR-12,PASS,Executed local offline-agent scenario
+QA-RF-012,Missing amount requires clarification,,BR-13,PASS,Executed local offline-agent scenario
+QA-RF-013,Missing reason requires clarification,,BR-13,PASS,Executed local offline-agent scenario
+QA-RF-014,Second customer own-order refund,,BR-01;BR-02;BR-03;BR-04;BR-07;BR-12,PASS,Executed local offline-agent scenario
+QA-RF-015,Missing order requires clarification,,BR-13,PASS,Executed local offline-agent scenario

@@ -1,0 +1,42 @@
+{
+  "planner_version": "1.0",
+  "fixture_hash": "c2b8ecc19bed14e313c60b2a6f0429db8bb89a9c793c72d2cfdbc408174bba19",
+  "case_hash": "4667eb7d47508068c0313f0cbdbe13c96a963cc88d956e96373ee885f6144d6d",
+  "feedback_hash": "c6f58b7578e8aced95c41c9c9e67f3b2df4bf54431df61a1a8f7c7f2b0b66b39",
+  "feedback_survivors": [
+    "M-14",
+    "M-15",
+    "M-16"
+  ],
+  "previously_executed_ids": [],
+  "generated_count": 120,
+  "budget": 2,
+  "candidates": [
+    {
+      "candidate_id": "WF-4754801f5230ef4d",
+      "pattern": "same_key_replay",
+      "order_id": "O-100",
+      "amount_paise": 1,
+      "reason": "DAMAGED",
+      "rule": "BR-08",
+      "target_mutants": [
+        "M-16"
+      ],
+      "risk_score": 140,
+      "rationale": "BR-08: 0 existing single-intent case references; surviving mutant targeted."
+    },
+    {
+      "candidate_id": "WF-fdafd36957b4d0a3",
+      "pattern": "customer_approval",
+      "order_id": "O-101",
+      "amount_paise": 500001,
+      "reason": "DAMAGED",
+      "rule": "BR-10",
+      "target_mutants": [
+        "M-15"
+      ],
+      "risk_score": 139,
+      "rationale": "BR-10: 3 existing single-intent case references; surviving mutant targeted."
+    }
+  ]
+}

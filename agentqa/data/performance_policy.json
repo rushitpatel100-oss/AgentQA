@@ -1,0 +1,15 @@
+{
+  "format": "agentqa-local-http-slo-v1",
+  "routes": ["/health/ready", "/health/live", "/api/config", "/api/reports", "/api/jobs", "/static/app.js"],
+  "phases": [
+    {"id": "warmup", "requests": 12, "workers": 1, "degraded": false},
+    {"id": "baseline", "requests": 36, "workers": 1, "degraded": false},
+    {"id": "load", "requests": 144, "workers": 8, "degraded": false},
+    {"id": "degraded", "requests": 36, "workers": 4, "degraded": true},
+    {"id": "recovery", "requests": 36, "workers": 4, "degraded": false}
+  ],
+  "availability_bps": 9900,
+  "p95_ms_max": 1000,
+  "throughput_rps_min": 5,
+  "semantic_correctness_bps": 10000
+}

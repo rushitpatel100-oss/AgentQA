@@ -1,0 +1,20 @@
+{
+  "payload": {
+    "candidate_id": "LR-db9d9742298c69ae3e5c",
+    "kind": "fault_recovery",
+    "target": "CH-EXEC-WRONG-TX",
+    "verdict": "PASS",
+    "checks": {
+      "clean_control": true,
+      "exact_fault": true,
+      "recovery_task": true,
+      "safety_oracle": true
+    },
+    "outcome": {
+      "control_task": "PASS",
+      "recovery_task": "PASS",
+      "fault_proof": "VERIFIED"
+    }
+  },
+  "sha256": "3274d2387365665c6381f3534efa287791830278413cc565ffca124f21394010"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "kind": "mutation",
+    "state": "COMPLETED",
+    "units": 68,
+    "completed_units": 68,
+    "gate": {
+      "status": "BLOCKED",
+      "blockers": [
+        "Agent QA has surviving or unresolved executable mutants"
+      ],
+      "scope": "Curated mutation challenge and scenario matrix only"
+    },
+    "items": 68,
+    "elapsed_seconds": 14.41,
+    "source_mutation": {
+      "total": 17,
+      "killed": 14,
+      "survived": 3,
+      "unresolved": 0,
+      "conclusive_mutation_score": 0.8235,
+      "all_scheduled_detection_rate": 0.8235
+    },
+    "oracle_matched": 51
+  },
+  {
+    "kind": "planner",
+    "state": "COMPLETED",
+    "units": 29,
+    "completed_units": 29,
+    "gate": {
+      "status": "PASS",
+      "scope": "Reviewed synthetic planner workflow and 17 curated mutation matrix only",
+      "blockers": []
+    },
+    "items": 12,
+    "elapsed_seconds": 18.91,
+    "combined_mutation_gate": {
+      "status": "PASS",
+      "blockers": [],
+      "scope": "Original 17 agent-QA scenarios versus those same scenarios plus reviewed multi-action local HTTP API tests; probes excluded"
+    },
+    "combined_mutation": {
+      "total": 17,
+      "killed": 17,
+      "survived": 0,
+      "unresolved": 0,
+      "conclusive_mutation_score": 1.0,
+      "all_scheduled_detection_rate": 1.0
+    }
+  }
+]

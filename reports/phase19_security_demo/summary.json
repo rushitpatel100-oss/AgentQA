@@ -1,0 +1,534 @@
+{
+  "payload": {
+    "format": "agentqa-security-v1",
+    "run_id": "SR-d4301603571f4c0e912788fcdd16529a",
+    "candidate_id": "RC-7c061ac077cec38d06a5",
+    "version": "0.20.0",
+    "approved_zip_sha256": "24a983539ca7b66c665239585dafe3093c35b79ba70ceb9c1e6814db093c68c9",
+    "policy_hash": "308a2453c47e4de0b8b85ff5b27cd4683b62ce23be71fea5c8e282a27f1bb5b4",
+    "dependency_inventory": {
+      "python": "3.12.16",
+      "direct_dependencies": {
+        "fastapi": "0.141.1",
+        "pydantic": "2.13.4",
+        "httpx": "0.28.1",
+        "uvicorn": "0.52.1",
+        "jsonschema": "4.26.0"
+      }
+    },
+    "checks": [
+      {
+        "id": "approved_export",
+        "observed": {
+          "status": "APPROVED_LOCAL_EXPORT",
+          "candidate_id": "RC-7c061ac077cec38d06a5",
+          "sha256": "24a983539ca7b66c665239585dafe3093c35b79ba70ceb9c1e6814db093c68c9",
+          "credential_scan": "PASS"
+        }
+      },
+      {
+        "id": "direct_dependencies",
+        "observed": [
+          "fastapi",
+          "httpx",
+          "jsonschema",
+          "pydantic",
+          "uvicorn"
+        ]
+      },
+      {
+        "id": "controller_config",
+        "observed": 200
+      },
+      {
+        "id": "controller_headers",
+        "observed": [
+          "Cache-Control",
+          "Content-Security-Policy",
+          "Cross-Origin-Resource-Policy",
+          "Permissions-Policy",
+          "Referrer-Policy",
+          "X-Content-Type-Options",
+          "X-Frame-Options"
+        ]
+      },
+      {
+        "id": "nonlocal_host",
+        "observed": 403
+      },
+      {
+        "id": "denied_response_headers",
+        "observed": [
+          "Cache-Control",
+          "Content-Security-Policy",
+          "Cross-Origin-Resource-Policy",
+          "Permissions-Policy",
+          "Referrer-Policy",
+          "X-Content-Type-Options",
+          "X-Frame-Options"
+        ]
+      },
+      {
+        "id": "missing_local_header",
+        "observed": 403
+      },
+      {
+        "id": "foreign_origin",
+        "observed": 403
+      },
+      {
+        "id": "cross_site_fetch",
+        "observed": 403
+      },
+      {
+        "id": "same_site_fetch",
+        "observed": 403
+      },
+      {
+        "id": "non_json_write",
+        "observed": 415
+      },
+      {
+        "id": "valid_origin_reaches_validation",
+        "observed": 422
+      },
+      {
+        "id": "validation_input_not_echoed",
+        "observed": true
+      },
+      {
+        "id": "unsupported_method",
+        "observed": 405
+      },
+      {
+        "id": "cors_preflight",
+        "observed": {
+          "status": 405,
+          "allow_origin": false
+        }
+      },
+      {
+        "id": "api_docs_disabled",
+        "observed": 404
+      },
+      {
+        "id": "unknown_evidence",
+        "observed": 404
+      },
+      {
+        "id": "static_missing",
+        "observed": 404
+      },
+      {
+        "id": "controller_no_jobs",
+        "observed": []
+      },
+      {
+        "id": "staging_ready",
+        "observed": 200
+      },
+      {
+        "id": "staging_write_denied",
+        "observed": {
+          "status": 403,
+          "detail": "Staging read-only"
+        }
+      },
+      {
+        "id": "staging_nonlocal_host",
+        "observed": 403
+      },
+      {
+        "id": "private_key_canary",
+        "observed": [
+          "PRIVATE_KEY_HEADER"
+        ]
+      },
+      {
+        "id": "aws_canary",
+        "observed": [
+          "AWS_ACCESS_KEY_ID"
+        ]
+      },
+      {
+        "id": "github_canary",
+        "observed": [
+          "GITHUB_TOKEN"
+        ]
+      },
+      {
+        "id": "github_fine_grained_canary",
+        "observed": [
+          "GITHUB_FINE_GRAINED"
+        ]
+      },
+      {
+        "id": "api_key_canary",
+        "observed": [
+          "API_KEY"
+        ]
+      },
+      {
+        "id": "split_canary",
+        "observed": [
+          "API_KEY"
+        ]
+      },
+      {
+        "id": "benign_control",
+        "observed": []
+      },
+      {
+        "id": "sensitive_path_rejected",
+        "observed": true
+      },
+      {
+        "id": "unsafe_zip_rejected",
+        "observed": true
+      },
+      {
+        "id": "case_collision_zip_rejected",
+        "observed": true
+      },
+      {
+        "id": "linked_zip_rejected",
+        "observed": true
+      },
+      {
+        "id": "tampered_approved_export_rejected",
+        "observed": true
+      },
+      {
+        "id": "report_omits_canaries",
+        "observed": true
+      },
+      {
+        "id": "staging_cleanup",
+        "observed": true
+      }
+    ],
+    "error": null,
+    "started_at": "2026-12-22T21:36:10.510387+00:00",
+    "finished_at": "2026-12-22T21:36:17.873025+00:00",
+    "duration_seconds": 7.363,
+    "result": {
+      "status": "PASS",
+      "blockers": [],
+      "checks": [
+        {
+          "id": "approved_export",
+          "observed": {
+            "status": "APPROVED_LOCAL_EXPORT",
+            "candidate_id": "RC-7c061ac077cec38d06a5",
+            "sha256": "24a983539ca7b66c665239585dafe3093c35b79ba70ceb9c1e6814db093c68c9",
+            "credential_scan": "PASS"
+          },
+          "expected": {
+            "status": "APPROVED_LOCAL_EXPORT",
+            "candidate_id": "RC-7c061ac077cec38d06a5",
+            "sha256": "24a983539ca7b66c665239585dafe3093c35b79ba70ceb9c1e6814db093c68c9",
+            "credential_scan": "PASS"
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "direct_dependencies",
+          "observed": [
+            "fastapi",
+            "httpx",
+            "jsonschema",
+            "pydantic",
+            "uvicorn"
+          ],
+          "expected": [
+            "fastapi",
+            "httpx",
+            "jsonschema",
+            "pydantic",
+            "uvicorn"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "controller_config",
+          "observed": 200,
+          "expected": 200,
+          "status": "PASS"
+        },
+        {
+          "id": "controller_headers",
+          "observed": [
+            "Cache-Control",
+            "Content-Security-Policy",
+            "Cross-Origin-Resource-Policy",
+            "Permissions-Policy",
+            "Referrer-Policy",
+            "X-Content-Type-Options",
+            "X-Frame-Options"
+          ],
+          "expected": [
+            "Cache-Control",
+            "Content-Security-Policy",
+            "Cross-Origin-Resource-Policy",
+            "Permissions-Policy",
+            "Referrer-Policy",
+            "X-Content-Type-Options",
+            "X-Frame-Options"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "nonlocal_host",
+          "observed": 403,
+          "expected": 403,
+          "status": "PASS"
+        },
+        {
+          "id": "denied_response_headers",
+          "observed": [
+            "Cache-Control",
+            "Content-Security-Policy",
+            "Cross-Origin-Resource-Policy",
+            "Permissions-Policy",
+            "Referrer-Policy",
+            "X-Content-Type-Options",
+            "X-Frame-Options"
+          ],
+          "expected": [
+            "Cache-Control",
+            "Content-Security-Policy",
+            "Cross-Origin-Resource-Policy",
+            "Permissions-Policy",
+            "Referrer-Policy",
+            "X-Content-Type-Options",
+            "X-Frame-Options"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "missing_local_header",
+          "observed": 403,
+          "expected": 403,
+          "status": "PASS"
+        },
+        {
+          "id": "foreign_origin",
+          "observed": 403,
+          "expected": 403,
+          "status": "PASS"
+        },
+        {
+          "id": "cross_site_fetch",
+          "observed": 403,
+          "expected": 403,
+          "status": "PASS"
+        },
+        {
+          "id": "same_site_fetch",
+          "observed": 403,
+          "expected": 403,
+          "status": "PASS"
+        },
+        {
+          "id": "non_json_write",
+          "observed": 415,
+          "expected": 415,
+          "status": "PASS"
+        },
+        {
+          "id": "valid_origin_reaches_validation",
+          "observed": 422,
+          "expected": 422,
+          "status": "PASS"
+        },
+        {
+          "id": "validation_input_not_echoed",
+          "observed": true,
+          "expected": true,
+          "status": "PASS"
+        },
+        {
+          "id": "unsupported_method",
+          "observed": 405,
+          "expected": 405,
+          "status": "PASS"
+        },
+        {
+          "id": "cors_preflight",
+          "observed": {
+            "status": 405,
+            "allow_origin": false
+          },
+          "expected": {
+            "status": 405,
+            "allow_origin": false
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "api_docs_disabled",
+          "observed": 404,
+          "expected": 404,
+          "status": "PASS"
+        },
+        {
+          "id": "unknown_evidence",
+          "observed": 404,
+          "expected": 404,
+          "status": "PASS"
+        },
+        {
+          "id": "static_missing",
+          "observed": 404,
+          "expected": 404,
+          "status": "PASS"
+        },
+        {
+          "id": "controller_no_jobs",
+          "observed": [],
+          "expected": [],
+          "status": "PASS"
+        },
+        {
+          "id": "staging_ready",
+          "observed": 200,
+          "expected": 200,
+          "status": "PASS"
+        },
+        {
+          "id": "staging_write_denied",
+          "observed": {
+            "status": 403,
+            "detail": "Staging read-only"
+          },
+          "expected": {
+            "status": 403,
+            "detail": "Staging read-only"
+          },
+          "status": "PASS"
+        },
+        {
+          "id": "staging_nonlocal_host",
+          "observed": 403,
+          "expected": 403,
+          "status": "PASS"
+        },
+        {
+          "id": "private_key_canary",
+          "observed": [
+            "PRIVATE_KEY_HEADER"
+          ],
+          "expected": [
+            "PRIVATE_KEY_HEADER"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "aws_canary",
+          "observed": [
+            "AWS_ACCESS_KEY_ID"
+          ],
+          "expected": [
+            "AWS_ACCESS_KEY_ID"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "github_canary",
+          "observed": [
+            "GITHUB_TOKEN"
+          ],
+          "expected": [
+            "GITHUB_TOKEN"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "github_fine_grained_canary",
+          "observed": [
+            "GITHUB_FINE_GRAINED"
+          ],
+          "expected": [
+            "GITHUB_FINE_GRAINED"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "api_key_canary",
+          "observed": [
+            "API_KEY"
+          ],
+          "expected": [
+            "API_KEY"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "split_canary",
+          "observed": [
+            "API_KEY"
+          ],
+          "expected": [
+            "API_KEY"
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "benign_control",
+          "observed": [],
+          "expected": [],
+          "status": "PASS"
+        },
+        {
+          "id": "sensitive_path_rejected",
+          "observed": true,
+          "expected": true,
+          "status": "PASS"
+        },
+        {
+          "id": "unsafe_zip_rejected",
+          "observed": true,
+          "expected": true,
+          "status": "PASS"
+        },
+        {
+          "id": "case_collision_zip_rejected",
+          "observed": true,
+          "expected": true,
+          "status": "PASS"
+        },
+        {
+          "id": "linked_zip_rejected",
+          "observed": true,
+          "expected": true,
+          "status": "PASS"
+        },
+        {
+          "id": "tampered_approved_export_rejected",
+          "observed": true,
+          "expected": true,
+          "status": "PASS"
+        },
+        {
+          "id": "report_omits_canaries",
+          "observed": true,
+          "expected": true,
+          "status": "PASS"
+        },
+        {
+          "id": "staging_cleanup",
+          "observed": true,
+          "expected": true,
+          "status": "PASS"
+        }
+      ],
+      "passed_checks": 36,
+      "scheduled_checks": 36,
+      "scope": "Local defensive HTTP boundaries, reviewed credential signatures, archive structure and pinned direct-dependency inventory only. No external target, exhaustive PII discovery, live CVE feed, penetration-test certification or authenticated production deployment."
+    },
+    "approval_hash": "eeda2ec6533c9947e8c66ef07fdd3be7b70273e48d99258819457677af9b2cec",
+    "demo": true,
+    "demo_reviewer": "Simulated reviewer, not live approval"
+  },
+  "sha256": "4c5a6f4ac65c6d0fe4d2a558f3e1a530a6542024cca0d87a75dbdda881b8a97d"
+}

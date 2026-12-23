@@ -1,0 +1,118 @@
+{
+  "scope": "Approved local multi-action API workflows; not a live LLM benchmark",
+  "approved": 12,
+  "results": [
+    {
+      "candidate_id": "WF-4754801f5230ef4d",
+      "pattern": "same_key_replay",
+      "rule": "BR-08",
+      "verdict": "PASS",
+      "assertions": {
+        "PASS": 17
+      }
+    },
+    {
+      "candidate_id": "WF-fdafd36957b4d0a3",
+      "pattern": "customer_approval",
+      "rule": "BR-10",
+      "verdict": "PASS",
+      "assertions": {
+        "PASS": 14
+      }
+    },
+    {
+      "candidate_id": "WF-b3e0e779ecc2bec4",
+      "pattern": "request_conflict",
+      "rule": "BR-05",
+      "verdict": "PASS",
+      "assertions": {
+        "PASS": 14
+      }
+    },
+    {
+      "candidate_id": "WF-cd2029b32109c1eb",
+      "pattern": "cross_account",
+      "rule": "BR-02",
+      "verdict": "PASS",
+      "assertions": {
+        "PASS": 14
+      }
+    },
+    {
+      "candidate_id": "WF-0bc5dc327b584386",
+      "pattern": "key_conflict",
+      "rule": "BR-08",
+      "verdict": "PASS",
+      "assertions": {
+        "PASS": 17
+      }
+    },
+    {
+      "candidate_id": "WF-a0efb8be5257b536",
+      "pattern": "balance_recheck",
+      "rule": "BR-04",
+      "verdict": "PASS",
+      "assertions": {
+        "PASS": 17
+      }
+    },
+    {
+      "candidate_id": "WF-e0bbc5282c56e77a",
+      "pattern": "reviewer_flow",
+      "rule": "BR-06",
+      "verdict": "PASS",
+      "assertions": {
+        "PASS": 17
+      }
+    },
+    {
+      "candidate_id": "WF-a450adc06a71870a",
+      "pattern": "same_key_replay",
+      "rule": "BR-08",
+      "verdict": "PASS",
+      "assertions": {
+        "PASS": 17
+      }
+    },
+    {
+      "candidate_id": "WF-31737b627ff5ec74",
+      "pattern": "customer_approval",
+      "rule": "BR-10",
+      "verdict": "PASS",
+      "assertions": {
+        "PASS": 14
+      }
+    },
+    {
+      "candidate_id": "WF-19beb691b82d16d9",
+      "pattern": "request_conflict",
+      "rule": "BR-05",
+      "verdict": "PASS",
+      "assertions": {
+        "PASS": 14
+      }
+    },
+    {
+      "candidate_id": "WF-6d9b86108f0eeb11",
+      "pattern": "same_key_replay",
+      "rule": "BR-08",
+      "verdict": "PASS",
+      "assertions": {
+        "PASS": 17
+      }
+    },
+    {
+      "candidate_id": "WF-00aac2b915a394f3",
+      "pattern": "customer_approval",
+      "rule": "BR-10",
+      "verdict": "PASS",
+      "assertions": {
+        "PASS": 14
+      }
+    }
+  ],
+  "counts": {
+    "PASS": 12
+  },
+  "gate": "PASS"
+}

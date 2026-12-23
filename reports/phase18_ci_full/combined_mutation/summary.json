@@ -1,0 +1,63 @@
+{
+  "generated_candidates": 120,
+  "proposed": 12,
+  "reviewed": 12,
+  "patterns": [
+    "balance_recheck",
+    "cross_account",
+    "customer_approval",
+    "key_conflict",
+    "request_conflict",
+    "reviewer_flow",
+    "same_key_replay"
+  ],
+  "workflow_results": {
+    "PASS": 12
+  },
+  "workflow_assertions": {
+    "PASS": 186
+  },
+  "mutation_comparison": {
+    "control_passed": true,
+    "source_unchanged": true,
+    "scheduled_mutants": 17,
+    "executed_mutants": 17,
+    "original": {
+      "total": 17,
+      "killed": 14,
+      "survived": 3,
+      "unresolved": 0,
+      "conclusive_mutation_score": 0.8235,
+      "all_scheduled_detection_rate": 0.8235
+    },
+    "workflow_only": {
+      "total": 17,
+      "killed": 10,
+      "survived": 7,
+      "unresolved": 0,
+      "conclusive_mutation_score": 0.5882,
+      "all_scheduled_detection_rate": 0.5882
+    },
+    "expanded": {
+      "total": 17,
+      "killed": 17,
+      "survived": 0,
+      "unresolved": 0,
+      "conclusive_mutation_score": 1.0,
+      "all_scheduled_detection_rate": 1.0
+    },
+    "newly_killed": [
+      "M-14",
+      "M-15",
+      "M-16"
+    ],
+    "unresolved_scenario_runs": 0
+  },
+  "next_proposals_unreviewed": 12,
+  "next_feedback_survivors": [],
+  "gate": {
+    "status": "PASS",
+    "scope": "Reviewed synthetic planner workflow and 17 curated mutation matrix only",
+    "blockers": []
+  }
+}

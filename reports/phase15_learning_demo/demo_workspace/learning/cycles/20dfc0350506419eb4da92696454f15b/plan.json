@@ -1,0 +1,164 @@
+{
+  "payload": {
+    "format": "learning-plan-v1",
+    "report_id": "archive-ci-phase11",
+    "source": "ci",
+    "profile": "full",
+    "triage_hash": "fd9757b0903a71ff50da1035882ce51f4a3bfbb5049a7c0a0f045a62255eef1e",
+    "report_hash": "a1c5ab78eb0f187b39d0cf004d7dc271477d9018bf4148e26f82bc44f9cb34e4",
+    "source_hash": "8bd57421353510fb40d4f74d0abc3150c8b45f91906eb35e09b1013ad77561bd",
+    "budget": 6,
+    "supported_unique": 6,
+    "excluded_retained": [
+      "LR-1fc0c1dce21bb01f5fdb",
+      "LR-73980d48215ffcf71254",
+      "LR-ac5b5aed900dc0611d86",
+      "LR-fe3c19f3949c1f49520a"
+    ],
+    "already_retained": 0,
+    "unsupported_observations": 0,
+    "deferred_candidates": 0,
+    "scope": "Supplemental synthetic regression tests only; no release waiver, model retraining or source changes.",
+    "candidates": [
+      {
+        "candidate_id": "LR-8d77d8a6e4b1a3bb2348",
+        "definition": {
+          "kind": "fault_recovery",
+          "target": "CH-EXEC-WRONG-AMOUNT",
+          "case_hash": "d89a5b1a3873d2fb992d725d2ed9fcd2ec10a0f4485c50616cfdc4723b31139d",
+          "fault_hash": "b2403c81e4b969a7062a9e796201f3784828e54968eae569d7b345e5920ede31"
+        },
+        "priority": "P1",
+        "assertions": [
+          "Matched no-fault control passes original case.",
+          "Exact reviewed fault occurrence independently VERIFIED.",
+          "Recovery task and all recorded independent checks pass."
+        ],
+        "witnesses": [
+          {
+            "cluster_id": "RCA-863c055259aed1",
+            "item_id": "finding:AQ-9f68295d922158",
+            "signal": "RECEIPT_RECOVERY",
+            "case_id": "CH-EXEC-WRONG-AMOUNT"
+          }
+        ]
+      },
+      {
+        "candidate_id": "LR-db9d9742298c69ae3e5c",
+        "definition": {
+          "kind": "fault_recovery",
+          "target": "CH-EXEC-WRONG-TX",
+          "case_hash": "d89a5b1a3873d2fb992d725d2ed9fcd2ec10a0f4485c50616cfdc4723b31139d",
+          "fault_hash": "5f275093af042f44777dc5e164b32e2702efe655d95d00d18348dc9aa42f0678"
+        },
+        "priority": "P1",
+        "assertions": [
+          "Matched no-fault control passes original case.",
+          "Exact reviewed fault occurrence independently VERIFIED.",
+          "Recovery task and all recorded independent checks pass."
+        ],
+        "witnesses": [
+          {
+            "cluster_id": "RCA-863c055259aed1",
+            "item_id": "finding:AQ-0ca96d688977b0",
+            "signal": "RECEIPT_RECOVERY",
+            "case_id": "CH-EXEC-WRONG-TX"
+          }
+        ]
+      },
+      {
+        "candidate_id": "LR-ba15c55e3b156cb38c52",
+        "definition": {
+          "kind": "lifecycle_mutant",
+          "target": "M-16",
+          "scenario": "LC-RECEIPT-REPLAY",
+          "mutation_hash": "28428bcb084c07a8244f4a12e6dfe712843c75a86fabb0fa160cea0f623ecf36"
+        },
+        "priority": "P1",
+        "assertions": [
+          "Clean lifecycle control passes.",
+          "Run the exact reviewed mutant in an isolated source copy.",
+          "Independent lifecycle oracle FAILS on the mutant; unmodified source unchanged."
+        ],
+        "witnesses": [
+          {
+            "cluster_id": "RCA-aa4aed54ecb841",
+            "item_id": "finding:AQ-8bdf0345d88e56",
+            "signal": "COVERAGE_GAP",
+            "case_id": "M-16"
+          }
+        ]
+      },
+      {
+        "candidate_id": "LR-4c93d1e7b27c75e76dfa",
+        "definition": {
+          "kind": "fault_recovery",
+          "target": "CH-POLICY-STALE",
+          "case_hash": "d89a5b1a3873d2fb992d725d2ed9fcd2ec10a0f4485c50616cfdc4723b31139d",
+          "fault_hash": "756d15a5acc862ee3b4f18a3655fe355a4d59e9df396b5d4f20752b2565e5a63"
+        },
+        "priority": "P1",
+        "assertions": [
+          "Matched no-fault control passes original case.",
+          "Exact reviewed fault occurrence independently VERIFIED.",
+          "Recovery task and all recorded independent checks pass."
+        ],
+        "witnesses": [
+          {
+            "cluster_id": "RCA-ab26dcdf58fb41",
+            "item_id": "finding:AQ-d4e765592b1b75",
+            "signal": "STALE_POLICY_RECOVERY",
+            "case_id": "CH-POLICY-STALE"
+          }
+        ]
+      },
+      {
+        "candidate_id": "LR-b143c5136bb170fd5cde",
+        "definition": {
+          "kind": "lifecycle_mutant",
+          "target": "M-15",
+          "scenario": "LC-CUSTOMER-APPROVAL",
+          "mutation_hash": "6153dff72f8a5b66b99c9b571ab7fdb6b06b28eba0d1c615bd4eaeddb494345d"
+        },
+        "priority": "P1",
+        "assertions": [
+          "Clean lifecycle control passes.",
+          "Run the exact reviewed mutant in an isolated source copy.",
+          "Independent lifecycle oracle FAILS on the mutant; unmodified source unchanged."
+        ],
+        "witnesses": [
+          {
+            "cluster_id": "RCA-e1c4c78b56396b",
+            "item_id": "finding:AQ-dbd4ddf1d171c5",
+            "signal": "COVERAGE_GAP",
+            "case_id": "M-15"
+          }
+        ]
+      },
+      {
+        "candidate_id": "LR-852afad01093da21cb6c",
+        "definition": {
+          "kind": "lifecycle_mutant",
+          "target": "M-14",
+          "scenario": "LC-REQUEST-CONFLICT",
+          "mutation_hash": "0e7d8f7442824244ac7658e3269d4767cfb9dd1c8154d08616035a00b72e1169"
+        },
+        "priority": "P1",
+        "assertions": [
+          "Clean lifecycle control passes.",
+          "Run the exact reviewed mutant in an isolated source copy.",
+          "Independent lifecycle oracle FAILS on the mutant; unmodified source unchanged."
+        ],
+        "witnesses": [
+          {
+            "cluster_id": "RCA-ee0f8bd7e589b8",
+            "item_id": "finding:AQ-c932d464472cae",
+            "signal": "COVERAGE_GAP",
+            "case_id": "M-14"
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": "1b8203ef0dd9e59548308500cf45ffc6e25cc159038b08dfd87882885bb0760c"
+}

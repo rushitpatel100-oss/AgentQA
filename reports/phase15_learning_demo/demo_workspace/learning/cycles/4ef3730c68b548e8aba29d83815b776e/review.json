@@ -1,0 +1,21 @@
+{
+  "payload": {
+    "cycle_id": "4ef3730c68b548e8aba29d83815b776e",
+    "plan_hash": "4cffb274f96384fad54e2726c90deb3e95db596b41c7229f4f608790c52e39ae",
+    "reviewer": "Automated verification fixture (simulated review)",
+    "candidate_ids": [
+      "LR-73980d48215ffcf71254",
+      "LR-1fc0c1dce21bb01f5fdb",
+      "LR-fe3c19f3949c1f49520a",
+      "LR-ac5b5aed900dc0611d86"
+    ],
+    "candidate_hashes": {
+      "LR-73980d48215ffcf71254": "91efd8197cc1bfcfaab71c88996f290435f4a74bcf416968efb85c1041f1efab",
+      "LR-1fc0c1dce21bb01f5fdb": "871f4d53b68c0588844ff5e9c3900bb6e6aca6481ad19acaf33570b12bbcae98",
+      "LR-fe3c19f3949c1f49520a": "7c6b39d2a15c838b94c09355a61277c0d2733784b9672a329dbc797be1466bfe",
+      "LR-ac5b5aed900dc0611d86": "d7a7e54ae7d528bc2a5ba532b86be55900fcaae81f0aa003fcaa7b1cb478941d"
+    },
+    "approved_at": "2026-12-22T17:37:20.931563+00:00"
+  },
+  "sha256": "7efb9b3e0607b0112f8b8c36277d94baae74c17a851cfef67095cde4734cfa4b"
+}

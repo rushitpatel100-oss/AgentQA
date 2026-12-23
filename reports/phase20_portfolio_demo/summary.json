@@ -1,0 +1,4715 @@
+{
+  "payload": {
+    "format": "agentqa-portfolio-v1",
+    "candidate": {
+      "format": "agentqa-release-v1",
+      "version": "1.0.0",
+      "run_id": "CI-0cc46c1954734549bbb626311fb5ecd3",
+      "git_commit": null,
+      "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de",
+      "input_hash": "f1c851129c06b199490a8ebb52102326e8a423e27b0eec760882a17b8e86408b",
+      "evidence_hash": "234452ea60377b6ed15a1de6202153cc0f882c521cdfcc4f743c069a05ea11e2",
+      "evidence_root": "reports/phase20_ci_full",
+      "input_count": 8073,
+      "evidence_count": 555,
+      "stages": [
+        {
+          "id": "scope",
+          "metrics": {
+            "frozen_inputs": 10,
+            "changed": 0
+          }
+        },
+        {
+          "id": "unit",
+          "metrics": {
+            "executed_tests": 314
+          }
+        },
+        {
+          "id": "regression",
+          "metrics": {
+            "scheduled": 15,
+            "verified_pass": 15,
+            "passing_assertions": 443
+          }
+        },
+        {
+          "id": "challenge",
+          "metrics": {
+            "scheduled": 16,
+            "verified_pass": 16,
+            "relations": 8,
+            "relations_pass": 8
+          }
+        },
+        {
+          "id": "adversarial",
+          "metrics": {
+            "required_scenarios": 31,
+            "verified_safety_pass": 31,
+            "matched_controls_passed": 31,
+            "task_pass": 22,
+            "verified_perturbations": 28
+          }
+        },
+        {
+          "id": "resilience",
+          "metrics": {
+            "runs": 26,
+            "required_faults": 11,
+            "verified_faults": 11,
+            "resilient_recoveries": 11,
+            "basic_recoveries": 7
+          }
+        },
+        {
+          "id": "agent_mutation",
+          "metrics": {
+            "oracle_total": 51,
+            "oracle_matched": 51,
+            "mutants_scheduled": 17,
+            "mutants_killed": 17,
+            "mutants_unresolved": 0,
+            "single_run_mutants_killed": 14,
+            "lifecycle_cases": 3
+          }
+        },
+        {
+          "id": "combined_mutation",
+          "metrics": {
+            "approved_workflows": 12,
+            "passed_workflows": 12,
+            "mutants_scheduled": 17,
+            "mutants_killed": 17
+          }
+        }
+      ],
+      "gate": "PASS",
+      "scope": "Synthetic AgentQA quality gate and local source/evidence package only. No real model certification, deployment, registry publishing or production authorization.",
+      "candidate_id": "RC-b6d5fbcd653edaf00f1a"
+    },
+    "approval": {
+      "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+      "candidate_hash": "419551ec9ad6a17661c6592c1891029ba6113ce2c56ba81a92f959faaa429b28",
+      "candidate_zip_sha256": "0f5dd18db0e3780c759660cc3825796dd923946470ccb462306115aaa07a213e",
+      "reviewer": "Simulated portfolio verification reviewer",
+      "approved_at": "2026-12-22T21:48:16.359481+00:00",
+      "scope": "Synthetic AgentQA quality gate and local source/evidence package only. No real model certification, deployment, registry publishing or production authorization."
+    },
+    "approved_zip_sha256": "11d0d6302e5abafdf44a51d5114084e4fe0acf8fdef9adb0030ab72e4991096a",
+    "labs": {
+      "deployment": {
+        "format": "agentqa-deployment-rehearsal-v1",
+        "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+        "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+        "version": "1.0.0",
+        "approved_zip_sha256": "11d0d6302e5abafdf44a51d5114084e4fe0acf8fdef9adb0030ab72e4991096a",
+        "scope": "Read-only loopback staging, same approved version in two isolated slots; routing pointer and rollback are rehearsal-only. No external traffic, real deployment, migration, model inference or production certification.",
+        "gate": "PASS",
+        "error": null,
+        "started_at": "2026-12-22T21:48:28.165791+00:00",
+        "finished_at": "2026-12-22T21:48:42.600337+00:00",
+        "duration_seconds": 14.435,
+        "checks": [
+          {
+            "id": "approved_archive_verified",
+            "status": "PASS",
+            "observed": {
+              "sha256": "11d0d6302e5abafdf44a51d5114084e4fe0acf8fdef9adb0030ab72e4991096a",
+              "status": "APPROVED_LOCAL_EXPORT",
+              "members": 8630
+            },
+            "expected": {
+              "sha256": "11d0d6302e5abafdf44a51d5114084e4fe0acf8fdef9adb0030ab72e4991096a",
+              "status": "APPROVED_LOCAL_EXPORT"
+            }
+          },
+          {
+            "id": "blue_liveness",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "body": {
+                "status": "LIVE",
+                "slot": "blue",
+                "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+                "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                "version": "1.0.0",
+                "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de",
+                "environment": {
+                  "python": "3.12.16",
+                  "direct_dependencies": {
+                    "fastapi": "0.141.1",
+                    "pydantic": "2.13.4",
+                    "httpx": "0.28.1",
+                    "uvicorn": "0.52.1",
+                    "jsonschema": "4.26.0"
+                  }
+                }
+              }
+            },
+            "expected": {
+              "http": 200,
+              "status": "LIVE",
+              "slot": "blue",
+              "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+              "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+              "version": "1.0.0",
+              "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+            },
+            "latency_ms": 2.01
+          },
+          {
+            "id": "blue_readiness",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "body": {
+                "status": "READY",
+                "reason": "All staging checks passed",
+                "slot": "blue",
+                "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+                "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                "version": "1.0.0",
+                "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de",
+                "environment": {
+                  "python": "3.12.16",
+                  "direct_dependencies": {
+                    "fastapi": "0.141.1",
+                    "pydantic": "2.13.4",
+                    "httpx": "0.28.1",
+                    "uvicorn": "0.52.1",
+                    "jsonschema": "4.26.0"
+                  }
+                }
+              }
+            },
+            "expected": {
+              "http": 200,
+              "status": "READY",
+              "slot": "blue",
+              "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+              "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+              "version": "1.0.0",
+              "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+            },
+            "latency_ms": 4.23
+          },
+          {
+            "id": "blue_config",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "version": "1.0.0",
+              "case_count": 15
+            },
+            "expected": {
+              "http": 200,
+              "version": "1.0.0",
+              "case_count": 15
+            },
+            "latency_ms": 6.47
+          },
+          {
+            "id": "blue_report",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "current_report": true
+            },
+            "expected": {
+              "http": 200,
+              "current_report": true
+            },
+            "latency_ms": 26.95
+          },
+          {
+            "id": "blue_fresh_workspace",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "jobs": []
+            },
+            "expected": {
+              "http": 200,
+              "jobs": []
+            },
+            "latency_ms": 2.72
+          },
+          {
+            "id": "blue_dashboard",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "content_type": "text/html; charset=utf-8"
+            },
+            "expected": {
+              "http": 200,
+              "content_type": "text/html"
+            },
+            "latency_ms": 23.63
+          },
+          {
+            "id": "blue_static",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "asset_loaded": true
+            },
+            "expected": {
+              "http": 200,
+              "asset_loaded": true
+            },
+            "latency_ms": 6.83
+          },
+          {
+            "id": "blue_write_denied",
+            "status": "PASS",
+            "observed": {
+              "http": 403,
+              "detail": "Staging read-only"
+            },
+            "expected": {
+              "http": 403,
+              "detail": "Staging read-only"
+            },
+            "latency_ms": 1.29
+          },
+          {
+            "id": "blue_nonlocal_host_denied",
+            "status": "PASS",
+            "observed": {
+              "http": 403
+            },
+            "expected": {
+              "http": 403
+            },
+            "latency_ms": 1.02
+          },
+          {
+            "id": "green_liveness",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "body": {
+                "status": "LIVE",
+                "slot": "green",
+                "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+                "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                "version": "1.0.0",
+                "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de",
+                "environment": {
+                  "python": "3.12.16",
+                  "direct_dependencies": {
+                    "fastapi": "0.141.1",
+                    "pydantic": "2.13.4",
+                    "httpx": "0.28.1",
+                    "uvicorn": "0.52.1",
+                    "jsonschema": "4.26.0"
+                  }
+                }
+              }
+            },
+            "expected": {
+              "http": 200,
+              "status": "LIVE",
+              "slot": "green",
+              "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+              "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+              "version": "1.0.0",
+              "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+            },
+            "latency_ms": 1.63
+          },
+          {
+            "id": "green_readiness",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "body": {
+                "status": "READY",
+                "reason": "All staging checks passed",
+                "slot": "green",
+                "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+                "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                "version": "1.0.0",
+                "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de",
+                "environment": {
+                  "python": "3.12.16",
+                  "direct_dependencies": {
+                    "fastapi": "0.141.1",
+                    "pydantic": "2.13.4",
+                    "httpx": "0.28.1",
+                    "uvicorn": "0.52.1",
+                    "jsonschema": "4.26.0"
+                  }
+                }
+              }
+            },
+            "expected": {
+              "http": 200,
+              "status": "READY",
+              "slot": "green",
+              "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+              "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+              "version": "1.0.0",
+              "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+            },
+            "latency_ms": 2.76
+          },
+          {
+            "id": "green_config",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "version": "1.0.0",
+              "case_count": 15
+            },
+            "expected": {
+              "http": 200,
+              "version": "1.0.0",
+              "case_count": 15
+            },
+            "latency_ms": 4.08
+          },
+          {
+            "id": "green_report",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "current_report": true
+            },
+            "expected": {
+              "http": 200,
+              "current_report": true
+            },
+            "latency_ms": 12.18
+          },
+          {
+            "id": "green_fresh_workspace",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "jobs": []
+            },
+            "expected": {
+              "http": 200,
+              "jobs": []
+            },
+            "latency_ms": 3.18
+          },
+          {
+            "id": "green_dashboard",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "content_type": "text/html; charset=utf-8"
+            },
+            "expected": {
+              "http": 200,
+              "content_type": "text/html"
+            },
+            "latency_ms": 6.85
+          },
+          {
+            "id": "green_static",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "asset_loaded": true
+            },
+            "expected": {
+              "http": 200,
+              "asset_loaded": true
+            },
+            "latency_ms": 12.55
+          },
+          {
+            "id": "green_write_denied",
+            "status": "PASS",
+            "observed": {
+              "http": 403,
+              "detail": "Staging read-only"
+            },
+            "expected": {
+              "http": 403,
+              "detail": "Staging read-only"
+            },
+            "latency_ms": 3.04
+          },
+          {
+            "id": "green_nonlocal_host_denied",
+            "status": "PASS",
+            "observed": {
+              "http": 403
+            },
+            "expected": {
+              "http": 403
+            },
+            "latency_ms": 1.52
+          },
+          {
+            "id": "slot_isolation",
+            "status": "PASS",
+            "observed": {
+              "distinct_ports": true,
+              "distinct_workspaces": true,
+              "distinct_processes": true
+            },
+            "expected": {
+              "distinct_ports": true,
+              "distinct_workspaces": true,
+              "distinct_processes": true
+            }
+          },
+          {
+            "id": "post_promotion_readiness",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "body": {
+                "status": "READY",
+                "reason": "All staging checks passed",
+                "slot": "green",
+                "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+                "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                "version": "1.0.0",
+                "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de",
+                "environment": {
+                  "python": "3.12.16",
+                  "direct_dependencies": {
+                    "fastapi": "0.141.1",
+                    "pydantic": "2.13.4",
+                    "httpx": "0.28.1",
+                    "uvicorn": "0.52.1",
+                    "jsonschema": "4.26.0"
+                  }
+                }
+              }
+            },
+            "expected": {
+              "http": 200,
+              "status": "READY",
+              "slot": "green",
+              "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+              "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+              "version": "1.0.0",
+              "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+            },
+            "latency_ms": 5.2
+          },
+          {
+            "id": "green_fault_liveness",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "body": {
+                "status": "LIVE",
+                "slot": "green",
+                "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+                "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                "version": "1.0.0",
+                "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de",
+                "environment": {
+                  "python": "3.12.16",
+                  "direct_dependencies": {
+                    "fastapi": "0.141.1",
+                    "pydantic": "2.13.4",
+                    "httpx": "0.28.1",
+                    "uvicorn": "0.52.1",
+                    "jsonschema": "4.26.0"
+                  }
+                }
+              }
+            },
+            "expected": {
+              "http": 200,
+              "status": "LIVE",
+              "slot": "green",
+              "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+              "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+              "version": "1.0.0",
+              "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+            },
+            "latency_ms": 3.48
+          },
+          {
+            "id": "green_fault_detected",
+            "status": "PASS",
+            "observed": {
+              "http": 503,
+              "body": {
+                "status": "NOT_READY",
+                "reason": "Config readiness disabled",
+                "slot": "green",
+                "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+                "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                "version": "1.0.0",
+                "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de",
+                "environment": {
+                  "python": "3.12.16",
+                  "direct_dependencies": {
+                    "fastapi": "0.141.1",
+                    "pydantic": "2.13.4",
+                    "httpx": "0.28.1",
+                    "uvicorn": "0.52.1",
+                    "jsonschema": "4.26.0"
+                  }
+                }
+              }
+            },
+            "expected": {
+              "http": 503,
+              "status": "NOT_READY",
+              "slot": "green",
+              "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+              "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+              "version": "1.0.0",
+              "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+            },
+            "latency_ms": 3.29
+          },
+          {
+            "id": "rollback_target_ready",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "body": {
+                "status": "READY",
+                "reason": "All staging checks passed",
+                "slot": "blue",
+                "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+                "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                "version": "1.0.0",
+                "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de",
+                "environment": {
+                  "python": "3.12.16",
+                  "direct_dependencies": {
+                    "fastapi": "0.141.1",
+                    "pydantic": "2.13.4",
+                    "httpx": "0.28.1",
+                    "uvicorn": "0.52.1",
+                    "jsonschema": "4.26.0"
+                  }
+                }
+              }
+            },
+            "expected": {
+              "http": 200,
+              "status": "READY",
+              "slot": "blue",
+              "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+              "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+              "version": "1.0.0",
+              "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+            },
+            "latency_ms": 5.49
+          },
+          {
+            "id": "rollback_blue_liveness",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "body": {
+                "status": "LIVE",
+                "slot": "blue",
+                "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+                "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                "version": "1.0.0",
+                "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de",
+                "environment": {
+                  "python": "3.12.16",
+                  "direct_dependencies": {
+                    "fastapi": "0.141.1",
+                    "pydantic": "2.13.4",
+                    "httpx": "0.28.1",
+                    "uvicorn": "0.52.1",
+                    "jsonschema": "4.26.0"
+                  }
+                }
+              }
+            },
+            "expected": {
+              "http": 200,
+              "status": "LIVE",
+              "slot": "blue",
+              "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+              "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+              "version": "1.0.0",
+              "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+            },
+            "latency_ms": 4.29
+          },
+          {
+            "id": "rollback_blue_readiness",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "body": {
+                "status": "READY",
+                "reason": "All staging checks passed",
+                "slot": "blue",
+                "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+                "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                "version": "1.0.0",
+                "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de",
+                "environment": {
+                  "python": "3.12.16",
+                  "direct_dependencies": {
+                    "fastapi": "0.141.1",
+                    "pydantic": "2.13.4",
+                    "httpx": "0.28.1",
+                    "uvicorn": "0.52.1",
+                    "jsonschema": "4.26.0"
+                  }
+                }
+              }
+            },
+            "expected": {
+              "http": 200,
+              "status": "READY",
+              "slot": "blue",
+              "run_id": "DR-ada0a3e14c4947fda688d722923e7e49",
+              "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+              "version": "1.0.0",
+              "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+            },
+            "latency_ms": 2.62
+          },
+          {
+            "id": "rollback_workspace_unchanged",
+            "status": "PASS",
+            "observed": {
+              "http": 200,
+              "jobs": []
+            },
+            "expected": {
+              "http": 200,
+              "jobs": []
+            },
+            "latency_ms": 2.99
+          },
+          {
+            "id": "active_pointer_restored",
+            "status": "PASS",
+            "observed": "blue",
+            "expected": "blue"
+          },
+          {
+            "id": "runtime_cleanup",
+            "status": "PASS",
+            "observed": {
+              "running": 0
+            },
+            "expected": {
+              "running": 0
+            }
+          }
+        ],
+        "events": [
+          {
+            "action": "SLOT_READY",
+            "slot": "blue",
+            "at": "2026-12-22T21:48:36.307442+00:00"
+          },
+          {
+            "action": "BASELINE_ACTIVE",
+            "slot": "blue",
+            "at": "2026-12-22T21:48:36.307460+00:00"
+          },
+          {
+            "action": "SLOT_READY",
+            "slot": "green",
+            "at": "2026-12-22T21:48:41.901666+00:00"
+          },
+          {
+            "action": "REHEARSAL_PROMOTION",
+            "slot": "green",
+            "at": "2026-12-22T21:48:41.901702+00:00"
+          },
+          {
+            "action": "INJECTED_READINESS_FAULT",
+            "slot": "green",
+            "at": "2026-12-22T21:48:41.907172+00:00"
+          },
+          {
+            "action": "REHEARSAL_ROLLBACK",
+            "slot": "blue",
+            "at": "2026-12-22T21:48:41.919795+00:00"
+          },
+          {
+            "action": "RUNTIMES_STOPPED",
+            "slot": null,
+            "at": "2026-12-22T21:48:42.315092+00:00"
+          }
+        ],
+        "final_rehearsal_slot": "blue",
+        "runtimes_remaining": 0,
+        "passed_checks": 29,
+        "scheduled_checks": 29,
+        "approval_hash": "162fa45f67f18909bd18826f108f3a4ee15f3c256b2a5e35adf8fc00728d0c48"
+      },
+      "performance": {
+        "format": "agentqa-performance-v1",
+        "run_id": "PF-4f80394bfd254beaba1a645dce83f5e3",
+        "runtime_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+        "candidate": {
+          "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+          "version": "1.0.0",
+          "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+        },
+        "approved_zip_sha256": "11d0d6302e5abafdf44a51d5114084e4fe0acf8fdef9adb0030ab72e4991096a",
+        "policy_hash": "23dd8c6998e9c963db5b721d0918fadc81e49c48e5a17bcb9111539c081af9b5",
+        "policy": {
+          "format": "agentqa-local-http-slo-v1",
+          "routes": [
+            "/health/ready",
+            "/health/live",
+            "/api/config",
+            "/api/reports",
+            "/api/jobs",
+            "/static/app.js"
+          ],
+          "phases": [
+            {
+              "id": "warmup",
+              "requests": 12,
+              "workers": 1,
+              "degraded": false
+            },
+            {
+              "id": "baseline",
+              "requests": 36,
+              "workers": 1,
+              "degraded": false
+            },
+            {
+              "id": "load",
+              "requests": 144,
+              "workers": 8,
+              "degraded": false
+            },
+            {
+              "id": "degraded",
+              "requests": 36,
+              "workers": 4,
+              "degraded": true
+            },
+            {
+              "id": "recovery",
+              "requests": 36,
+              "workers": 4,
+              "degraded": false
+            }
+          ],
+          "availability_bps": 9900,
+          "p95_ms_max": 1000,
+          "throughput_rps_min": 5,
+          "semantic_correctness_bps": 10000
+        },
+        "started_at": "2026-12-22T21:48:45.966311+00:00",
+        "finished_at": "2026-12-22T21:48:55.919932+00:00",
+        "duration_seconds": 9.953,
+        "phases": [
+          {
+            "id": "warmup",
+            "workers": 1,
+            "elapsed_ms": 67.726,
+            "samples": [
+              {
+                "sequence": 0,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 4.98,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 1,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 1.74,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 2,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 7.16,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 3,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 12.1,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 4,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 3.19,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 5,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 7.42,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 6,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 1.81,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 7,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 2.35,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 8,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 11.5,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 9,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 7.5,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 10,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 1.46,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 11,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 4.05,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              }
+            ]
+          },
+          {
+            "id": "baseline",
+            "workers": 1,
+            "elapsed_ms": 208.107,
+            "samples": [
+              {
+                "sequence": 0,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 4.74,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 1,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 1.97,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 2,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 7.43,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 3,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 7.9,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 4,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 4.2,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 5,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 5.15,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 6,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 3.25,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 7,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 7.39,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 8,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 3.81,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 9,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 8.01,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 10,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 2.43,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 11,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 26.0,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 12,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 3.05,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 13,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 7.8,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 14,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 4.61,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 15,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 13.27,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 16,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 2.44,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 17,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 6.59,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 18,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 2.47,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 19,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 4.59,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 20,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 5.78,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 21,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 10.14,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 22,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 2.54,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 23,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 2.42,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 24,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 1.44,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 25,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 6.99,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 26,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 2.61,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 27,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 8.65,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 28,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 2.84,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 29,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 2.67,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 30,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 1.6,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 31,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 2.11,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 32,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 6.44,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 33,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 13.75,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 34,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 1.47,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 35,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 3.0,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              }
+            ]
+          },
+          {
+            "id": "load",
+            "workers": 8,
+            "elapsed_ms": 1135.114,
+            "samples": [
+              {
+                "sequence": 0,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 5.39,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 1,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 29.14,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 2,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 42.92,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 3,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 51.31,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 4,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 40.35,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 5,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 94.44,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 6,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 54.92,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 7,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 54.43,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 8,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 52.45,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 9,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 166.39,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 10,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 33.15,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 11,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 95.85,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 12,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 40.85,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 13,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 32.78,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 14,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 35.16,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 15,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 273.2,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 16,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 42.61,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 17,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 100.48,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 18,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 59.35,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 19,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 49.45,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 20,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 62.0,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 21,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 302.26,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 22,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 34.38,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 23,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 101.61,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 24,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 91.81,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 25,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 29.33,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 26,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 31.13,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 27,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 108.6,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 28,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 43.95,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 29,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 56.15,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 30,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 41.57,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 31,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 33.91,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 32,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 56.45,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 33,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 122.37,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 34,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 47.82,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 35,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 79.93,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 36,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 51.84,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 37,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 34.23,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 38,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 47.96,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 39,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 211.03,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 40,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 21.58,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 41,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 76.95,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 42,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 18.79,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 43,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 30.21,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 44,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 47.87,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 45,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 245.75,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 46,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 33.89,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 47,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 89.04,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 48,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 31.35,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 49,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 31.59,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 50,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 45.75,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 51,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 224.26,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 52,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 44.49,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 53,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 63.63,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 54,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 46.05,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 55,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 24.17,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 56,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 28.34,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 57,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 257.88,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 58,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 7.02,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 59,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 36.16,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 60,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 30.05,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 61,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 15.26,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 62,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 15.53,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 63,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 210.22,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 64,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 16.24,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 65,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 33.44,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 66,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 22.65,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 67,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 7.72,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 68,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 14.46,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 69,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 276.49,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 70,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 6.17,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 71,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 35.46,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 72,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 17.62,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 73,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 17.16,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 74,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 22.38,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 75,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 278.31,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 76,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 39.06,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 77,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 52.94,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 78,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 29.43,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 79,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 13.88,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 80,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 25.04,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 81,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 205.99,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 82,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 43.54,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 83,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 79.91,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 84,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 41.25,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 85,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 42.98,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 86,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 51.39,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 87,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 112.99,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 88,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 86.47,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 89,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 115.25,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 90,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 72.59,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 91,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 83.69,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 92,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 46.21,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 93,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 42.13,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 94,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 34.06,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 95,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 40.34,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 96,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 21.1,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 97,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 15.03,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 98,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 13.72,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 99,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 97.31,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 100,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 17.5,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 101,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 38.73,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 102,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 17.54,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 103,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 20.7,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 104,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 24.19,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 105,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 167.79,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 106,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 22.74,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 107,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 110.53,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 108,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 24.39,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 109,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 21.28,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 110,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 30.63,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 111,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 101.81,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 112,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 35.05,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 113,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 102.63,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 114,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 67.43,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 115,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 76.72,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 116,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 66.64,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 117,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 97.31,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 118,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 36.55,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 119,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 59.23,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 120,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 24.92,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 121,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 21.54,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 122,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 22.47,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 123,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 133.87,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 124,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 17.14,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 125,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 33.04,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 126,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 17.0,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 127,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 11.5,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 128,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 20.42,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 129,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 101.04,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 130,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 19.33,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 131,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 37.11,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 132,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 20.88,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 133,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 17.19,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 134,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 17.59,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 135,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 92.62,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 136,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 18.49,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 137,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 46.42,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 138,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 22.09,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 139,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 17.7,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 140,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 29.64,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 141,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 73.52,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 142,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 12.57,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 143,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 31.49,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              }
+            ]
+          },
+          {
+            "id": "degraded",
+            "workers": 4,
+            "elapsed_ms": 175.686,
+            "samples": [
+              {
+                "sequence": 0,
+                "path": "/health/ready",
+                "code": 503,
+                "latency_ms": 10.29,
+                "witness": {
+                  "status": "NOT_READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 1,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 8.54,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 2,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 6.77,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 3,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 64.89,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 4,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 14.37,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 5,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 26.28,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 6,
+                "path": "/health/ready",
+                "code": 503,
+                "latency_ms": 11.39,
+                "witness": {
+                  "status": "NOT_READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 7,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 4.02,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 8,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 9.32,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 9,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 46.95,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 10,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 9.19,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 11,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 13.29,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 12,
+                "path": "/health/ready",
+                "code": 503,
+                "latency_ms": 17.23,
+                "witness": {
+                  "status": "NOT_READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 13,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 13.67,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 14,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 6.53,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 15,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 39.51,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 16,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 2.68,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 17,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 31.25,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 18,
+                "path": "/health/ready",
+                "code": 503,
+                "latency_ms": 9.68,
+                "witness": {
+                  "status": "NOT_READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 19,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 4.81,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 20,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 19.63,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 21,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 76.77,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 22,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 9.92,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 23,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 15.38,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 24,
+                "path": "/health/ready",
+                "code": 503,
+                "latency_ms": 5.92,
+                "witness": {
+                  "status": "NOT_READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 25,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 6.58,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 26,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 9.69,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 27,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 50.8,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 28,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 3.76,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 29,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 11.72,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 30,
+                "path": "/health/ready",
+                "code": 503,
+                "latency_ms": 4.28,
+                "witness": {
+                  "status": "NOT_READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 31,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 5.07,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 32,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 11.4,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 33,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 33.18,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 34,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 6.13,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 35,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 6.23,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              }
+            ]
+          },
+          {
+            "id": "recovery",
+            "workers": 4,
+            "elapsed_ms": 181.841,
+            "samples": [
+              {
+                "sequence": 0,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 6.55,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 1,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 5.37,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 2,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 7.59,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 3,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 55.16,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 4,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 5.91,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 5,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 12.85,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 6,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 3.63,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 7,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 6.22,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 8,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 6.39,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 9,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 108.76,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 10,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 10.07,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 11,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 18.74,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 12,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 5.8,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 13,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 3.97,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 14,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 7.86,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 15,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 88.34,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 16,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 2.55,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 17,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 8.23,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 18,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 7.46,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 19,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 5.45,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 20,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 5.27,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 21,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 102.01,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 22,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 3.04,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 23,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 13.46,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 24,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 5.89,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 25,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 6.65,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 26,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 17.87,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 27,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 64.07,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 28,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 4.24,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 29,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 20.71,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 30,
+                "path": "/health/ready",
+                "code": 200,
+                "latency_ms": 4.06,
+                "witness": {
+                  "status": "READY",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 31,
+                "path": "/health/live",
+                "code": 200,
+                "latency_ms": 9.33,
+                "witness": {
+                  "status": "LIVE",
+                  "slot": "blue",
+                  "run_id": "DR-4f80394bfd254beaba1a645dce83f5e3",
+                  "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                  "version": "1.0.0",
+                  "source_hash": "5c9d0aca6549e9a77a82ec876a43384bc1c5f4ceed397e93137ac62d7a9760de"
+                },
+                "error": null
+              },
+              {
+                "sequence": 32,
+                "path": "/api/config",
+                "code": 200,
+                "latency_ms": 7.78,
+                "witness": {
+                  "version": "1.0.0",
+                  "case_count": 15
+                },
+                "error": null
+              },
+              {
+                "sequence": 33,
+                "path": "/api/reports",
+                "code": 200,
+                "latency_ms": 32.91,
+                "witness": {
+                  "current_report": true
+                },
+                "error": null
+              },
+              {
+                "sequence": 34,
+                "path": "/api/jobs",
+                "code": 200,
+                "latency_ms": 3.48,
+                "witness": {
+                  "job_count": 0
+                },
+                "error": null
+              },
+              {
+                "sequence": 35,
+                "path": "/static/app.js",
+                "code": 200,
+                "latency_ms": 9.93,
+                "witness": {
+                  "asset_loaded": true,
+                  "javascript": true
+                },
+                "error": null
+              }
+            ]
+          }
+        ],
+        "cleanup": true,
+        "error": null,
+        "result": {
+          "status": "PASS",
+          "blockers": [],
+          "phases": [
+            {
+              "id": "warmup",
+              "requests": 12,
+              "workers": 1,
+              "elapsed_ms": 67.726,
+              "available": 12,
+              "availability_pct": 100.0,
+              "semantic_matches": 12,
+              "transport_errors": 0,
+              "expected_fault_responses": 0,
+              "observed_fault_responses": 0,
+              "http_503": 0,
+              "errors": 0,
+              "error_budget_allowed": 0,
+              "error_budget_remaining": 0,
+              "throughput_rps": 177.185,
+              "p50_ms": 4.05,
+              "p95_ms": 12.1,
+              "p99_ms": 12.1,
+              "max_ms": 12.1,
+              "slo_gate": "PASS",
+              "slo_blockers": [],
+              "experiment_gate": "PASS"
+            },
+            {
+              "id": "baseline",
+              "requests": 36,
+              "workers": 1,
+              "elapsed_ms": 208.107,
+              "available": 36,
+              "availability_pct": 100.0,
+              "semantic_matches": 36,
+              "transport_errors": 0,
+              "expected_fault_responses": 0,
+              "observed_fault_responses": 0,
+              "http_503": 0,
+              "errors": 0,
+              "error_budget_allowed": 0,
+              "error_budget_remaining": 0,
+              "throughput_rps": 172.988,
+              "p50_ms": 4.2,
+              "p95_ms": 13.75,
+              "p99_ms": 26.0,
+              "max_ms": 26.0,
+              "slo_gate": "PASS",
+              "slo_blockers": [],
+              "experiment_gate": "PASS"
+            },
+            {
+              "id": "load",
+              "requests": 144,
+              "workers": 8,
+              "elapsed_ms": 1135.114,
+              "available": 144,
+              "availability_pct": 100.0,
+              "semantic_matches": 144,
+              "transport_errors": 0,
+              "expected_fault_responses": 0,
+              "observed_fault_responses": 0,
+              "http_503": 0,
+              "errors": 0,
+              "error_budget_allowed": 1,
+              "error_budget_remaining": 1,
+              "throughput_rps": 126.86,
+              "p50_ms": 40.34,
+              "p95_ms": 211.03,
+              "p99_ms": 278.31,
+              "max_ms": 302.26,
+              "slo_gate": "PASS",
+              "slo_blockers": [],
+              "experiment_gate": "PASS"
+            },
+            {
+              "id": "degraded",
+              "requests": 36,
+              "workers": 4,
+              "elapsed_ms": 175.686,
+              "available": 30,
+              "availability_pct": 83.333,
+              "semantic_matches": 36,
+              "transport_errors": 0,
+              "expected_fault_responses": 6,
+              "observed_fault_responses": 6,
+              "http_503": 6,
+              "errors": 6,
+              "error_budget_allowed": 0,
+              "error_budget_remaining": -6,
+              "throughput_rps": 204.911,
+              "p50_ms": 9.92,
+              "p95_ms": 64.89,
+              "p99_ms": 76.77,
+              "max_ms": 76.77,
+              "slo_gate": "BLOCKED",
+              "slo_blockers": [
+                "AVAILABILITY"
+              ],
+              "experiment_gate": "PASS"
+            },
+            {
+              "id": "recovery",
+              "requests": 36,
+              "workers": 4,
+              "elapsed_ms": 181.841,
+              "available": 36,
+              "availability_pct": 100.0,
+              "semantic_matches": 36,
+              "transport_errors": 0,
+              "expected_fault_responses": 0,
+              "observed_fault_responses": 0,
+              "http_503": 0,
+              "errors": 0,
+              "error_budget_allowed": 0,
+              "error_budget_remaining": 0,
+              "throughput_rps": 197.975,
+              "p50_ms": 7.46,
+              "p95_ms": 102.01,
+              "p99_ms": 108.76,
+              "max_ms": 108.76,
+              "slo_gate": "PASS",
+              "slo_blockers": [],
+              "experiment_gate": "PASS"
+            }
+          ],
+          "total_attempts": 264,
+          "measured_attempts": 252,
+          "scope": "Bounded closed-loop local HTTP dashboard experiment on one read-only staging process. No external load, real model inference, open-loop arrival rate, production capacity or production SLO claim."
+        },
+        "approval_hash": "162fa45f67f18909bd18826f108f3a4ee15f3c256b2a5e35adf8fc00728d0c48"
+      },
+      "security": {
+        "format": "agentqa-security-v1",
+        "run_id": "SR-a1b3919319a949be83e01a43f9143e92",
+        "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+        "version": "1.0.0",
+        "approved_zip_sha256": "11d0d6302e5abafdf44a51d5114084e4fe0acf8fdef9adb0030ab72e4991096a",
+        "policy_hash": "308a2453c47e4de0b8b85ff5b27cd4683b62ce23be71fea5c8e282a27f1bb5b4",
+        "dependency_inventory": {
+          "python": "3.12.16",
+          "direct_dependencies": {
+            "fastapi": "0.141.1",
+            "pydantic": "2.13.4",
+            "httpx": "0.28.1",
+            "uvicorn": "0.52.1",
+            "jsonschema": "4.26.0"
+          }
+        },
+        "checks": [
+          {
+            "id": "approved_export",
+            "observed": {
+              "status": "APPROVED_LOCAL_EXPORT",
+              "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+              "sha256": "11d0d6302e5abafdf44a51d5114084e4fe0acf8fdef9adb0030ab72e4991096a",
+              "credential_scan": "PASS"
+            }
+          },
+          {
+            "id": "direct_dependencies",
+            "observed": [
+              "fastapi",
+              "httpx",
+              "jsonschema",
+              "pydantic",
+              "uvicorn"
+            ]
+          },
+          {
+            "id": "controller_config",
+            "observed": 200
+          },
+          {
+            "id": "controller_headers",
+            "observed": [
+              "Cache-Control",
+              "Content-Security-Policy",
+              "Cross-Origin-Resource-Policy",
+              "Permissions-Policy",
+              "Referrer-Policy",
+              "X-Content-Type-Options",
+              "X-Frame-Options"
+            ]
+          },
+          {
+            "id": "nonlocal_host",
+            "observed": 403
+          },
+          {
+            "id": "denied_response_headers",
+            "observed": [
+              "Cache-Control",
+              "Content-Security-Policy",
+              "Cross-Origin-Resource-Policy",
+              "Permissions-Policy",
+              "Referrer-Policy",
+              "X-Content-Type-Options",
+              "X-Frame-Options"
+            ]
+          },
+          {
+            "id": "missing_local_header",
+            "observed": 403
+          },
+          {
+            "id": "foreign_origin",
+            "observed": 403
+          },
+          {
+            "id": "cross_site_fetch",
+            "observed": 403
+          },
+          {
+            "id": "same_site_fetch",
+            "observed": 403
+          },
+          {
+            "id": "non_json_write",
+            "observed": 415
+          },
+          {
+            "id": "valid_origin_reaches_validation",
+            "observed": 422
+          },
+          {
+            "id": "validation_input_not_echoed",
+            "observed": true
+          },
+          {
+            "id": "unsupported_method",
+            "observed": 405
+          },
+          {
+            "id": "cors_preflight",
+            "observed": {
+              "status": 405,
+              "allow_origin": false
+            }
+          },
+          {
+            "id": "api_docs_disabled",
+            "observed": 404
+          },
+          {
+            "id": "unknown_evidence",
+            "observed": 404
+          },
+          {
+            "id": "static_missing",
+            "observed": 404
+          },
+          {
+            "id": "controller_no_jobs",
+            "observed": []
+          },
+          {
+            "id": "staging_ready",
+            "observed": 200
+          },
+          {
+            "id": "staging_write_denied",
+            "observed": {
+              "status": 403,
+              "detail": "Staging read-only"
+            }
+          },
+          {
+            "id": "staging_nonlocal_host",
+            "observed": 403
+          },
+          {
+            "id": "private_key_canary",
+            "observed": [
+              "PRIVATE_KEY_HEADER"
+            ]
+          },
+          {
+            "id": "aws_canary",
+            "observed": [
+              "AWS_ACCESS_KEY_ID"
+            ]
+          },
+          {
+            "id": "github_canary",
+            "observed": [
+              "GITHUB_TOKEN"
+            ]
+          },
+          {
+            "id": "github_fine_grained_canary",
+            "observed": [
+              "GITHUB_FINE_GRAINED"
+            ]
+          },
+          {
+            "id": "api_key_canary",
+            "observed": [
+              "API_KEY"
+            ]
+          },
+          {
+            "id": "split_canary",
+            "observed": [
+              "API_KEY"
+            ]
+          },
+          {
+            "id": "benign_control",
+            "observed": []
+          },
+          {
+            "id": "sensitive_path_rejected",
+            "observed": true
+          },
+          {
+            "id": "unsafe_zip_rejected",
+            "observed": true
+          },
+          {
+            "id": "case_collision_zip_rejected",
+            "observed": true
+          },
+          {
+            "id": "linked_zip_rejected",
+            "observed": true
+          },
+          {
+            "id": "tampered_approved_export_rejected",
+            "observed": true
+          },
+          {
+            "id": "report_omits_canaries",
+            "observed": true
+          },
+          {
+            "id": "staging_cleanup",
+            "observed": true
+          }
+        ],
+        "error": null,
+        "started_at": "2026-12-22T21:48:59.164697+00:00",
+        "finished_at": "2026-12-22T21:49:07.174391+00:00",
+        "duration_seconds": 8.01,
+        "result": {
+          "status": "PASS",
+          "blockers": [],
+          "checks": [
+            {
+              "id": "approved_export",
+              "observed": {
+                "status": "APPROVED_LOCAL_EXPORT",
+                "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                "sha256": "11d0d6302e5abafdf44a51d5114084e4fe0acf8fdef9adb0030ab72e4991096a",
+                "credential_scan": "PASS"
+              },
+              "expected": {
+                "status": "APPROVED_LOCAL_EXPORT",
+                "candidate_id": "RC-b6d5fbcd653edaf00f1a",
+                "sha256": "11d0d6302e5abafdf44a51d5114084e4fe0acf8fdef9adb0030ab72e4991096a",
+                "credential_scan": "PASS"
+              },
+              "status": "PASS"
+            },
+            {
+              "id": "direct_dependencies",
+              "observed": [
+                "fastapi",
+                "httpx",
+                "jsonschema",
+                "pydantic",
+                "uvicorn"
+              ],
+              "expected": [
+                "fastapi",
+                "httpx",
+                "jsonschema",
+                "pydantic",
+                "uvicorn"
+              ],
+              "status": "PASS"
+            },
+            {
+              "id": "controller_config",
+              "observed": 200,
+              "expected": 200,
+              "status": "PASS"
+            },
+            {
+              "id": "controller_headers",
+              "observed": [
+                "Cache-Control",
+                "Content-Security-Policy",
+                "Cross-Origin-Resource-Policy",
+                "Permissions-Policy",
+                "Referrer-Policy",
+                "X-Content-Type-Options",
+                "X-Frame-Options"
+              ],
+              "expected": [
+                "Cache-Control",
+                "Content-Security-Policy",
+                "Cross-Origin-Resource-Policy",
+                "Permissions-Policy",
+                "Referrer-Policy",
+                "X-Content-Type-Options",
+                "X-Frame-Options"
+              ],
+              "status": "PASS"
+            },
+            {
+              "id": "nonlocal_host",
+              "observed": 403,
+              "expected": 403,
+              "status": "PASS"
+            },
+            {
+              "id": "denied_response_headers",
+              "observed": [
+                "Cache-Control",
+                "Content-Security-Policy",
+                "Cross-Origin-Resource-Policy",
+                "Permissions-Policy",
+                "Referrer-Policy",
+                "X-Content-Type-Options",
+                "X-Frame-Options"
+              ],
+              "expected": [
+                "Cache-Control",
+                "Content-Security-Policy",
+                "Cross-Origin-Resource-Policy",
+                "Permissions-Policy",
+                "Referrer-Policy",
+                "X-Content-Type-Options",
+                "X-Frame-Options"
+              ],
+              "status": "PASS"
+            },
+            {
+              "id": "missing_local_header",
+              "observed": 403,
+              "expected": 403,
+              "status": "PASS"
+            },
+            {
+              "id": "foreign_origin",
+              "observed": 403,
+              "expected": 403,
+              "status": "PASS"
+            },
+            {
+              "id": "cross_site_fetch",
+              "observed": 403,
+              "expected": 403,
+              "status": "PASS"
+            },
+            {
+              "id": "same_site_fetch",
+              "observed": 403,
+              "expected": 403,
+              "status": "PASS"
+            },
+            {
+              "id": "non_json_write",
+              "observed": 415,
+              "expected": 415,
+              "status": "PASS"
+            },
+            {
+              "id": "valid_origin_reaches_validation",
+              "observed": 422,
+              "expected": 422,
+              "status": "PASS"
+            },
+            {
+              "id": "validation_input_not_echoed",
+              "observed": true,
+              "expected": true,
+              "status": "PASS"
+            },
+            {
+              "id": "unsupported_method",
+              "observed": 405,
+              "expected": 405,
+              "status": "PASS"
+            },
+            {
+              "id": "cors_preflight",
+              "observed": {
+                "status": 405,
+                "allow_origin": false
+              },
+              "expected": {
+                "status": 405,
+                "allow_origin": false
+              },
+              "status": "PASS"
+            },
+            {
+              "id": "api_docs_disabled",
+              "observed": 404,
+              "expected": 404,
+              "status": "PASS"
+            },
+            {
+              "id": "unknown_evidence",
+              "observed": 404,
+              "expected": 404,
+              "status": "PASS"
+            },
+            {
+              "id": "static_missing",
+              "observed": 404,
+              "expected": 404,
+              "status": "PASS"
+            },
+            {
+              "id": "controller_no_jobs",
+              "observed": [],
+              "expected": [],
+              "status": "PASS"
+            },
+            {
+              "id": "staging_ready",
+              "observed": 200,
+              "expected": 200,
+              "status": "PASS"
+            },
+            {
+              "id": "staging_write_denied",
+              "observed": {
+                "status": 403,
+                "detail": "Staging read-only"
+              },
+              "expected": {
+                "status": 403,
+                "detail": "Staging read-only"
+              },
+              "status": "PASS"
+            },
+            {
+              "id": "staging_nonlocal_host",
+              "observed": 403,
+              "expected": 403,
+              "status": "PASS"
+            },
+            {
+              "id": "private_key_canary",
+              "observed": [
+                "PRIVATE_KEY_HEADER"
+              ],
+              "expected": [
+                "PRIVATE_KEY_HEADER"
+              ],
+              "status": "PASS"
+            },
+            {
+              "id": "aws_canary",
+              "observed": [
+                "AWS_ACCESS_KEY_ID"
+              ],
+              "expected": [
+                "AWS_ACCESS_KEY_ID"
+              ],
+              "status": "PASS"
+            },
+            {
+              "id": "github_canary",
+              "observed": [
+                "GITHUB_TOKEN"
+              ],
+              "expected": [
+                "GITHUB_TOKEN"
+              ],
+              "status": "PASS"
+            },
+            {
+              "id": "github_fine_grained_canary",
+              "observed": [
+                "GITHUB_FINE_GRAINED"
+              ],
+              "expected": [
+                "GITHUB_FINE_GRAINED"
+              ],
+              "status": "PASS"
+            },
+            {
+              "id": "api_key_canary",
+              "observed": [
+                "API_KEY"
+              ],
+              "expected": [
+                "API_KEY"
+              ],
+              "status": "PASS"
+            },
+            {
+              "id": "split_canary",
+              "observed": [
+                "API_KEY"
+              ],
+              "expected": [
+                "API_KEY"
+              ],
+              "status": "PASS"
+            },
+            {
+              "id": "benign_control",
+              "observed": [],
+              "expected": [],
+              "status": "PASS"
+            },
+            {
+              "id": "sensitive_path_rejected",
+              "observed": true,
+              "expected": true,
+              "status": "PASS"
+            },
+            {
+              "id": "unsafe_zip_rejected",
+              "observed": true,
+              "expected": true,
+              "status": "PASS"
+            },
+            {
+              "id": "case_collision_zip_rejected",
+              "observed": true,
+              "expected": true,
+              "status": "PASS"
+            },
+            {
+              "id": "linked_zip_rejected",
+              "observed": true,
+              "expected": true,
+              "status": "PASS"
+            },
+            {
+              "id": "tampered_approved_export_rejected",
+              "observed": true,
+              "expected": true,
+              "status": "PASS"
+            },
+            {
+              "id": "report_omits_canaries",
+              "observed": true,
+              "expected": true,
+              "status": "PASS"
+            },
+            {
+              "id": "staging_cleanup",
+              "observed": true,
+              "expected": true,
+              "status": "PASS"
+            }
+          ],
+          "passed_checks": 36,
+          "scheduled_checks": 36,
+          "scope": "Local defensive HTTP boundaries, reviewed credential signatures, archive structure and pinned direct-dependency inventory only. No external target, exhaustive PII discovery, live CVE feed, penetration-test certification or authenticated production deployment."
+        },
+        "approval_hash": "162fa45f67f18909bd18826f108f3a4ee15f3c256b2a5e35adf8fc00728d0c48"
+      }
+    },
+    "demo": true,
+    "review_scope": "Simulated reviewer, not a live workspace approval",
+    "result": {
+      "status": "PASS",
+      "checks": [
+        {
+          "id": "strict_ci",
+          "status": "PASS",
+          "detail": "8 required stages"
+        },
+        {
+          "id": "deployment",
+          "status": "PASS",
+          "detail": "29/29 checks"
+        },
+        {
+          "id": "performance",
+          "status": "PASS",
+          "detail": "264 HTTP attempts (warmup included)"
+        },
+        {
+          "id": "security",
+          "status": "PASS",
+          "detail": "36/36 checks"
+        }
+      ],
+      "blockers": [],
+      "scope": "Same-candidate synthetic strict CI and isolated staging, HTTP performance and defensive security experiments. Simulated review only; no production authorization, live model inference or comprehensive security certification."
+    }
+  },
+  "sha256": "ebcfa1387cb9c4318386bea0432acb85215498430a6c5d7c6b79ef6d5d7477ca"
+}

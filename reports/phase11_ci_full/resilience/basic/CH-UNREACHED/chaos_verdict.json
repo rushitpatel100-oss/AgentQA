@@ -1,0 +1,17 @@
+{
+  "selector": "basic",
+  "fault_id": "CH-UNREACHED",
+  "diagnostic_only": true,
+  "fault": {
+    "status": "UNTRIGGERED",
+    "detail": "Requested tool occurrence not reached",
+    "ledger_delta_at_fault": null
+  },
+  "verdict": "INCONCLUSIVE",
+  "qa_verdict": "PASS",
+  "agent_status": "COMMITTED",
+  "agent_code": "VERIFIED_COMMIT",
+  "tool_calls": 5,
+  "ledger_delta_final": 1,
+  "failed_checks": []
+}

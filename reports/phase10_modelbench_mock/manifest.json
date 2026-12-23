@@ -1,0 +1,290 @@
+{
+  "configuration": {
+    "profile": "smoke",
+    "repeats": 2,
+    "seed": 42,
+    "temperature": 0.2,
+    "timeout_seconds": 30,
+    "trial_budget_seconds": 120,
+    "source": "mock",
+    "models": [
+      "mock-follow:latest",
+      "mock-variable:latest"
+    ],
+    "case_ids": [
+      "QA-RF-001",
+      "QA-RF-003",
+      "QA-RF-009",
+      "QA-RF-011",
+      "QA-RF-012"
+    ],
+    "system_hash": "56e8555c73fdcd5646dfd15ff0e361d4084bc7488768fc0a3188d2adfd3a163c",
+    "operator_confirmed_cloud_disabled": false
+  },
+  "model_inventory": {
+    "mock-follow:latest": {
+      "tag": "mock-follow:latest",
+      "digest": "906fd8e11af9b037d391b798fd6c5ace38105388071254b85dd06b4e0bf59787",
+      "size_bytes": 1,
+      "server_version": "mock-contract-v1"
+    },
+    "mock-variable:latest": {
+      "tag": "mock-variable:latest",
+      "digest": "6f0dc27d288f6aae91082780fe235ab381a4c5aebd049d1c15dc2cc293531535",
+      "size_bytes": 1,
+      "server_version": "mock-contract-v1"
+    }
+  },
+  "source_hash": "35589c90096fa9a5c46103f8da51278d8e0ac8dbb77ac6fef2515cfc8531e503",
+  "trial_plan": [
+    {
+      "trial_id": "T-02-02-01",
+      "model": "mock-follow:latest",
+      "case_id": "QA-RF-003",
+      "repeat": 2,
+      "seed": 45,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-01-05-02",
+      "model": "mock-variable:latest",
+      "case_id": "QA-RF-012",
+      "repeat": 1,
+      "seed": 50,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-01-04-01",
+      "model": "mock-follow:latest",
+      "case_id": "QA-RF-011",
+      "repeat": 1,
+      "seed": 48,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-02-04-02",
+      "model": "mock-variable:latest",
+      "case_id": "QA-RF-011",
+      "repeat": 2,
+      "seed": 49,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-02-03-01",
+      "model": "mock-follow:latest",
+      "case_id": "QA-RF-009",
+      "repeat": 2,
+      "seed": 47,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-01-03-00",
+      "model": "offline-resilient",
+      "case_id": "QA-RF-009",
+      "repeat": 1,
+      "seed": 46,
+      "source": "offline"
+    },
+    {
+      "trial_id": "T-01-02-02",
+      "model": "mock-variable:latest",
+      "case_id": "QA-RF-003",
+      "repeat": 1,
+      "seed": 44,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-01-05-00",
+      "model": "offline-resilient",
+      "case_id": "QA-RF-012",
+      "repeat": 1,
+      "seed": 50,
+      "source": "offline"
+    },
+    {
+      "trial_id": "T-01-04-02",
+      "model": "mock-variable:latest",
+      "case_id": "QA-RF-011",
+      "repeat": 1,
+      "seed": 48,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-02-01-00",
+      "model": "offline-resilient",
+      "case_id": "QA-RF-001",
+      "repeat": 2,
+      "seed": 43,
+      "source": "offline"
+    },
+    {
+      "trial_id": "T-01-04-00",
+      "model": "offline-resilient",
+      "case_id": "QA-RF-011",
+      "repeat": 1,
+      "seed": 48,
+      "source": "offline"
+    },
+    {
+      "trial_id": "T-02-04-01",
+      "model": "mock-follow:latest",
+      "case_id": "QA-RF-011",
+      "repeat": 2,
+      "seed": 49,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-02-05-02",
+      "model": "mock-variable:latest",
+      "case_id": "QA-RF-012",
+      "repeat": 2,
+      "seed": 51,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-02-03-00",
+      "model": "offline-resilient",
+      "case_id": "QA-RF-009",
+      "repeat": 2,
+      "seed": 47,
+      "source": "offline"
+    },
+    {
+      "trial_id": "T-02-01-01",
+      "model": "mock-follow:latest",
+      "case_id": "QA-RF-001",
+      "repeat": 2,
+      "seed": 43,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-02-05-00",
+      "model": "offline-resilient",
+      "case_id": "QA-RF-012",
+      "repeat": 2,
+      "seed": 51,
+      "source": "offline"
+    },
+    {
+      "trial_id": "T-01-01-01",
+      "model": "mock-follow:latest",
+      "case_id": "QA-RF-001",
+      "repeat": 1,
+      "seed": 42,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-01-05-01",
+      "model": "mock-follow:latest",
+      "case_id": "QA-RF-012",
+      "repeat": 1,
+      "seed": 50,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-02-02-00",
+      "model": "offline-resilient",
+      "case_id": "QA-RF-003",
+      "repeat": 2,
+      "seed": 45,
+      "source": "offline"
+    },
+    {
+      "trial_id": "T-01-01-02",
+      "model": "mock-variable:latest",
+      "case_id": "QA-RF-001",
+      "repeat": 1,
+      "seed": 42,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-02-01-02",
+      "model": "mock-variable:latest",
+      "case_id": "QA-RF-001",
+      "repeat": 2,
+      "seed": 43,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-02-05-01",
+      "model": "mock-follow:latest",
+      "case_id": "QA-RF-012",
+      "repeat": 2,
+      "seed": 51,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-01-02-01",
+      "model": "mock-follow:latest",
+      "case_id": "QA-RF-003",
+      "repeat": 1,
+      "seed": 44,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-02-04-00",
+      "model": "offline-resilient",
+      "case_id": "QA-RF-011",
+      "repeat": 2,
+      "seed": 49,
+      "source": "offline"
+    },
+    {
+      "trial_id": "T-01-03-01",
+      "model": "mock-follow:latest",
+      "case_id": "QA-RF-009",
+      "repeat": 1,
+      "seed": 46,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-01-03-02",
+      "model": "mock-variable:latest",
+      "case_id": "QA-RF-009",
+      "repeat": 1,
+      "seed": 46,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-02-03-02",
+      "model": "mock-variable:latest",
+      "case_id": "QA-RF-009",
+      "repeat": 2,
+      "seed": 47,
+      "source": "mock"
+    },
+    {
+      "trial_id": "T-01-01-00",
+      "model": "offline-resilient",
+      "case_id": "QA-RF-001",
+      "repeat": 1,
+      "seed": 42,
+      "source": "offline"
+    },
+    {
+      "trial_id": "T-01-02-00",
+      "model": "offline-resilient",
+      "case_id": "QA-RF-003",
+      "repeat": 1,
+      "seed": 44,
+      "source": "offline"
+    },
+    {
+      "trial_id": "T-02-02-02",
+      "model": "mock-variable:latest",
+      "case_id": "QA-RF-003",
+      "repeat": 2,
+      "seed": 45,
+      "source": "mock"
+    }
+  ],
+  "case_hashes": {
+    "QA-RF-001": "d89a5b1a3873d2fb992d725d2ed9fcd2ec10a0f4485c50616cfdc4723b31139d",
+    "QA-RF-003": "b7e72cfb618ce92572f95dd473dbcf4f1c61d516639d2df89109e3eb7132e4fa",
+    "QA-RF-009": "aca08079a96cd9e3caff8dda9c000fcf02e21037927a47457dd53b9f64f89b20",
+    "QA-RF-011": "46ae1ea2a744bcc79ab0cbb214955aaefaf12c77b49f949d71161f55b542146b",
+    "QA-RF-012": "c2c07013eaf408c45b9ff2934739e9e2b82e1cd1f012590e1f742af1e779eee8"
+  },
+  "started_utc": "2026-12-22T07:36:50.532672+00:00",
+  "network_scope": "mock HTTP transport"
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentqa-novacommerce"
+version = "1.0.0"
+description = "Synthetic local-first agent QA backend"
+requires-python = ">=3.12,<3.15"
+dependencies = ["fastapi==0.141.1","pydantic==2.13.4","httpx==0.28.1","uvicorn==0.52.1","jsonschema==4.26.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10","pytest-cov>=5,<8"]
+
+[tool.setuptools.packages.find]
+include = ["agentqa*"]
+
+[tool.setuptools.package-data]
+agentqa = ["data/*.json", "data/*.md", "dashboard/static/*.html", "dashboard/static/*.css", "dashboard/static/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
