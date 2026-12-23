@@ -97,13 +97,13 @@ def main():
         print(json.dumps({"output_dir":str(Path(out).resolve()),"profile":report["profile"],"change_gate":report["change_gate"],"release_gate":report["release_gate"],"finding_counts":report["finding_counts"],"enforced_gate":report["gate"]},indent=2))
         raise SystemExit(0 if report["gate"]["status"]=="PASS" else 1)
     if args.command=="dashboard":
-        import uvicorn
-        from .dashboard.app import create_dashboard
+        from .dashboard.launcher import launch
         port=args.port if args.port is not None else 8765
-        if not 1024<=port<=65535:parser.error("Dashboard port must be 1024–65535")
-        print(f"AgentQA Workbench: http://127.0.0.1:{port}",flush=True)
-        uvicorn.run(create_dashboard(),host="127.0.0.1",port=port)
-        return
+        try:
+            # Preserve the explicit CLI port contract for legacy wrappers.
+            raise SystemExit(launch(port,browser=False,fallback=False))
+        except (OSError,ValueError) as exc:
+            parser.error(str(exc))
     if args.command in ("planner","plan","plan-review","plan-run","workflow-rescore"):
         from .planner.planning import propose, Plan, Review, make_review, DEFAULT_SOURCE
         from .planner.benchmark import demo, run_workflows, save_new

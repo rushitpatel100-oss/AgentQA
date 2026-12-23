@@ -1,0 +1,35 @@
+name: Cross-platform launcher smoke test
+on:
+  push:
+    paths:
+      - 'start_agentqa.py'
+      - 'run_phase20_mac.sh'
+      - 'agentqa/dashboard/**'
+      - 'tests/test_launcher.py'
+      - 'scripts/launcher_smoke.py'
+      - 'requirements.txt'
+      - '.github/workflows/launcher-smoke.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  launch:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Start dashboard and verify occupied port handling
+        run: python scripts/launcher_smoke.py --bootstrap
+      - name: Launcher regressions
+        run: python -m unittest discover -s tests -p test_launcher.py -v
