@@ -2,7 +2,7 @@
 
 ## Local execution
 
-Install Python 3.12 and use the shared Windows, macOS or Linux launcher in README. In a fresh workspace, the dashboard serves on loopback. Test smoke using the Agent QA view with a resilient selector and a single refund case, then inspect its evidence. All state is synthetic.
+Install Python 3.12 and use the shared Windows, macOS or Linux launcher in README. In a fresh workspace, the dashboard serves on loopback. Test smoke using the Agent evaluation view with a resilient selector and a single refund case, then inspect its evidence. All state is synthetic.
 
 For a command-line full release gate:
 

@@ -58,7 +58,7 @@ def try_lock(path):
 
 
 def open_dashboard(url, browser=True):
-    print(f"AgentQA Workbench: {url}", flush=True)
+    print(f"AgentQA Platform: {url}", flush=True)
     if browser:
         try:
             webbrowser.open(url)
@@ -83,7 +83,7 @@ def existing_session(info, timeout=10):
                 conn.request("GET", SESSION_PATH)
                 response = conn.getresponse()
                 if response.status == 200 and json.loads(response.read(1024)) == {"session": session}:
-                    return f"http://{HOST}:{port}/#portfolio"
+                    return f"http://{HOST}:{port}/#overview"
             finally:
                 conn.close()
         except (OSError, HTTPException, ValueError, KeyError, TypeError, AttributeError):
@@ -133,7 +133,7 @@ def launch(preferred=DEFAULT_PORT, *, browser=True, fallback=True, root=ROOT):
             def announce_when_ready():
                 while not stop.wait(0.05):
                     if server.started:
-                        open_dashboard(f"http://{HOST}:{port}/#portfolio", browser)
+                        open_dashboard(f"http://{HOST}:{port}/#overview", browser)
                         return
 
             announcer = threading.Thread(target=announce_when_ready, daemon=True)

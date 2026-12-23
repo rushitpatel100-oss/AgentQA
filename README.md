@@ -57,7 +57,7 @@ cd AgentQA
 python3.12 start_agentqa.py
 ```
 
-AgentQA starts locally and opens your default browser automatically. It selects an available port, without stopping other applications or requiring manual port configuration. Launching the same workspace again reopens its running dashboard.
+AgentQA starts locally and opens the **Quality overview** in your default browser automatically. It selects an available port, without stopping other applications or requiring manual port configuration. Launching the same workspace again reopens its running dashboard.
 
 Python 3.12–3.14 is supported by the project, subject to dependency availability. Network access is needed for initial dependency installation. The dashboard remains bound to loopback; the launcher prints the URL in the terminal.
 
@@ -65,11 +65,11 @@ Optional: use `--no-browser` to print the dashboard URL without opening a browse
 
 ## Evaluation workflow
 
-1. Select a scenario in **Agent QA** and inspect the verdict, tool trace, business-rule assertions and database state delta.
-2. Compare normal and fault-injected executions in **Chaos**, **Adversarial** and **Mutation**.
+1. Select a scenario in **Agent evaluation** and inspect the verdict, tool trace, business-rule assertions and database state delta.
+2. Compare normal and fault-injected executions in **Resilience testing**, **Adversarial testing** and **Mutation testing**.
 3. Review new failures and known debt in **Continuous QA**, **Defect Triage** and **Regression Learning**.
 4. Generate a fresh full release gate, review the resulting evidence and prepare an eligible candidate in **Release Management**.
-5. Evaluate the exact exported candidate in **Deployment Readiness**, **Performance Lab** and **Security Lab**.
+5. Evaluate the exact exported candidate in **Deployment Readiness**, **Performance testing** and **Security testing**.
 
 See the [architecture](docs/architecture.md) and [reproduction guide](docs/reproduction.md) for implementation details.
 

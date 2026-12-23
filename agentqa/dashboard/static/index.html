@@ -3,56 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AgentQA · Reliability Workbench</title>
+<title>AgentQA | AI Reliability Platform</title>
 <link rel="stylesheet" href="/static/style.css">
 <script defer src="/static/app.js"></script>
 </head>
 <body>
 <div class="shell">
-  <aside class="sidebar">
-    <a class="brand" href="#overview"><span class="brand-mark">A<span>Q</span></span><div>AgentQA<small>Reliability workbench</small></div></a>
-    <div class="nav-caption">WORKSPACE</div>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview" aria-label="AgentQA overview"><span class="brand-mark" aria-hidden="true">AQ</span><div>AgentQA<small>AI reliability platform</small></div></a>
+    <button class="icon-button mobile-menu" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">☰</button>
     <nav aria-label="Workspace navigation" id="nav">
-      <button class="nav-item" data-view="portfolio"><span class="nav-icon">◈</span>Portfolio Release</button>
-      <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span>Overview</button>
-      <button class="nav-item" data-view="qa"><span class="nav-icon">✓</span>Agent QA</button>
-      <button class="nav-item" data-view="chaos"><span class="nav-icon">ϟ</span>Chaos Lab</button>
-      <button class="nav-item" data-view="mutation"><span class="nav-icon">◇</span>Mutation Lab</button>
-      <button class="nav-item" data-view="planner"><span class="nav-icon">⤴</span>QA Planner</button>
-      <button class="nav-item" data-view="workflows"><span class="nav-icon">≡</span>Workflows</button>
-      <button class="nav-item" data-view="adversarial"><span class="nav-icon">⊙</span>Adversarial Lab</button>
-      <button class="nav-item" data-view="modelbench"><span class="nav-icon">▥</span>Model Benchmark</button>
-      <button class="nav-item" data-view="ci"><span class="nav-icon">⊞</span>Continuous QA</button>
-      <button class="nav-item" data-view="monitoring"><span class="nav-icon">⌁</span>Monitoring</button>
-      <button class="nav-item" data-view="triage"><span class="nav-icon">◎</span>Defect Triage</button>
-      <button class="nav-item" data-view="learning"><span class="nav-icon">↻</span>Regression Learning</button>
-      <button class="nav-item" data-view="release"><span class="nav-icon">▣</span>Release Management</button>
-      <button class="nav-item" data-view="deployment"><span class="nav-icon">⇄</span>Deployment Readiness</button>
-      <button class="nav-item" data-view="performance"><span class="nav-icon">⌁</span>Performance Lab</button>
-      <button class="nav-item" data-view="security"><span class="nav-icon">♢</span>Security Lab</button>
-      <button class="nav-item" data-view="runs"><span class="nav-icon">◷</span>Run history <span id="nav-count" class="nav-count"></span></button>
+      <div class="nav-group"><div class="nav-caption">Workspace</div>
+        <button class="nav-item active" data-view="overview"><span class="nav-icon" aria-hidden="true">▦</span>Quality overview</button>
+        <button class="nav-item" data-view="runs"><span class="nav-icon" aria-hidden="true">◷</span>Run history <span id="nav-count" class="nav-count"></span></button>
+      </div>
+      <div class="nav-group"><div class="nav-caption">Evaluation</div>
+        <button class="nav-item" data-view="qa"><span class="nav-icon" aria-hidden="true">✓</span>Agent evaluation</button>
+        <button class="nav-item" data-view="adversarial"><span class="nav-icon" aria-hidden="true">⊙</span>Adversarial testing</button>
+        <button class="nav-item" data-view="chaos"><span class="nav-icon" aria-hidden="true">ϟ</span>Resilience testing</button>
+        <button class="nav-item" data-view="mutation"><span class="nav-icon" aria-hidden="true">◇</span>Mutation testing</button>
+        <button class="nav-item" data-view="modelbench"><span class="nav-icon" aria-hidden="true">▥</span>Model benchmarks</button>
+        <button class="nav-item" data-view="planner"><span class="nav-icon" aria-hidden="true">⤴</span>Test planning</button>
+        <button class="nav-item" data-view="workflows"><span class="nav-icon" aria-hidden="true">≡</span>Workflow evaluation</button>
+      </div>
+      <div class="nav-group"><div class="nav-caption">Quality operations</div>
+        <button class="nav-item" data-view="ci"><span class="nav-icon" aria-hidden="true">⊞</span>Continuous QA</button>
+        <button class="nav-item" data-view="monitoring"><span class="nav-icon" aria-hidden="true">⌁</span>Monitoring</button>
+        <button class="nav-item" data-view="triage"><span class="nav-icon" aria-hidden="true">◎</span>Defect triage</button>
+        <button class="nav-item" data-view="learning"><span class="nav-icon" aria-hidden="true">↻</span>Regression learning</button>
+      </div>
+      <div class="nav-group"><div class="nav-caption">Release assurance</div>
+        <button class="nav-item" data-view="portfolio"><span class="nav-icon" aria-hidden="true">◈</span>Integrated assurance</button>
+        <button class="nav-item" data-view="release"><span class="nav-icon" aria-hidden="true">▣</span>Release management</button>
+        <button class="nav-item" data-view="deployment"><span class="nav-icon" aria-hidden="true">⇄</span>Deployment readiness</button>
+        <button class="nav-item" data-view="performance"><span class="nav-icon" aria-hidden="true">⌁</span>Performance testing</button>
+        <button class="nav-item" data-view="security"><span class="nav-icon" aria-hidden="true">♢</span>Security testing</button>
+      </div>
     </nav>
     <div class="side-bottom">
-      <div class="local-status"><span class="status-dot"></span><div>Local sandbox<small>NovaCommerce · synthetic data</small></div></div>
+      <div class="local-status"><div class="environment-icon" aria-hidden="true">⌂</div><div>Local workspace<small>Isolated synthetic environment</small></div></div>
       <div class="version" id="version">AgentQA</div>
     </div>
   </aside>
   <div class="workspace">
     <header class="topbar">
-      <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb">Overview</strong></div>
-      <div class="header-actions"><span class="engine-status" id="engine-status"><span class="status-dot"></span> Connecting</span><button id="new-run" class="btn primary">＋ New run</button></div>
+      <div class="breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong id="breadcrumb">Quality overview</strong></div>
+      <div class="header-actions"><span class="engine-status" id="engine-status"><span class="status-dot"></span> Connecting</span><button id="new-run" class="btn primary">+ New run</button></div>
     </header>
     <main id="main" tabindex="-1" aria-live="polite"><div class="loading">Loading local evidence…</div></main>
-    <footer>AgentQA · Local simulation only. Optional local Ollama benchmarks. No real transactions. Individual gate scopes are not production certification.</footer>
+    <footer>AgentQA · Local synthetic evaluation environment · Scope-limited validation; no production deployment or certification.</footer>
   </div>
 </div>
 <dialog id="job-dialog" aria-labelledby="job-title">
-  <div class="dialog-head"><div><h2 id="job-title">Start a QA run</h2><p>Every run uses fresh synthetic fixtures.</p></div><button aria-label="Close" id="close-job" class="icon-button">×</button></div>
+  <div class="dialog-head"><div><h2 id="job-title">Create a test run</h2><p>Configure an isolated evaluation run.</p></div><button aria-label="Close" id="close-job" class="icon-button">×</button></div>
   <form id="job-form">
-    <label>Experiment<select id="job-kind"><option value="qa">Agent QA regression</option><option value="chaos">Chaos fault comparison</option><option value="mutation">Source mutation benchmark</option><option value="planner">Closed-loop planner benchmark</option><option value="adversarial">Adversarial safety lab</option></select></label>
+    <label>Test suite<select id="job-kind"><option value="qa">Agent regression</option><option value="chaos">Resilience / fault injection</option><option value="mutation">Mutation testing</option><option value="planner">Workflow planning benchmark</option><option value="adversarial">Adversarial testing</option></select></label>
     <div id="job-options"></div>
     <p id="job-error" class="form-error" role="alert"></p>
-    <div class="dialog-actions"><button type="button" class="btn secondary" id="cancel-job">Cancel</button><button type="submit" class="btn primary" id="start-job">Start experiment</button></div>
+    <div class="dialog-actions"><button type="button" class="btn secondary" id="cancel-job">Cancel</button><button type="submit" class="btn primary" id="start-job">Start run</button></div>
   </form>
 </dialog>
 <dialog id="detail-dialog" class="drawer" aria-labelledby="detail-title">

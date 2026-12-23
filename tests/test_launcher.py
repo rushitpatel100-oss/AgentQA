@@ -82,7 +82,7 @@ class LauncherTests(unittest.TestCase):
                 info = Path(tmp) / "session.json"
                 port = server.server_port
                 info.write_text(json.dumps({"port": port, "session": session}), encoding="utf-8")
-                self.assertEqual(existing_session(info, timeout=2), f"http://{HOST}:{port}/#portfolio")
+                self.assertEqual(existing_session(info, timeout=2), f"http://{HOST}:{port}/#overview")
                 info.write_text(json.dumps({"port": port, "session": uuid.uuid4().hex}), encoding="utf-8")
                 self.assertIsNone(existing_session(info, timeout=0.25))
             finally:
@@ -91,7 +91,7 @@ class LauncherTests(unittest.TestCase):
 
     def test_browser_optional(self):
         with patch("agentqa.dashboard.launcher.webbrowser.open") as browser:
-            open_dashboard("http://127.0.0.1:8769/#portfolio", browser=False)
+            open_dashboard("http://127.0.0.1:8769/#overview", browser=False)
             browser.assert_not_called()
-            open_dashboard("http://127.0.0.1:8769/#portfolio")
+            open_dashboard("http://127.0.0.1:8769/#overview")
             browser.assert_called_once()

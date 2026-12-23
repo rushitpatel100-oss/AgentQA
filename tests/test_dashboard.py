@@ -59,6 +59,17 @@ class TestDashboard(unittest.TestCase):
                          headers={**LOCAL, "Origin": "https://external.example"}).status_code, 403)
         self.assertEqual(self.get("/api/jobs"), [])
 
+    def test_product_navigation_and_report_labels(self):
+        shell = self.client.get("/").text
+        self.assertIn("AI reliability platform", shell)
+        self.assertIn("Quality overview", shell)
+        self.assertIn("Integrated assurance", shell)
+        self.assertNotIn("Portfolio Release", shell)
+        self.assertIn('id="nav-toggle"', shell)
+        reports = self.get("/api/reports")
+        self.assertFalse(any("Portfolio" in r["label"] or r["label"].startswith("Phase ") for r in reports))
+        self.assertIn("archive-ci-phase20", {r["id"] for r in reports})
+
     def test_archive_metrics_and_all_item_integrity(self):
         reports = [r for r in self.get("/api/reports") if r["kind"] not in ("ci","adversarial","modelbench")]
         self.assertEqual(len(reports), 5)

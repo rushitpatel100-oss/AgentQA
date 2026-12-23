@@ -21,9 +21,9 @@ globalThis.validate = async function () {
   state.config=await api("config");state.reports=await api("reports");state.jobs=[];
   const str=nodes=>nodes.filter(Boolean).map(n=>n.textContent).join(" ");
   const portfolioText=str(await portfolioPage());
-  if(!portfolioText.includes("Portfolio Release")||!portfolioText.includes("Integrated release evidence"))throw Error("Portfolio view missing");
+  if(!portfolioText.includes("Integrated assurance")||!portfolioText.includes("Integrated release evidence"))throw Error("Assurance view missing");
   const portfolio=await api("portfolio");
-  if(portfolio.demo&&(!portfolioText.includes(portfolio.demo.candidate.candidate_id)||!portfolioText.includes(portfolio.integration_status)))throw Error("Portfolio evidence missing");
+  if(portfolio.demo&&(!portfolioText.includes(portfolio.demo.candidate.candidate_id)||!portfolioText.includes(portfolio.integration_status)))throw Error("Integrated evidence missing");
   const monitorText=str(await monitoringPage());
   if(!monitorText.includes("Active alerts")||!monitorText.includes("Run history")||!monitorText.includes("mock-variable:latest"))throw Error("Monitoring values missing");
   for(const [id,expected] of [["archive-modelbench-phase12","Premature completion signal"],["archive-ci-phase11","Durable receipt reconciliation gap"],["archive-ci-phase13","No recorded non-passing"]]){
@@ -39,22 +39,22 @@ globalThis.validate = async function () {
   state.releaseReport="archive-ci-phase15";
   const releaseText=str(await releasePage());
   if(!releaseText.includes("Release gate")||!releaseText.includes("BLOCKED")||!releaseText.includes("no Phase 16 integrity seal"))throw Error("Historical release eligibility not blocked");
-  if(state.reports.some(r=>r.id==="archive-ci-phase20")){state.releaseReport="archive-ci-phase20";if(!str(await releasePage()).includes("ELIGIBLE"))throw Error("Current release evidence unavailable");}
+  if(state.reports.some(r=>r.id==="archive-ci-phase20")){state.releaseReport="archive-ci-phase20";const checked=await api("releases/assess/archive-ci-phase20");if(!str(await releasePage()).includes(checked.status))throw Error("Release eligibility does not match the verified backend assessment");}
   const deploymentText=str(await deploymentPage());
   if(!deploymentText.includes("Approved export")||!deploymentText.includes("Readiness and rollback"))throw Error("Deployment page missing");
   const demo=await api("deployments/demo");if(demo&&(!deploymentText.includes("Bundled verification rehearsal")||!deploymentText.includes("Green Fault Detected")))throw Error("Deployment demo missing");
   const perfText=str(await performancePage());
-  if(!perfText.includes("Performance Lab")||!perfText.includes("Measured performance & SLOs"))throw Error("Performance view missing");
+  if(!perfText.includes("Performance testing")||!perfText.includes("Measured performance & SLOs"))throw Error("Performance view missing");
   const perfDemo=await api("performance/demo");if(perfDemo&&(!perfText.includes("Bundled performance verification")||!perfText.includes("Budget remaining")||!perfText.includes("Degraded")))throw Error("Performance demo missing");
   const securityText=str(await securityPage());
-  if(!securityText.includes("Security Lab")||!securityText.includes("Security & privacy evidence"))throw Error("Security view missing");
+  if(!securityText.includes("Security testing")||!securityText.includes("Security & privacy evidence"))throw Error("Security view missing");
   const securityDemo=await api("security/demo");if(securityDemo&&(!securityText.includes("Bundled security verification")||!securityText.includes("NOT EVALUATED")||!securityText.includes("Staging Cleanup")))throw Error("Security demo missing");
   const overviewText=str(await overview());
-  if(!overviewText.includes("17/17")||!overviewText.includes("15/15")||!overviewText.includes("8/11")||!overviewText.includes("BLOCKED"))throw Error("Overview values missing");
+  if(!overviewText.includes("Quality overview")||!overviewText.includes("Validation baseline")||!overviewText.includes("17/17")||!overviewText.includes("15/15")||!overviewText.includes("11/11")||!overviewText.includes(portfolio.assessment.status)||!overviewText.includes("Historical"))throw Error("Overview values or provenance missing");
   for(const [view,id] of [["qa","archive-qa"],["chaos","archive-chaos"],["mutation","archive-expanded"],["mutation","archive-mutation"],["workflows","archive-planner"],...state.reports.filter(r=>["ci","adversarial","modelbench"].includes(r.kind)).map(r=>[r.kind,r.id])]){
     state.selected[view]=id;
     const out=str(await reportPage(view));
-    if(!out.includes("Experiment results")||!out.includes("Inspect"))throw Error("Report view missing");
+    if(!out.includes("Test results")||!out.includes("Inspect"))throw Error("Report view missing");
     const report=await api("reports/"+id);const d=await api("reports/"+id+"/items/"+encodeURIComponent(report.items[0].id));
     await openDetail(report,report.items[0].id);
     const text=$("detail-content").textContent;

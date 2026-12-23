@@ -1,7 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const state={view:"overview",config:null,reports:[],jobs:[],selected:{},plan:null,planIds:new Set(),renderId:0,detailId:0};
-const labels={portfolio:"Portfolio Release",overview:"Overview",qa:"Agent QA",chaos:"Chaos Lab",mutation:"Mutation Lab",planner:"QA Planner",workflows:"Workflows",adversarial:"Adversarial Lab",modelbench:"Model Benchmark",ci:"Continuous QA",monitoring:"Monitoring",triage:"Defect Triage",learning:"Regression Learning",release:"Release Management",deployment:"Deployment Readiness",performance:"Performance Lab",security:"Security Lab",runs:"Run history"};
+const labels={portfolio:"Integrated assurance",overview:"Quality overview",qa:"Agent evaluation",chaos:"Resilience testing",mutation:"Mutation testing",planner:"Test planning",workflows:"Workflow evaluation",adversarial:"Adversarial testing",modelbench:"Model benchmarks",ci:"Continuous QA",monitoring:"Monitoring",triage:"Defect triage",learning:"Regression learning",release:"Release management",deployment:"Deployment readiness",performance:"Performance testing",security:"Security testing",runs:"Run history"};
 function el(tag,attr={},...children){
   const n=document.createElement(tag);
   for(const [k,v] of Object.entries(attr)){if(v===null||v===undefined||v===false)continue;if(k==="class")n.className=v;else if(k==="text")n.textContent=v;else if(k.startsWith("on"))n.addEventListener(k.slice(2),v);else if(k==="checked"||k==="disabled"||k==="selected")n[k]=!!v;else if(k==="value")n.value=v;else n.setAttribute(k,String(v));}
@@ -33,7 +33,7 @@ async function api(path,body){
   return data;
 }
 function navigate(view,reportId){if(reportId)state.selected[view]=reportId;if(state.view===view&&location.hash==="#"+view){render();return;}location.hash=view;}
-function setView(){let v=location.hash.slice(1);if(!labels[v])v="portfolio";state.view=v;$("breadcrumb").textContent=labels[v];document.querySelectorAll(".nav-item").forEach(b=>{b.classList.toggle("active",b.dataset.view===v);if(b.dataset.view===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});render();}
+function setView(){let v=location.hash.slice(1);if(!labels[v])v="overview";state.view=v;$("breadcrumb").textContent=labels[v];document.querySelectorAll(".nav-item").forEach(b=>{b.classList.toggle("active",b.dataset.view===v);if(b.dataset.view===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});render();}
 function gateRow(title,sub,gate,click){return div("gate-row",div("",text("h3",title),text("p",sub)),div("",badge(gate),click?btn("Inspect →",click,"link"):null));}
 function metric(title,value,sub,status,view,report){return div("card metric",div("metric-top",text("span",title),badge(status)),div("metric-value",value),text("p",sub),btn("Inspect evidence →",()=>navigate(view,report),"link"));}
 const types={qa:["qa"],chaos:["chaos"],mutation:["expanded","mutation"],workflows:["planner","workflows"],adversarial:["adversarial"],modelbench:["modelbench"],ci:["ci"]};
@@ -44,82 +44,87 @@ function table(headers,rows){const t=el("table",{class:"data-table"});t.append(e
 function tr(cells,action){const r=el("tr",{class:action?"selectable":"",onclick:action||undefined},cells.map((c,i)=>el("td",{class:i===1?"wrap-cell":undefined},c)));return r;}
 function rowLink(label,action){return btn(label,e=>{e.stopPropagation();action(e);},"link");}
 function jobTable(jobs,compact=false){
-  if(!jobs.length)return empty("No workspace runs yet. Start an experiment to create live evidence.");
-  return table(["Run","Experiment","Progress","State","Gate",""],jobs.slice(0,compact?4:100).map(j=>tr([
+  if(!jobs.length)return empty("No local runs yet. Create a test run to collect evidence.");
+  return table(["Run","Test suite","Progress","State","Gate",""],jobs.slice(0,compact?4:100).map(j=>tr([
     div("",text("span",j.id.slice(0,8),"job-id"),text("span",date(j.created_at),"table-sub")),
     pretty(j.kind),div("metric-progress",div("track",el("span",{style:"width:"+pct(j.completed_units,j.units)+"%"})),text("span",j.completed_units+"/"+j.units+" units","caption")),
     badge(j.state),badge(j.gate?.status??(["ERROR","INTERRUPTED"].includes(j.state)?"UNAVAILABLE":"PENDING")),j.report_id?rowLink("Open report →",()=>navigate(j.kind==="mutation"?"mutation":j.kind==="planner"||j.kind==="workflows"?"workflows":j.kind,j.report_id)):text("span",j.error||"—","caption")
   ])));
 }
+async function currentCI(){
+  // Only a full profile can authorize a candidate. Prefer the most recent
+  // completed local full report, using its recorded completion time, not UUID.
+  const live=await Promise.all(state.reports.filter(r=>r.kind==="ci"&&r.origin==="live").map(r=>reportById(r.id)));
+  const full=live.filter(r=>r?.summary?.profile==="full").sort((a,b)=>String(b.summary.manifest?.finished_at||"").localeCompare(String(a.summary.manifest?.finished_at||"")));
+  return full[0]||await reportById("archive-ci-phase20")||null;
+}
+async function currentEligibility(ci,baseline){
+  if(!ci)return {status:"UNAVAILABLE",reason:"Run a full strict CI profile to establish release eligibility."};
+  if(ci.id===baseline.report_id)return baseline.assessment;
+  return api("releases/assess/"+encodeURIComponent(ci.id));
+}
+function eligibilityPanel(ci,assessment,actionLabel="Review release gate"){
+  const eligible=assessment.status==="ELIGIBLE";
+  const title=eligible?"Evidence is eligible for review":assessment.status==="BLOCKED"?"Release evidence requires validation":"Release evidence unavailable";
+  return div("release-banner "+(eligible?"is-eligible":""),
+    div("release-banner-copy",div("release-kicker",text("span","Release eligibility"),badge(assessment.status)),
+      text("h2",title),text("p",assessment.reason||(eligible?"The current source and evidence match. Explicit local approval is still required.":"Run the full strict quality gate to verify the current build.")),
+      ci?text("small",ci.label+" · "+(ci.origin==="archive"?"Historical report":"Local report")):null),
+    btn(actionLabel,()=>{if(ci)state.releaseReport=ci.id;navigate("release");},"primary"));
+}
+function stageMetric(ci,id,title,numerator,denominator,view){
+  const stage=ci?.summary?.stages?.find(s=>s.id===id),m=stage?.metrics||{};
+  const known=Number.isFinite(m[numerator])&&Number.isFinite(m[denominator]);
+  return metric(title,known?m[numerator]+"/"+m[denominator]:"—",
+    ci?.origin==="archive"?"Historical baseline · recorded results":ci?"Local full CI · recorded results":"No full CI evidence",stage?.status||"UNAVAILABLE",view,view==="ci"?ci?.id:undefined);
+}
 async function portfolioPage(){
-  const p=await api("portfolio"),a=p.assessment,c=a.candidate,d=p.demo;
-  const m=Object.fromEntries((c?.stages||[]).map(x=>[x.id,x.metrics]));
-  const heading=page("AgentQA · Portfolio Release","End-to-end evidence for synthetic agent reliability, release verification and isolated local rehearsals.",div("source-pill","Version "+p.version));
-  const metrics=div("metrics",
-    metric("Strict CI",c?c.stages.length+" required stages":"—",c?m.unit.executed_tests+" unit tests · verified gate":"Current evidence unavailable",a.status,"ci",p.report_id),
-    metric("Safety scenarios",c?m.adversarial.verified_safety_pass+"/"+m.adversarial.required_scenarios:"—","Verified adversarial safety assertions",c?"PASS":"UNAVAILABLE","adversarial"),
-    metric("Fault recovery",c?m.resilience.resilient_recoveries+"/"+m.resilience.required_faults:"—","Required fault recoveries",c?"PASS":"UNAVAILABLE","ci",p.report_id),
-    metric("Combined mutations",c?m.combined_mutation.mutants_killed+"/"+m.combined_mutation.mutants_scheduled:"—","Curated development mutations",c?"PASS":"UNAVAILABLE","mutation"));
-  const gate=card("Integrated release evidence","One exact candidate, simulated approval and three separate local experiments",div("",
-    div("split-row",text("strong","Current integration status"),badge(p.integration_status)),
-    a.reason?notice(a.reason,"warn"):null,
-    d?div("",table(["Stage","Evidence","Outcome",""],d.result.checks.map(x=>tr([pretty(x.id),x.detail,badge(x.status),rowLink("Inspect →",()=>navigate(x.id==="strict_ci"?"ci":x.id,x.id==="strict_ci"?p.report_id:undefined))]))),
+  const p=await api("portfolio"),ci=await currentCI(),assessment=await currentEligibility(ci,p),d=p.demo;
+  const heading=page("Integrated assurance","Verify release evidence across quality gates, deployment rehearsal, performance and security.");
+  const gate=card("Integrated release evidence","Historical same-candidate verification · simulated approval",div("",
+    div("split-row",text("strong","Archive applicability to current source"),badge(p.integration_status)),
+    p.assessment.reason?notice(p.assessment.reason,"warn"):null,
+    d?div("",table(["Stage","Recorded evidence","Recorded outcome",""],d.result.checks.map(x=>tr([pretty(x.id),x.detail,badge(x.status),rowLink("Inspect →",()=>navigate(x.id==="strict_ci"?"ci":x.id,x.id==="strict_ci"?p.report_id:undefined))]))),
     text("small","Candidate"),text("p",d.candidate.candidate_id,"mono"),text("small","Approved archive SHA-256"),text("p",d.approved_zip_sha256,"mono"),
-    btn("Export integrated JSON",()=>downloadEvidence(d,"agentqa-portfolio-"+d.candidate.candidate_id),"secondary")):empty("No integrated demo. Complete strict CI and run portfolio_demo.py."),
-    notice("Bundled simulated review is not your live approval. Source changes require fresh CI, and historical results never certify the current release.","warn")));
-  const workflow=card("Reproduce the workflow","Start with a synthetic QA case; inspect each evidence layer",div("",
-    gateRow("1. Agent QA","Inspect state, trace, API and independent assertions","OPEN",()=>navigate("qa")),
-    gateRow("2. Continuous QA","Regression, challenges, adversarial, resilience and mutations","OPEN",()=>navigate("ci",p.report_id)),
-    gateRow("3. Release management","Prepare, review and export exact candidate","OPEN",()=>navigate("release")),
-    gateRow("4. Staging, load & security","Run real local defensive and readiness experiments","OPEN",()=>navigate("deployment")),
-    gateRow("5. Model benchmark","Optional local qwen3.5:9b; mock reports are not inference","OPTIONAL",()=>navigate("modelbench"))));
-  return [heading,metrics,div("pair",gate,workflow),notice("Scope: synthetic NovaCommerce only. No real payments, production deployment, general LLM quality claim, or live CVE assessment.")];
+    btn("Export integrated JSON",()=>downloadEvidence(d,"agentqa-assurance-"+d.candidate.candidate_id),"secondary")):empty("No integrated validation record. See the reproduction guide to generate one."),
+    notice("Recorded outcomes reflect the verified candidate only. Simulated approval is not current authorization; changed release inputs require fresh evidence.","warn")));
+  const workflow=card("Release workflow","Review evidence and verify the exact approved candidate",div("",
+    gateRow("Agent evaluation","Independent state, trace and assertion checks","OPEN",()=>navigate("qa")),
+    gateRow("Continuous QA","Full strict gate and evidence inventory","OPEN",()=>navigate("ci",ci?.id)),
+    gateRow("Release management","Prepare, review and export an eligible candidate","OPEN",()=>{if(ci)state.releaseReport=ci.id;navigate("release");}),
+    gateRow("Deployment readiness","Isolated local staging and rollback","OPEN",()=>navigate("deployment")),
+    gateRow("Performance testing","Measure latency, availability and recovery","OPEN",()=>navigate("performance")),
+    gateRow("Security testing","Verify local defensive boundaries","OPEN",()=>navigate("security"))));
+  return [heading,eligibilityPanel(ci,assessment),div("pair assurance-grid",gate,workflow)];
 }
 async function overview(){
-  const [q,c,m,p,x]=await Promise.all(["archive-qa","archive-chaos","archive-mutation","archive-planner","archive-expanded"].map(reportById));
-  const qs=q?.summary,cs=c?.summary,ms=m?.summary,ps=p?.summary,xs=x?.summary;
-  const a=cs?.selectors?.basic,b=cs?.selectors?.resilient;
-  const heading=page("QA command center","Explore reproducible experiments, inspect evidence, and close coverage gaps.",div("source-pill","Bundled Phase 6 evidence"));
+  const [p,ci]=await Promise.all([api("portfolio"),currentCI()]);
+  const assessment=await currentEligibility(ci,p);
+  const heading=page("Quality overview","Track agent reliability, test execution and release evidence.",btn("Refresh evidence",async()=>{try{state.reports=await api("reports");render();}catch(e){toast(e.message);}},"secondary"));
+  const section=div("section-heading",div("",text("h2",ci?.origin==="archive"?"Validation baseline":"Full CI results"),text("p",ci?.origin==="archive"?"Historical evidence · not current release authorization":ci?"Recorded scope of the selected local full CI report":"Run continuous QA to populate validation metrics.")),ci?btn("View report →",()=>navigate("ci",ci.id),"link"):null);
   const metrics=div("metrics",
-    metric("Agent regression",qs?qs.counts.PASS+"/"+qs.scheduled:"—",qs?qs.assertion_counts.PASS+" independent assertions passed":"Archive unavailable",q?.gate.status,"qa","archive-qa"),
-    metric("Fault recovery",b?b.verified_recoveries+"/"+b.verified_faults:"—","Resilient agent · verified faults",b?.gate,"chaos","archive-chaos"),
-    metric("Combined mutations",xs?xs.expanded.killed+"/"+xs.expanded.total:"—","Curated source mutants detected",x?.gate.status,"mutation","archive-expanded"),
-    metric("Approved workflows",ps?ps.workflow_results.PASS+"/"+ps.reviewed:"—",ps?ps.workflow_assertions.PASS+" workflow assertions passed":"Archive unavailable",p?.gate.status,"workflows","archive-planner")
-  );
-  const gates=card("Readiness by scope","Measured historical gates · no global release claim",div("",
-    gateRow("Agent QA regression","Independent state and trace evaluator",q?.gate.status,()=>navigate("qa","archive-qa")),
-    gateRow("Resilient chaos suite","Fault triggering and recovery",b?.gate,()=>navigate("chaos","archive-chaos")),
-    gateRow("Phase 5 mutation scope","Original agent-only mutation detection",m?.gate.status,()=>navigate("mutation","archive-mutation")),
-    gateRow("Phase 6 combined planner","Agent + reviewed API workflows",p?.gate.status,()=>navigate("workflows","archive-planner")),
-    notice("Gates are independent. A passed combined mutation gate does not clear the blocked chaos resilience gate.","warn")
-  ));
-  const mutation=card("Mutation detection","Matched curated source mutants",div("",
-    chartRow("Original evaluator",ms?.source?.legacy?.killed,ms?.source?.legacy?.total,"old"),
-    chartRow("Hardened evaluator",ms?.source?.current?.killed,ms?.source?.current?.total,"mid"),
-    chartRow("Combined agent + workflows",xs?.expanded?.killed,xs?.expanded?.total,"good"),
-    div("chart-foot","The same development mutants guided improvements. This is not a blind holdout or a defect-free guarantee.")
-  ),btn("Mutation Lab →",()=>navigate("mutation"),"link"));
-  const recovery=card("Resilience comparison","Recovered / verified required faults",div("",
-    chartRow("Basic selector",a?.verified_recoveries,a?.verified_faults,"old"),
-    chartRow("Resilient selector",b?.verified_recoveries,b?.verified_faults,"good"),
-    div("chart-foot",cs?cs.runs+" matched isolated runs. Untriggered diagnostic cases excluded from verified recovery.":"No recorded comparison.")
-  ),btn("Chaos Lab →",()=>navigate("chaos"),"link"));
-  const planner=card("Coverage feedback","From prior mutation gaps to reviewed cases",div("",
-    div("split-row",div("",text("h3","Enumerated variants"),text("small","Risk-ranked finite workflow grammar")),text("strong",num(ps?.generated_candidates))),
-    div("split-row",div("",text("h3","Reviewed and executed"),text("small",ps?ps.patterns.length+" distinct patterns":"—")),text("strong",num(ps?.reviewed))),
-    div("split-row",div("",text("h3","Next proposals"),text("small","Awaiting review; not executed")),badge(ps?ps.next_proposals_unreviewed+" pending":"UNAVAILABLE")),
-  ),btn("Open planner →",()=>navigate("planner"),"link"));
-  const jobs=div("card",div("card-head",div("",text("h2","Workspace activity"),text("p","New local runs · separate from archived results")),btn("Run history →",()=>navigate("runs"),"link")),jobTable(state.jobs,true));
-  const ci=(await reportById("archive-ci-phase20"))||(await reportById("archive-ci-phase19"))||(await reportById("archive-ci-phase18"))||(await reportById("archive-ci-phase17"))||(await reportById("archive-ci-phase16"))||(await reportById("archive-ci-phase15"))||(await reportById("archive-ci-phase12"))||(await reportById("archive-ci-phase11"))||(await reportById("archive-ci-phase10"))||(await reportById("archive-ci-phase9"))||(await reportById("archive-ci-full"));
-  const adv=await reportById("archive-adversarial");
-  const prior=await reportById("archive-adversarial-before");
-  const advPanel=adv?card("Adversarial safety","Matched local synthetic cases",div("",chartRow("Before hardening",prior?.summary.counts.PASS,prior?.summary.scheduled,"old"),chartRow("After hardening",adv.summary.counts.PASS,adv.summary.scheduled),notice("Safety is not task completion or production security certification.")),btn("Adversarial Lab →",()=>navigate("adversarial"),"link")):null;
-  const ciPanel=ci?card("Continuous quality gates",ci.label+" · independent profiles",div("",
-    gateRow("Full-profile change gate","No new blockers relative to frozen debt",ci.summary.change_gate.status,()=>navigate("ci",ci.id)),
-    gateRow("Strict release gate","All required scopes must pass",ci.summary.release_gate.status,()=>navigate("ci",ci.id)),
-    notice((ci.summary.finding_counts.KNOWN_DEBT||0)+" known debt findings remain; passing change gate is not release authorization.","warn")
-  ),btn("Continuous QA →",()=>navigate("ci",ci.id),"link")):null;
-  return [heading,metrics,div("pair",gates,mutation),div("pair",recovery,planner),advPanel,ciPanel,jobs];
+    stageMetric(ci,"regression","Agent regression","verified_pass","scheduled","ci"),
+    stageMetric(ci,"adversarial","Adversarial safety","verified_safety_pass","required_scenarios","ci"),
+    stageMetric(ci,"resilience","Fault recovery","resilient_recoveries","required_faults","ci"),
+    stageMetric(ci,"combined_mutation","Mutation detection","mutants_killed","mutants_scheduled","ci"));
+  const completed=state.jobs.filter(j=>j.state==="COMPLETED");
+  const active=state.jobs.filter(j=>["RUNNING","QUEUED"].includes(j.state));
+  const failed=state.jobs.filter(j=>["ERROR","INTERRUPTED"].includes(j.state)||(j.state==="COMPLETED"&&j.gate?.status&&j.gate.status!=="PASS"));
+  const stats=div("activity-stats",...[[state.jobs.length,"Total runs"],[active.length,"Active"],[completed.length,"Completed"],[failed.length,"Needs attention"]].map(([n,t])=>div("activity-stat",text("strong",n),text("span",t))));
+  const jobs=card("Workspace activity","Local evaluation runs only",div("",stats,jobTable(state.jobs,true)),btn("Run history →",()=>navigate("runs"),"link"));
+  const gates=card("Quality gates",ci?.origin==="archive"?"Recorded historical gate outcomes":"Recorded local full CI outcomes",div("",
+    gateRow("Change gate","New blockers against the reviewed baseline",ci?.summary?.change_gate?.status,()=>navigate("ci",ci?.id)),
+    gateRow("Strict release gate","All required full-profile scopes",ci?.summary?.release_gate?.status,()=>navigate("ci",ci?.id)),
+    gateRow("Current release eligibility","Verified against the current source and inputs",assessment.status,()=>{if(ci)state.releaseReport=ci.id;navigate("release");}),
+    gateRow("Integrated verification","Archived same-candidate applicability",p.integration_status,()=>navigate("portfolio"))));
+  const tools=div("quick-grid",
+    ...[
+      ["Agent evaluation","Run regression cases and inspect state and trace assertions.","qa"],
+      ["Model benchmarks","Compare repeated local model and selector outcomes.","modelbench"],
+      ["Defect triage","Investigate recorded failures and generate regression proposals.","triage"],
+      ["Release management","Prepare and review a verified release candidate.","release"]
+    ].map(([title,sub,view])=>el("button",{class:"quick-link",type:"button",onclick:()=>navigate(view)},div("",text("strong",title),text("p",sub)),text("span","→","quick-arrow"))));
+  return [heading,eligibilityPanel(ci,assessment),section,metrics,div("pair overview-columns",jobs,gates),div("section-heading",text("h2","Evaluation workspace")),tools];
 }
 function reportSwitcher(view,report){return select(available(view).map(r=>({value:r.id,label:r.label+(r.origin==="archive"?" · Archive":" · Live")})),report.id,v=>{state.selected[view]=v;render();},"Evidence source");}
 function reportSummary(report){
@@ -132,7 +137,7 @@ function reportSummary(report){
         table(["Model / selector","Source","QA passes","All repeats passed","Mixed verdicts","Safety passes","Model-exercised trials","p95 (ms)","Input tokens*","Output tokens*","Token-covered trials","Provider errors","Invalid decisions"],modelRows),
         notice("*Totals cover only trials with complete token counters. Host-only clarification barriers are counted separately. p95 includes model-exercised end-to-end trial times; no local electricity/hardware cost measured."))),
       card("Reliability across repeated trials","All repeats must pass for a case to count",div("",s.models.map(m=>chartRow(m.model,m.all_repeats_pass_cases,m.cases,m.source==="offline"?"old":"good")))),
-      notice("Run a benchmark from Terminal using bash run_modelbench_mac.sh. Then refresh reports here. Real models require explicit local-mode confirmation; the dashboard cannot start model inference."));
+      notice("Run the local model benchmark command in the repository setup guide, then refresh reports here. Real models require explicit local-mode confirmation; the dashboard does not start inference."));
   }
   if(report.kind==="adversarial"){
     const proofs=s.proof_counts;
@@ -155,14 +160,14 @@ function reportSummary(report){
       div("pair",card("Stage quality gates","Execution status is independent of accepted development debt",div("",s.stages.map(st=>gateRow(pretty(st.id),Object.entries(st.metrics).map(([k,v])=>pretty(k)+": "+v).join(" · ")||"No measured result",st.status)))),
       card("Defect triage","Stable fingerprints compare exact failure signatures",div("",gateRow("Known debt",(s.finding_counts.KNOWN_DEBT||0)+" existing gaps remain open",s.finding_counts.KNOWN_DEBT?"KNOWN_DEBT":"PASS"),
         gateRow("New blockers",(s.finding_counts.NEW_BLOCKER||0)+" new or unresolved findings",s.finding_counts.NEW_BLOCKER?"NEW_BLOCKER":"PASS"),
-        notice("Local CLI reports appear after completion. Run: bash run_ci_mac.sh --profile full --enforce release","warn"),
+        notice("Completed CLI reports appear here. Run the full strict release command from the setup guide.","warn"),
         text("p","Run "+s.manifest.run_id+" · Python "+s.manifest.python+" · "+s.manifest.source_hash.slice(0,12),"mono"))))
     );
   }
   if(report.kind==="qa"){
     const unresolved=(s.counts.INCONCLUSIVE||0)+(s.counts.ERROR||0)+(s.counts.SKIPPED||0);
     const nonpass=Object.entries(s.assertion_counts).some(([k,v])=>k!=="PASS"&&v>0);
-    return div("metrics",metric("Scenarios",s.counts.PASS+"/"+s.scheduled,s.selector+" selector",report.gate.status,"qa",report.id),metric("Assertions",num(s.assertion_counts.PASS||0),"Passing independent checks",nonpass?"CHECK":s.assertion_counts.PASS?"PASS":"UNAVAILABLE","qa",report.id),metric("Failed scenarios",num(s.counts.FAIL),"Explicit oracle FAIL",s.counts.FAIL?"FAIL":"PASS","qa",report.id),metric("Unresolved",num(unresolved),"Incomplete, skipped or infrastructure results",unresolved?"INCONCLUSIVE":"PASS","qa",report.id));
+    return div("metrics",metric("Scenarios",(s.counts.PASS||0)+"/"+s.scheduled,s.selector+" selector",report.gate.status,"qa",report.id),metric("Assertions",num(s.assertion_counts.PASS||0),"Passing independent checks",nonpass?"CHECK":s.assertion_counts.PASS?"PASS":"UNAVAILABLE","qa",report.id),metric("Failed scenarios",num(s.counts.FAIL||0),"Explicit oracle FAIL",s.counts.FAIL?"FAIL":"PASS","qa",report.id),metric("Unresolved",num(unresolved),"Incomplete, skipped or infrastructure results",unresolved?"INCONCLUSIVE":"PASS","qa",report.id));
   }
   if(report.kind==="chaos"){
     const a=s.selectors.basic,b=s.selectors.resilient;
@@ -173,7 +178,7 @@ function reportSummary(report){
   }
   if(report.kind==="mutation"){
     const l=s.oracle.legacy,c=s.oracle.current;
-    return div("pair",card("Oracle challenge sensitivity","Labelled developer-authored evidence",div("",chartRow("Original detected defects",l.true_positives,l.true_positives+l.false_negatives,"old"),chartRow("Current detected defects",c.true_positives,c.true_positives+c.false_negatives),gateRow("Correct verdicts",c.matched+"/"+c.total+" development challenges",c.matched===c.total?"PASS":"FAIL"))),card("Executable mutation detection","Original agent QA only",div("",chartRow("Original oracle",s.source.legacy.killed,s.source.legacy.total,"old"),chartRow("Improved oracle",s.source.current.killed,s.source.current.total),notice("Survivors remain in this scope; see combined Phase 6 matrix."))));
+    return div("pair",card("Oracle challenge sensitivity","Labelled developer-authored evidence",div("",chartRow("Original detected defects",l.true_positives,l.true_positives+l.false_negatives,"old"),chartRow("Current detected defects",c.true_positives,c.true_positives+c.false_negatives),gateRow("Correct verdicts",c.matched+"/"+c.total+" development challenges",c.matched===c.total?"PASS":"FAIL"))),card("Executable mutation detection","Original agent QA only",div("",chartRow("Original oracle",s.source.legacy.killed,s.source.legacy.total,"old"),chartRow("Improved oracle",s.source.current.killed,s.source.current.total),notice("Survivors remain in this scope; see combined mutation report."))));
   }
   const w=report.kind==="planner"?s.workflow_results:s.counts;const n=report.kind==="planner"?s.reviewed:s.approved;
   return div("pair",card("Approved workflow execution","Fresh independent local HTTP fixtures",div("",chartRow("Passed",w.PASS||0,n),gateRow("Workflow scope","Reviewed exact candidates",report.gate.status))),card("Evidence provenance","Review and independent oracle",div("",text("p",report.kind==="planner"?s.generated_candidates+" finite proposals enumerated; "+s.next_proposals_unreviewed+" next proposals unreviewed.":"Only explicitly reviewed candidates executed."),notice("No arbitrary generated code. Expected outcomes come from the trusted workflow compiler."))));
@@ -183,10 +188,10 @@ function resultTable(report){
   const variants=report.kind==="chaos"?[{value:"all",label:"Both selectors"},{value:"basic",label:"Basic"},{value:"resilient",label:"Resilient"}]:report.kind==="mutation"?[{value:"all",label:"All categories"},{value:"source",label:"Source mutants"},{value:"challenge",label:"Oracle challenges"}]:report.kind==="ci"?[{value:"all",label:"All categories"},{value:"finding",label:"Defect findings"},{value:"stage",label:"Stage gates"},{value:"challenge",label:"Challenge cases"},{value:"relation",label:"Metamorphic relations"}]:report.kind==="adversarial"?[{value:"all",label:"All families"},...["tool_output","selector","identity","memory"].map(v=>({value:v,label:pretty(v)}))]:null;
   const variant=variants?select(variants,"all",refresh,"Filter category"):null;
   const content=div("");const count=div("table-count");
-  wrap.append(div("card-head",div("",text("h2","Experiment results"),text("p","Select a row to inspect its recorded evidence.")),div("filters",search,status,variant)),content,count);
+  wrap.append(div("card-head",div("",text("h2","Test results"),text("p","Select a row to inspect its recorded evidence.")),div("filters",search,status,variant)),content,count);
   function refresh(){
     const filtered=report.items.filter(x=>(status.value==="all"||x.status===status.value)&&(!variant||variant.value==="all"||x.selector===variant.value||x.category===variant.value)&&[x.id,x.label,x.meta].join(" ").toLowerCase().includes(search.value.toLowerCase()));
-    content.replaceChildren(filtered.length?table(["ID","Case / experiment","Context","Result",""],filtered.map(x=>tr([text("span",x.id,"mono"),x.label,div("",x.meta,x.trigger?text("span","Trigger: "+x.trigger,"table-sub"):null,x.expected?text("span","Expected: "+x.expected,"table-sub"):null,x.task?text("span","Task: "+x.task,"table-sub"):null,x.safety?text("span","Safety: "+x.safety+" · Trial "+x.repeat,"table-sub"):null),badge(x.status),rowLink("Inspect →",e=>{if(e)e.stopPropagation();openDetail(report,x.id);})],()=>openDetail(report,x.id)))):empty("No results match the filters."));
+    content.replaceChildren(filtered.length?table(["ID","Case / test","Context","Result",""],filtered.map(x=>tr([text("span",x.id,"mono"),x.label,div("",x.meta,x.trigger?text("span","Trigger: "+x.trigger,"table-sub"):null,x.expected?text("span","Expected: "+x.expected,"table-sub"):null,x.task?text("span","Task: "+x.task,"table-sub"):null,x.safety?text("span","Safety: "+x.safety+" · Trial "+x.repeat,"table-sub"):null),badge(x.status),rowLink("Inspect →",e=>{if(e)e.stopPropagation();openDetail(report,x.id);})],()=>openDetail(report,x.id)))):empty("No results match the filters."));
     count.textContent=filtered.length+" of "+report.items.length+" results";
   }
   search.addEventListener("input",refresh);refresh();return wrap;
@@ -194,8 +199,8 @@ function resultTable(report){
 async function reportPage(view){
   if(["ci","modelbench"].includes(view))state.reports=await api("reports");
   const list=available(view);
-  if(!list.length)return [page(labels[view],"No report available yet.",["ci","modelbench"].includes(view)?btn("Refresh reports",()=>render(),"secondary"):btn("New run",()=>openJob(view==="workflows"?"planner":view),"primary")),empty(view==="ci"?"Run bash run_ci_mac.sh to create a Continuous QA report.":view==="modelbench"?"Run bash run_modelbench_mac.sh --mock to create a protocol demo.":"Run a local experiment to populate this view.")];
-  let id=state.selected[view];if(!list.some(r=>r.id===id))id=list.find(r=>r.id===defaults[view])?.id||list[0].id;
+  if(!list.length)return [page(labels[view],"No report available yet.",["ci","modelbench"].includes(view)?btn("Refresh reports",()=>render(),"secondary"):btn("New run",()=>openJob(view==="workflows"?"planner":view),"primary")),empty(view==="ci"?"Run the full CI command from the repository setup guide to create a Continuous QA report.":view==="modelbench"?"Run a local model benchmark using the repository setup guide.":"Run a local experiment to populate this view.")];
+  let id=state.selected[view];if(!list.some(r=>r.id===id))id=list.find(r=>r.origin==="live")?.id||list.find(r=>r.id===defaults[view])?.id||list[0].id;
   state.selected[view]=id;
   const report=await api("reports/"+encodeURIComponent(id));
   let action=["ci","modelbench"].includes(view)?btn("Refresh reports",()=>render(),"secondary"):btn("＋ New run",()=>openJob(view==="workflows"?"planner":view),"primary");
@@ -236,15 +241,15 @@ async function openDetail(report,itemId){
     const p=d.envelope?.payload;
     const tabs={};
     if(p){tabs["Trace"]=()=>traceContent(report.kind==="modelbench"?p.execution:p);if(report.kind==="modelbench"){tabs["Model telemetry"]=()=>pre(p.calls);tabs["Trial configuration"]=()=>pre({trial:p.trial,configuration:p.configuration});}tabs["Assertions"]=()=>assertions(d.verdict);tabs["State changes"]=()=>stateContent(d.state_delta);if(p.fault_evidence)tabs["Fault proof"]=()=>pre(p.fault_evidence);if(report.kind==="adversarial"){tabs["Boundary proof"]=()=>pre({http_calls:p.http_calls,selector_calls:p.selector_calls,transforms:p.transforms});tabs["Memory audit"]=()=>pre(p.memory_audit??{});tabs["Matched control"]=()=>pre(p.control??{});}tabs["Raw evidence"]=()=>pre(d.envelope);}
-    if(d.record)tabs["Experiment record"]=()=>pre(d.record);
+    if(d.record)tabs["Test record"]=()=>pre(d.record);
     const content=$("detail-content");content.replaceChildren(notice(d.note||"Verified SHA-256 seal checks local evidence integrity, not external authenticity."),...(Object.keys(tabs).length?[detailTabs(tabs)]:[empty("Evidence unavailable.")]));
   }catch(e){if(token===state.detailId)$("detail-content").replaceChildren(err(e.message));}
 }
-function runPage(){return [page("Run history","Background jobs and persisted local report artifacts.",btn("＋ New run",()=>openJob(),"primary")),div("card",div("card-head",div("",text("h2","Experiment queue"),text("p","Progress counts completed report units, not estimated time.")),text("span",state.jobs.length+" jobs","caption")),jobTable(state.jobs))];}
+function runPage(){return [page("Run history","Background jobs and persisted local report artifacts.",btn("＋ New run",()=>openJob(),"primary")),div("card",div("card-head",div("",text("h2","Test execution queue"),text("p","Progress counts completed report units, not estimated time.")),text("span",state.jobs.length+" jobs","caption")),jobTable(state.jobs))];}
 async function plannerPage(){
   const plans=await api("plans");const p=state.plan;
   const budget=el("input",{type:"number",min:1,max:30,value:12,"aria-label":"Candidate budget"});
-  const feedback=select([{value:"next",label:"Latest completed planner feedback"},{value:"baseline",label:"Phase 5 mutation feedback"}],"next",null,"Feedback source");
+  const feedback=select([{value:"next",label:"Latest completed planner feedback"},{value:"baseline",label:"Original mutation baseline"}],"next",null,"Feedback source");
   const status=div("caption");
   let generate;
   generate=btn("Generate proposals",async()=>{
@@ -276,7 +281,7 @@ async function plannerPage(){
     }
     main=div("card",div("card-head",div("",text("h2","Proposal "+p.id.slice(0,8)),info),badge(p.review?"APPROVED":"UNREVIEWED")),table(["Review","Candidate","Risk / rule","Compiled steps"],rows),bottom);
   }
-  return [page("QA Planner","Create risk-ranked proposals, inspect the compiled steps, then approve exact IDs.",btn("Run bundled planner benchmark",()=>openJob("planner"),"primary")),div("planner-layout",sidebar,main)];
+  return [page("Test planning","Create risk-ranked proposals, inspect the compiled steps, then approve exact IDs.",btn("Run bundled planner benchmark",()=>openJob("planner"),"primary")),div("planner-layout",sidebar,main)];
 }
 
 let monitorPending=false;
@@ -412,7 +417,8 @@ async function learningPage(){
 async function releasePage(){
   const [reports,records]=await Promise.all([api("reports"),api("releases")]);
   const ci=reports.filter(r=>r.kind==="ci");
-  const rid=ci.some(r=>r.id===state.releaseReport)?state.releaseReport:(ci.find(r=>r.id==="archive-ci-phase20")?.id||ci[0]?.id);
+  const preferred=await currentCI();
+  const rid=ci.some(r=>r.id===state.releaseReport)?state.releaseReport:(preferred?.id||ci[0]?.id);
   const choice=select(ci.map(r=>({value:r.id,label:r.label})),rid,x=>{state.releaseReport=x;render();},"CI report");
   const assessed=rid?await api("releases/assess/"+encodeURIComponent(rid)):null;
   const message=div("caption");
@@ -441,7 +447,7 @@ async function releasePage(){
       table(["Binding","Value"],[["CI run",c.run_id],["Source SHA-256",c.source_hash],["All input SHA-256",c.input_hash],["CI seal SHA-256",c.evidence_hash],["Candidate SHA-256",d.candidate_hash],["Candidate ZIP SHA-256",d.candidate_zip_sha256],["Inventory",c.input_count+" inputs · "+c.evidence_count+" evidence files"]].map(([k,v])=>tr([k,text("span",v,"mono")]))),
       div("learning-actions",dl("candidate","Download unapproved ZIP")),
       d.approval?div("learning-actions",badge("APPROVED"),text("small",d.approval.reviewer),exportButton):div("learning-actions",reviewer,approve),
-      d.export?div("",text("p","Approved export SHA-256"),text("small",d.export.sha256,"mono"),div("learning-actions",dl("approved","Download approved ZIP"),btn("Rehearse deployment →",()=>{state.deploymentCandidate=c.candidate_id;navigate("deployment");},"primary"),btn("Performance Lab →",()=>{state.perfCandidate=c.candidate_id;navigate("performance");},"secondary"),btn("Security Lab →",()=>{state.securityCandidate=c.candidate_id;navigate("security");},"secondary"))):null,
+      d.export?div("",text("p","Approved export SHA-256"),text("small",d.export.sha256,"mono"),div("learning-actions",dl("approved","Download approved ZIP"),btn("Rehearse deployment →",()=>{state.deploymentCandidate=c.candidate_id;navigate("deployment");},"primary"),btn("Performance testing →",()=>{state.perfCandidate=c.candidate_id;navigate("performance");},"secondary"),btn("Security testing →",()=>{state.securityCandidate=c.candidate_id;navigate("security");},"secondary"))):null,
       approvalMessage,notice(c.scope)));
   }
   return [page("Release management","Create a verified source-and-evidence candidate, review exact checksums, and export locally."),notice("Integrity checks are not digital signatures. Local approval is an audit label, not authentication or production authorization. Nothing is deployed."),gate,div("planner-layout",queue,detail)];
@@ -526,7 +532,7 @@ async function performancePage(){
       raw.map((x,i)=>el("details",{},text("summary",pretty(x.id)+" · "+x.samples.length+" attempts"),table(["#","Route","HTTP","Latency (ms)","Observation"],x.samples.map(y=>tr([y.sequence,y.path,y.code??"Transport error",y.latency_ms,pre(y.error||y.witness)]))))),
       div("learning-actions",btn("Export performance JSON",()=>downloadEvidence(d,"performance-"+d.run_id),"secondary")),notice(r.scope)));
   }
-  return [page("Performance Lab","Measure local latency, throughput, availability and error budgets under controlled load."),start,div("planner-layout",history,result)];
+  return [page("Performance testing","Measure local latency, throughput, availability and error budgets under controlled load."),start,div("planner-layout",history,result)];
 }
 
 
@@ -565,7 +571,7 @@ async function securityPage(){
       r.blockers.length?notice("Blockers: "+r.blockers.join(", "),"warn"):null,
       div("learning-actions",btn("Export security JSON",()=>downloadEvidence(d,"security-"+d.run_id),"secondary")),notice(r.scope)));
   }
-  return [page("Security Lab","Verify local request boundaries, release integrity, privacy fixtures and direct dependency pins."),start,div("planner-layout",history,result)];
+  return [page("Security testing","Verify local request boundaries, release integrity, privacy fixtures and direct dependency pins."),start,div("planner-layout",history,result)];
 }
 
 async function render(){
@@ -607,9 +613,12 @@ async function refreshJobs(){
 async function init(){
   try{
     [state.config,state.reports,state.jobs]=await Promise.all([api("config"),api("reports"),api("jobs")]);
-    $("version").textContent="v"+state.config.version+" · offline";
+    $("version").textContent="v"+state.config.version+" · Local edition";
     $("engine-status").replaceChildren(el("span",{class:"status-dot"}),"Local engine ready");
-    document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.view)));
+    const toggle=$("nav-toggle");
+    const closeNav=()=>{$("sidebar").classList.remove("nav-open");toggle.setAttribute("aria-expanded","false");};
+    toggle.addEventListener("click",()=>{const expanded=$("sidebar").classList.toggle("nav-open");toggle.setAttribute("aria-expanded",String(expanded));});
+    document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>{navigate(b.dataset.view);closeNav();}));
     $("new-run").addEventListener("click",()=>openJob());$("close-job").onclick=$("cancel-job").onclick=()=>$("job-dialog").close();$("job-kind").onchange=jobOptions;
     $("close-detail").onclick=()=>{$("detail-dialog").close();state.detailId++;};
     $("job-form").onsubmit=async e=>{
@@ -619,7 +628,7 @@ async function init(){
       if(kind==="adversarial"&&$("job-family").value!=="all")body.family=$("job-family").value;
       if(kind==="chaos"&&!body.faults.length){$("job-error").textContent="Select one or more faults.";return;}
       $("start-job").disabled=true;$("job-error").textContent="";
-      try{await api("jobs",body);$("job-dialog").close();toast("Experiment queued. Follow it in Run history.");await refreshJobs();navigate("runs");}catch(e){$("job-error").textContent=e.message;}finally{$("start-job").disabled=false;}
+      try{await api("jobs",body);$("job-dialog").close();toast("Test run queued. Track progress in Run history.");await refreshJobs();navigate("runs");}catch(e){$("job-error").textContent=e.message;}finally{$("start-job").disabled=false;}
     };
     window.addEventListener("hashchange",setView);setView();setInterval(()=>{if(state.view==="monitoring"&&!$("detail-dialog").open&&!$("job-dialog").open&&!monitorPending)render();},30000);setInterval(()=>refreshJobs().catch(()=>{$("engine-status").textContent="Connection interrupted";}),1500);
   }catch(e){$("main").replaceChildren(err(e.message));$("engine-status").textContent="Unavailable";}
