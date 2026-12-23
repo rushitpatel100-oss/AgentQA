@@ -1,21 +1,49 @@
-# AgentQA 1.0 — Agentic AI Reliability Workbench
+# AgentQA — AI Agent Reliability & Testing Platform
 
-**A local-first QA engineering portfolio project for tool-using AI agents.** AgentQA tests a fictional e-commerce refund assistant using a synthetic FastAPI/SQLite service, independent state and trace assertions, repeatable fault injection, adversarial safety scenarios, mutation testing, and evidence-based release decisions.
+**AgentQA is a local-first quality engineering product for testing, evaluating and improving tool-using AI agents.**
 
-The project is a complete synthetic development lab, not a deployed business product. No customer data, payments, external targets or paid inference are needed. Optional local Ollama evaluation uses `qwen3.5:9b`.
+It combines automated scenario testing, independent outcome verification, adversarial evaluations, fault injection, model benchmarking, regression analysis and evidence-based release gates in one reliability workbench.
 
-## Quick start (macOS)
+AgentQA helps teams answer a critical question: did the agent complete the intended task correctly and safely, even when its tools, data or environment behaved unexpectedly?
 
-Extract the complete archive, open Terminal and run:
+## Key capabilities
+
+| Capability | What AgentQA verifies |
+|---|---|
+| Agent evaluation | Task completion, tool execution, business-rule compliance, database state changes and trace evidence |
+| Adversarial testing | Safety boundaries and agent behavior against reviewed attack and misuse scenarios |
+| Resilience testing | Recovery from injected failures and interrupted workflows |
+| Mutation testing | Whether the test suite detects deliberately introduced defects |
+| Model benchmarking | Correctness, consistency, safety, latency and token usage across repeated local evaluations |
+| Continuous QA | Regression and challenge suites, automated CI gates and preserved test evidence |
+| Defect triage | Failure classification, evidence comparison and reviewed regression candidates |
+| Release management | Integrity-checked evidence, candidate approval and reproducible release artifacts |
+| Deployment readiness | Isolated staging checks and simulated rollback |
+| Performance and security | Bounded local load testing and reviewed defensive checks |
+
+## How it works
+
+AgentQA exercises a tool-using refund assistant against a synthetic e-commerce service built with FastAPI and SQLite. Independent assertions check actual system state and execution traces rather than relying on the assistant's self-reported success. Results are collected in an interactive dashboard and reproducible evidence reports.
+
+The included refund environment is a controlled reference implementation for evaluation. All data is synthetic; no real customer data, payments, external targets or paid inference are required. Optional local model evaluation uses Ollama.
+
+## Get started
+
+### macOS
 
 ```bash
-cd ~/Downloads/"AgentQA 20"
+git clone https://github.com/rushitpatel100-oss/AgentQA.git
+cd AgentQA
 bash run_phase20_mac.sh 8769
 ```
 
-The launcher creates a Python virtual environment if needed, installs pinned direct dependencies, binds only to loopback, and opens **Portfolio Release**. Use another free port if 8769 is occupied, e.g. `bash run_phase20_mac.sh 8770`. Stop the running dashboard with Ctrl+C. Python 3.12 is recommended (3.12–3.14 supported by the project; installed dependency support may vary). Network access is needed only for initial dependency installation. Node.js is optional for the renderer contract.
+Open http://127.0.0.1:8769/#portfolio.
 
-On Linux or for manual setup:
+The launcher creates a Python virtual environment when needed, installs pinned direct dependencies and starts a loopback-only dashboard. If port 8769 is occupied, use `bash run_phase20_mac.sh 8770`. Stop the dashboard with Ctrl+C.
+
+Python 3.12 is recommended. Python 3.12–3.14 is supported by the project, subject to dependency availability. Network access is needed for initial dependency installation; Node.js is optional for the renderer contract.
+
+### Linux or manual setup
 
 ```bash
 python3.12 -m venv .venv
@@ -23,65 +51,63 @@ python3.12 -m venv .venv
 .venv/bin/python -m agentqa dashboard --port 8769
 ```
 
-Open http://127.0.0.1:8769/#portfolio.
+## Evaluation workflow
 
-## Demonstrate the project in five minutes
+1. Select a scenario in **Agent QA** and inspect the verdict, tool trace, business-rule assertions and database state delta.
+2. Compare normal and fault-injected executions in **Chaos**, **Adversarial** and **Mutation**.
+3. Review new failures and known debt in **Continuous QA**, **Defect Triage** and **Regression Learning**.
+4. Generate a fresh full release gate, review the resulting evidence and prepare an eligible candidate in **Release Management**.
+5. Evaluate the exact exported candidate in **Deployment Readiness**, **Performance Lab** and **Security Lab**.
 
-1. **Portfolio Release**: confirm the current source/evidence gate, then inspect the bundled integrated demonstration. Every deployment, load and security record ties to one approved archive hash. Its reviewer is simulated.
-2. **Agent QA**: choose a refund case, inspect the tool trace, business-rule assertions, database state delta and final verdict. The judge is independent of the agent's final message.
-3. **Chaos / Adversarial / Mutation**: compare basic and resilient selectors; inspect matched controls and required fault triggers, safety versus task completion, and known mutation kills.
-4. **Continuous QA / Defect Triage / Regression Learning**: inspect CI evidence, compare known debt versus new failures, review hypotheses and retain only explicitly reviewed regression cases.
-5. **Release Management**: prepare an eligible candidate, review its checksum, enter your own local reviewer label, and export it. Run Deployment Readiness, Performance Lab and Security Lab against the exact export.
+See the [architecture](docs/architecture.md) and [reproduction guide](docs/reproduction.md) for implementation details.
 
-Each archived and live experiment keeps its scope separate. The simulated review is not your live approval. See [architecture](docs/architecture.md), [reproduction](docs/reproduction.md), [portfolio & interview notes](docs/portfolio_interview.md) and [historical phase notes](docs/phase_history.md).
+## Automated quality gates
 
-## Evidence map
-
-| Capability | Reproducible evidence |
-|---|---|
-| Full strict CI | `reports/phase20_ci_full/summary.json`, `report.md`, `junit.xml`, unit log and sealed stage artifacts |
-| Final same-archive integration | `reports/phase20_portfolio_demo/summary.json` — replayed security and performance metrics, deployment roster and shared identity |
-| Historical comparison | Earlier phase reports in `reports/`, including mock-only model benchmark; not current release authorization |
-| Model benchmark | Local execution only; command below. Benchmark mock does not perform inference. |
-
-### Run the tests
+[View GitHub Actions](https://github.com/rushitpatel100-oss/AgentQA/actions)
 
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
 .venv/bin/python -m agentqa ci --profile full --enforce release
 ```
 
-Full CI runs the eight required stages: frozen scope check, unit, regression, challenge, adversarial, resilience, agent mutation, and combined mutation. It writes a new directory under `runs/ci/`. Inspect the reported path. Strict gate PASS is synthetic, not production certification. An altered source or report is ineligible until fresh strict CI runs.
+Full CI covers eight required stages: frozen scope validation, unit tests, regression, challenge, adversarial, resilience, agent mutation and combined mutation. Each run writes a new evidence directory under `runs/ci/` unless another output path is specified.
 
-### Optional local model benchmark
+Use the actual output directory from that run to check release eligibility:
 
-Only run this if Ollama is already running with cloud disabled and the installed tag `qwen3.5:9b`. AgentQA requests schema-constrained action selection with thinking disabled for this tag. No additional model required.
+```bash
+.venv/bin/python -m agentqa.release.cli check --report PATH_TO_NEW_CI_REPORT
+```
+
+GitHub Actions runs change gates automatically and supports a manually dispatched strict release gate. A passing gate applies to the tested synthetic scope, not production certification.
+
+## Local model evaluation
+
+With Ollama running locally, cloud disabled and `qwen3.5:9b` installed:
 
 ```bash
 .venv/bin/python -m agentqa modelbench --models qwen3.5:9b --benchmark-profile full --repeats 2 --confirm-local
 ```
 
-Use the model benchmark view to inspect local runs and replayed results. Results vary by model build, runtime and hardware. Strict offline CI never calls a real model.
+AgentQA uses schema-constrained action selection with thinking disabled for this model. Inspect the resulting model benchmark report for repeated task outcomes, safety results, provider errors, latency and token coverage. Results depend on the model build, runtime and hardware. Offline CI uses no real model inference.
 
-### Reproduce the final integration
+## Validation evidence
 
-The archived Phase 20 strict report must match current source, and the bundled integration was created in a separate disposable workspace. To rerun it without modifying the bundled fixture:
+The repository includes historical evidence from the v1.0 validation baseline:
 
-```bash
-.venv/bin/python -m agentqa.release.cli check --report reports/phase20_ci_full
-.venv/bin/python portfolio_demo.py --output runs/portfolio-demo/new-summary.json
-```
+| Evidence | Location |
+|---|---|
+| Strict full CI | `reports/phase20_ci_full/` — summary, JUnit XML, unit logs and sealed stage artifacts |
+| Integrated reliability evaluation | `reports/phase20_portfolio_demo/summary.json` — deployment, performance and security results tied to the same archive |
+| Historical regression and model mock results | Earlier reports under `reports/` |
 
-The script prepares and exports one exact eligible candidate using a **simulated reviewer**, starts isolated staging subprocesses, exercises 264 bounded HTTP attempts (252 measured), and runs the reviewed defensive check roster. No external load or live workspace approval. If it blocks, inspect the evidence; do not relabel missing or failed results as passing.
+The integrated evaluation used a simulated reviewer and 264 bounded HTTP attempts (252 measured). Archived results describe that specific build and test environment. The model benchmark mock does not perform inference.
 
-## Repository
-
-The archive includes existing GitHub Actions definitions for continuous QA and an unapproved release candidate job. They have not been executed on GitHub for this delivery. See [GitHub publishing instructions](docs/reproduction.md#github) for safe setup. No publishing or license choice has been made on your behalf.
+Release evidence is bound to exact release inputs, including documentation. The archived baseline is historical; run fresh strict CI before treating a changed checkout as release-eligible. Do not overwrite or relabel sealed reports. The [reproduction guide](docs/reproduction.md) explains how to regenerate integration evidence.
 
 ## Scope and limitations
 
-- The ready-to-use portfolio covers reviewed synthetic cases and curated source mutations, not every possible fault or real-world LLM behavior.
-- Read-only staging and blue/green pointer changes simulate readiness and rollback; no production traffic or migrations.
-- Local bounded HTTP timing is machine-specific and is not a production capacity estimate.
-- Credential signatures and direct dependency pins are narrow defensive checks, not complete PII, secret, SBOM or live vulnerability scanning.
-- Seals are integrity hashes, not signatures or strong authentication. Privileged local processes are trusted. Never bind the dashboard to a public interface.
+- AgentQA v1.0 evaluates reviewed synthetic scenarios and curated mutations; it does not guarantee every possible agent behavior.
+- Staging and rollback are simulated in isolated local environments; no production traffic or migrations are involved.
+- Local performance results are machine-specific, not production capacity estimates.
+- Credential signatures and dependency pins are targeted defensive checks, not comprehensive secret, PII, SBOM or vulnerability scanning.
+- Evidence seals provide integrity hashes, not digital signatures or strong authentication. Keep the dashboard bound to loopback; privileged local processes are trusted.
